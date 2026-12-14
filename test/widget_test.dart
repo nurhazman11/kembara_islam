@@ -123,34 +123,21 @@ void main() {
     },
   );
 
-  testWidgets('Pratonton misi Umayyah hanya dibuka atas permintaan', (
+  testWidgets('Buku Umayyah boleh ditutup tanpa meninggalkan Damsyik', (
     tester,
   ) async {
     await tester.pumpWidget(const KembaraApp());
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('map-0')));
     await tester.pumpAndSettle();
-    expect(find.text('Rahsia Mozek Emas'), findsNothing);
+    await tester.tap(find.text('Nota'));
+    await tester.pumpAndSettle();
+    expect(find.text('Selamat datang ke Damsyik!'), findsOneWidget);
+    await tester.tap(find.byTooltip('Kembali ke peta'));
+    await tester.pumpAndSettle();
+    expect(find.text('Damsyik · Umayyah'), findsOneWidget);
     await tester.tap(find.text('Misi'));
     await tester.pumpAndSettle();
     expect(find.text('Rahsia Mozek Emas'), findsOneWidget);
-    expect(find.text('1. Cari tiga petunjuk'), findsOneWidget);
-    expect(find.text('2. Sambung mozek'), findsOneWidget);
-    // Small screens may only build the last item when the list scrolls.
-    final lastStage = find.text('3. Teka ibu kota');
-    await tester.scrollUntilVisible(
-      lastStage,
-      180,
-      scrollable: find.descendant(
-        of: find.byType(ListView),
-        matching: find.byType(Scrollable),
-      ),
-    );
-    await tester.pumpAndSettle();
-    expect(lastStage.hitTestable(), findsOneWidget);
-    await tester.tap(find.text('Kembali ke peta'));
-    await tester.pumpAndSettle();
-    expect(find.text('Rahsia Mozek Emas'), findsNothing);
-    expect(find.text('Damsyik · Umayyah'), findsOneWidget);
   });
 }

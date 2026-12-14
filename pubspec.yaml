@@ -1,7 +1,7 @@
 name: kembara_islam
 description: Atlas tiga dimensi Jejak Khalifah
 publish_to: none
-version: 0.2.1+3
+version: 0.3.0+4
 environment:
   sdk: ">=3.13.0 <4.0.0"
 dependencies:
@@ -10,6 +10,8 @@ dependencies:
   material_ui: ^1.1.0
   web: ^1.1.1
   webview_flutter: ^4.13.0
+  flutter_tts: ^4.2.3
+  url_launcher: ^6.3.2
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -19,6 +21,7 @@ flutter:
   assets:
     - assets/maps/
     - assets/atlas/
+    - assets/book/
     - assets/scene/
     - assets/fonts/OFL.txt
   fonts:

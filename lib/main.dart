@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'atlas.dart';
 import 'chart.dart';
+import 'book/umayyah.dart';
 import 'explore.dart';
 
 void main() => runApp(const KembaraApp());
@@ -27,21 +28,31 @@ class KembaraApp extends StatelessWidget {
   );
 }
 
-class AtlasPage extends StatelessWidget {
+class AtlasPage extends StatefulWidget {
   const AtlasPage({super.key});
+  @override
+  State<AtlasPage> createState() => _AtlasPageState();
+}
+
+class _AtlasPageState extends State<AtlasPage> {
+  final book = BookProgress();
   @override
   Widget build(BuildContext context) => Scaffold(
     body: SafeArea(
       child: LayoutBuilder(
-        builder: (context, c) =>
-            _Voyage(key: ValueKey(c.biggest), chart: ChartLayout(c.biggest)),
+        builder: (context, c) => _Voyage(
+          key: ValueKey(c.biggest),
+          book: book,
+          chart: ChartLayout(c.biggest),
+        ),
       ),
     ),
   );
 }
 
 class _Voyage extends StatefulWidget {
-  const _Voyage({super.key, required this.chart});
+  const _Voyage({super.key, required this.chart, required this.book});
+  final BookProgress book;
   final ChartLayout chart;
   @override
   State<_Voyage> createState() => _VoyageState();
@@ -120,7 +131,8 @@ class _VoyageState extends State<_Voyage> with SingleTickerProviderStateMixin {
         PageRouteBuilder<void>(
           transitionDuration: Duration.zero,
           reverseTransitionDuration: const Duration(milliseconds: 180),
-          pageBuilder: (_, _, _) => ExplorePage(index: index),
+          pageBuilder: (_, _, _) =>
+              ExplorePage(index: index, book: widget.book),
           transitionsBuilder: (_, animation, _, child) =>
               FadeTransition(opacity: animation, child: child),
         ),

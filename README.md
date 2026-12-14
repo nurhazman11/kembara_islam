@@ -38,18 +38,24 @@ Untuk menjalankan aplikasi dari terminal, gunakan `flutter run -d chrome` atau p
 | Lihat sesuatu tempat dari dekat | Tekan nama tempat pada peta 3D |
 | Kembali ke tengah | Tekan ikon sasaran |
 | Tunjukkan atau sembunyikan nama tempat | Tekan ikon pin |
-| Bandingkan dengan ilustrasi | Tekan **Peta asal** dan **Lihat 3D** |
+| Bandingkan dengan ilustrasi | Tekan **Peta asal** dan **Lihat 3D**. Pada skrin kecil di Damsyik, gunakan ikon peta atau kiub. |
 | Pilih peta lain | Tekan anak panah kembali untuk melihat kesemua lapan peta |
 
-## Bab 1 · Rahsia Mozek Emas
+## Bab 1 · Buku Rafi
 
-Tekan **Umayyah** untuk meneroka Damsyik. Tekan **Misi** untuk membaca pratonton dan **Kembali ke peta** untuk menyambung penerokaan.
+| Nota bergambar | Misi mozek | Kuiz |
+| --- | --- | --- |
+| ![Buku Rafi](docs/nota.jpg) | ![Cari tiga corak](docs/mozek.jpg) | ![Semak jawapan](docs/kuiz.jpg) |
 
-Tiga cabaran ini masih dalam perancangan.
+Pilih **Umayyah** pada atlas. Di Damsyik, tekan **Nota** untuk membuka buku atau **Misi** untuk terus bermain. Tekan anak panah kembali untuk menyambung penerokaan bandar 3D.
 
-1. **Cari tiga petunjuk** – Imbas corak pokok, bangunan dan sungai bersama Rafi.
-2. **Sambung mozek** – Susun cebisan supaya garisan sungai bersambung.
-3. **Teka ibu kota** – Pilih nama kota yang betul untuk memperoleh cop Damsyik.
+- **Nota** memuatkan lima halaman bergambar tentang sejarah Umayyah di Damsyik, garis masa, tokoh, seni bina dan seni mozek. Leret ke kiri atau kanan, atau gunakan butang selak. Pilih **Mudah** untuk bacaan ringkas atau **Terperinci** untuk penjelasan lanjut.
+- **Dengar** membaca halaman semasa menggunakan suara Bahasa Melayu pada peranti. Pasang atau aktifkan suara Melayu jika perlu. Sesetengah enjin suara memerlukan internet. Bacaan berhenti apabila halaman atau mod ditukar.
+- **Misi** membawa pemain melalui tiga cabaran Rahsia Mozek Emas. Cari pokok, bangunan dan sungai pada ilustrasi. Seret dua cebisan mozek untuk bertukar tempat atau tekan kedua-duanya. Kemudian pilih ibu kota yang betul untuk memperoleh cop Damsyik.
+- **Kuiz** mempunyai lima soalan, penjelasan jawapan dan pautan kembali ke nota. Skor dipaparkan selepas soalan terakhir. Pemain boleh mencuba lagi.
+- **Rujukan** menyenaraikan sumber The Metropolitan Museum of Art dan Kementerian Kebudayaan Perancis. Setiap halaman juga mempunyai pautan sumber sendiri. Internet diperlukan untuk melayari sumber luar.
+
+Ilustrasi ialah rekaan untuk pembelajaran. Kemajuan misi, halaman semasa dan jawapan kuiz kekal sepanjang sesi permainan. Menutup aplikasi atau memuatkan semula laman memulakan sesi baharu.
 
 ## Peta dan laluan
 
@@ -64,13 +70,14 @@ Tiga cabaran ini masih dalam perancangan.
 | Mamluk | Kaherah | Pasar Tanglung | Bengkel Kaca |
 | Uthmaniyah | Istanbul | Bengkel Jubin | Istana Topkapı |
 
-Susun atur bandar dan tempat persinggahan ialah tafsiran kreatif untuk permainan. Tarikh pada tajuk merujuk kepada tempoh pemerintahan yang dipilih untuk setiap bab. Kawalan watak dan misi pembelajaran belum termasuk dalam versi peta ini.
+Susun atur bandar dan tempat persinggahan ialah tafsiran kreatif untuk permainan. Tarikh pada tajuk merujuk kepada tempoh pemerintahan yang dipilih untuk setiap bab. Buku dan misi pembelajaran tersedia untuk Umayyah di Damsyik sahaja. Pemain masih boleh meneroka tujuh bandar lain.
 
 ## Kod dan aset
 
 - `lib/main.dart` mengawal kamera atlas, sentuhan dan peralihan zum.
 - `lib/chart.dart` menentukan kedudukan lapan peta dan melukis kompas serta laluan. Latar laut dalam `assets/atlas/` berubah mengikut orientasi skrin.
 - `lib/atlas.dart` menyimpan nama bandar, kerajaan dan tahun. Ilustrasi asal dalam `assets/maps/` mengikut turutan jadual.
+- `lib/book/` mengandungi paparan buku, kandungan, soalan, sumber dan pengawal bacaan suara. `lib/umayyah_mission.dart` mengurus tiga cabaran mozek.
 - `lib/explore.dart` mengurus kawalan kamera dan paparan ilustrasi yang boleh dizum.
 - `scene_src/model.js` membina geometri bandar, laluan dan tempat persinggahan. `scene_src/atlas.js` mengurus kamera dan gerak isyarat dengan Three.js.
 - Flutter memuatkan satu bandar pada satu masa melalui iframe pada web atau WebView pada Android. Paparan 3D memerlukan WebGL 2. Jika enjin 3D gagal dimuatkan, pemain masih boleh memilih **Peta asal** secara manual.
