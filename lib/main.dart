@@ -113,30 +113,19 @@ class _VoyageState extends State<_Voyage> with SingleTickerProviderStateMixin {
   Future<void> visit(int index) async {
     if (entering) return;
     setState(() => entering = true);
-    precacheImage(AssetImage('assets/maps/${index + 1}.webp'), context);
-    final scale = (chart.size.shortestSide * .75 / chart.diameter).clamp(
-      3.0,
-      6.0,
-    );
-    final target = chart.point(index.toDouble());
+    flight.stop();
     try {
-      await travel(
-        focused(target, math.max(scale, camera.value.entry(0, 0))),
-        730,
-      );
-      if (!mounted) return;
+      // Start WebGL on the first frame. The 3D camera handles the arrival.
       await Navigator.of(context).push(
         PageRouteBuilder<void>(
-          transitionDuration: const Duration(milliseconds: 290),
-          reverseTransitionDuration: const Duration(milliseconds: 220),
+          transitionDuration: Duration.zero,
+          reverseTransitionDuration: const Duration(milliseconds: 180),
           pageBuilder: (_, _, _) => ExplorePage(index: index),
           transitionsBuilder: (_, animation, _, child) =>
               FadeTransition(opacity: animation, child: child),
         ),
       );
-      if (mounted) await travel(Matrix4.identity(), 540);
-    } on TickerCanceled {
-      return;
+      if (mounted) camera.value = Matrix4.identity();
     } finally {
       if (mounted) setState(() => entering = false);
     }
@@ -148,7 +137,7 @@ class _VoyageState extends State<_Voyage> with SingleTickerProviderStateMixin {
       title: const Text('Cara meneroka', style: heading),
       scrollable: true,
       content: const Text(
-        'Ikut laluan emas dari 1 hingga 8 atau tekan mana-mana kerajaan. Kamera akan mendekat sebelum bandar 3D dibuka.\n\n'
+        'Ikut laluan emas dari 1 hingga 8 atau tekan mana-mana kerajaan. Bandar 3D akan terus dibuka.\n\n'
         'Cubit atau gunakan roda tetikus untuk zum. Seret atlas selepas zum masuk. Tekan ikon sasaran untuk melihat semua peta semula.\n\n'
         'Dalam bandar 3D, seret untuk memutar dan tekan nama tempat untuk mendekat. Pilih “Peta asal” untuk melihat ilustrasi penuh.',
       ),

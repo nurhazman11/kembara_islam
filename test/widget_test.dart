@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:kembara_islam/atlas.dart';
 import 'package:kembara_islam/main.dart';
+import 'package:kembara_islam/scene.dart';
 
 void main() {
   for (final size in const [
@@ -35,12 +36,13 @@ void main() {
     await tester.pumpWidget(const KembaraApp());
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('map-7')));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 800));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 400));
     await tester.pumpAndSettle();
     expect(find.text('Istanbul · Uthmaniyah'), findsOneWidget);
+    expect(find.text('Bandar 3D tidak dapat dibuka.'), findsOneWidget);
+    expect(find.byType(MapArt), findsNothing);
+    await tester.tap(find.text('Peta asal'));
+    await tester.pumpAndSettle();
+    expect(find.byType(MapArt), findsOneWidget);
     final viewer = tester.widget<InteractiveViewer>(
       find.byType(InteractiveViewer),
     );
@@ -88,32 +90,67 @@ void main() {
     expect(camera.value.isIdentity(), isTrue);
   });
 
-  testWidgets('Kamera mendekati peta pilihan sebelum bandar dibuka', (
+  testWidgets(
+    'Setiap kerajaan memulakan 3D pada bingkai pertama tanpa ilustrasi',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(390, 844);
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(const KembaraApp());
+      await tester.pumpAndSettle();
+      final camera = tester
+          .widget<InteractiveViewer>(find.byKey(const ValueKey('atlas-view')))
+          .transformationController!;
+      for (var i = 0; i < places.length; i++) {
+        await tester.tap(find.byKey(ValueKey('map-$i')));
+        await tester.pump();
+        final scene = tester.widget<SceneView>(find.byType(SceneView));
+        expect(scene.index, i);
+        expect(camera.value.isIdentity(), isTrue);
+        expect(
+          find.byWidgetPredicate(
+            (w) => w is MapArt && !w.thumbnail,
+            skipOffstage: false,
+          ),
+          findsNothing,
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Misi'), i == 0 ? findsOneWidget : findsNothing);
+        await tester.tap(find.byTooltip('Semua peta'));
+        await tester.pumpAndSettle();
+        expect(find.byType(MapArt), findsNWidgets(8));
+      }
+    },
+  );
+
+  testWidgets('Pratonton misi Umayyah hanya dibuka atas permintaan', (
     tester,
   ) async {
-    tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = const Size(390, 844);
-    addTearDown(tester.view.reset);
     await tester.pumpWidget(const KembaraApp());
     await tester.pumpAndSettle();
-    final atlas = find.byKey(const ValueKey('atlas-view'));
-    final camera = tester
-        .widget<InteractiveViewer>(atlas)
-        .transformationController!;
-    final port = find.byKey(const ValueKey('map-1'));
-    final center = tester.getCenter(atlas);
-    final distance = (tester.getCenter(port) - center).distance;
-    await tester.tap(port);
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 440));
-    expect(camera.value.entry(0, 0), greaterThan(1));
-    expect((tester.getCenter(port) - center).distance, lessThan(distance));
-    expect(find.text('Baghdad · Abbasiyah'), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('map-0')));
     await tester.pumpAndSettle();
-    expect(find.text('Baghdad · Abbasiyah'), findsOneWidget);
-    await tester.tap(find.byTooltip('Semua peta'));
+    expect(find.text('Rahsia Mozek Emas'), findsNothing);
+    await tester.tap(find.text('Misi'));
     await tester.pumpAndSettle();
-    expect(camera.value.isIdentity(), isTrue);
-    expect(find.byType(MapArt), findsNWidgets(8));
+    expect(find.text('Rahsia Mozek Emas'), findsOneWidget);
+    expect(find.text('1. Cari tiga petunjuk'), findsOneWidget);
+    expect(find.text('2. Sambung mozek'), findsOneWidget);
+    // Small screens may only build the last item when the list scrolls.
+    final lastStage = find.text('3. Teka ibu kota');
+    await tester.scrollUntilVisible(
+      lastStage,
+      180,
+      scrollable: find.descendant(
+        of: find.byType(ListView),
+        matching: find.byType(Scrollable),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(lastStage.hitTestable(), findsOneWidget);
+    await tester.tap(find.text('Kembali ke peta'));
+    await tester.pumpAndSettle();
+    expect(find.text('Rahsia Mozek Emas'), findsNothing);
+    expect(find.text('Damsyik · Umayyah'), findsOneWidget);
   });
 }
