@@ -1,0 +1,15 @@
+.dart_tool/
+.packages
+.pub/
+.pub-cache/
+.flutter-plugins*
+build/
+coverage/
+*.iml
+.idea/
+.DS_Store
+node_modules/
+*.jks
+*.keystore
+key.properties
+*.log
