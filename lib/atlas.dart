@@ -25,14 +25,11 @@ class MapArt extends StatelessWidget {
   final bool thumbnail;
   final int index;
   @override
-  Widget build(BuildContext context) => Hero(
-    tag: 'atlas-$index',
-    child: Image.asset(
-      'assets/maps/${index + 1}.webp',
-      fit: BoxFit.contain,
-      cacheWidth: thumbnail ? 540 : null,
-      excludeFromSemantics: true,
-      filterQuality: FilterQuality.medium,
-    ),
+  Widget build(BuildContext context) => Image.asset(
+    'assets/maps/${index + 1}.webp',
+    fit: thumbnail ? BoxFit.cover : BoxFit.contain,
+    cacheWidth: thumbnail ? 540 : null,
+    excludeFromSemantics: true,
+    filterQuality: FilterQuality.medium,
   );
 }

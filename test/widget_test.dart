@@ -36,7 +36,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('map-7')));
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 650));
+    await tester.pump(const Duration(milliseconds: 800));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.pumpAndSettle();
     expect(find.text('Istanbul · Uthmaniyah'), findsOneWidget);
     final viewer = tester.widget<InteractiveViewer>(
@@ -63,5 +65,55 @@ void main() {
     ]) {
       expect((await rootBundle.load(asset)).lengthInBytes, greaterThan(0));
     }
+  });
+  testWidgets('Zum manual, seret atlas dan lihat semua peta semula', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const KembaraApp());
+    await tester.pumpAndSettle();
+    final atlas = find.byKey(const ValueKey('atlas-view'));
+    final camera = tester
+        .widget<InteractiveViewer>(atlas)
+        .transformationController!;
+    expect(camera.value.isIdentity(), isTrue);
+    await tester.tap(find.byTooltip('Zum masuk atlas'));
+    await tester.pumpAndSettle();
+    expect(camera.value.entry(0, 0), greaterThan(1));
+    final x = camera.value.entry(0, 3);
+    await tester.drag(atlas, const Offset(65, 0));
+    await tester.pumpAndSettle();
+    expect(camera.value.entry(0, 3), greaterThan(x));
+    await tester.tap(find.byTooltip('Lihat semua peta'));
+    await tester.pumpAndSettle();
+    expect(camera.value.isIdentity(), isTrue);
+  });
+
+  testWidgets('Kamera mendekati peta pilihan sebelum bandar dibuka', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(390, 844);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const KembaraApp());
+    await tester.pumpAndSettle();
+    final atlas = find.byKey(const ValueKey('atlas-view'));
+    final camera = tester
+        .widget<InteractiveViewer>(atlas)
+        .transformationController!;
+    final port = find.byKey(const ValueKey('map-1'));
+    final center = tester.getCenter(atlas);
+    final distance = (tester.getCenter(port) - center).distance;
+    await tester.tap(port);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 440));
+    expect(camera.value.entry(0, 0), greaterThan(1));
+    expect((tester.getCenter(port) - center).distance, lessThan(distance));
+    expect(find.text('Baghdad · Abbasiyah'), findsNothing);
+    await tester.pumpAndSettle();
+    expect(find.text('Baghdad · Abbasiyah'), findsOneWidget);
+    await tester.tap(find.byTooltip('Semua peta'));
+    await tester.pumpAndSettle();
+    expect(camera.value.isIdentity(), isTrue);
+    expect(find.byType(MapArt), findsNWidgets(8));
   });
 }

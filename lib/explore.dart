@@ -25,8 +25,8 @@ class _ExplorePageState extends State<ExplorePage> {
   @override
   void initState() {
     super.initState();
-    // Let the illustration complete its Hero flight before creating WebGL.
-    timer = Timer(const Duration(milliseconds: 430), () {
+    // Keep the map visible while the page fades in before creating WebGL.
+    timer = Timer(const Duration(milliseconds: 300), () {
       if (!mounted) return;
       setState(() => open = true);
       timer = Timer(const Duration(seconds: 15), () => onReady(false));

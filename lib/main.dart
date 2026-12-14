@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import 'atlas.dart';
+import 'chart.dart';
 import 'explore.dart';
 
 void main() => runApp(const KembaraApp());
@@ -28,16 +29,128 @@ class KembaraApp extends StatelessWidget {
 
 class AtlasPage extends StatelessWidget {
   const AtlasPage({super.key});
-  void help(BuildContext context) => showDialog<void>(
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    body: SafeArea(
+      child: LayoutBuilder(
+        builder: (context, c) =>
+            _Voyage(key: ValueKey(c.biggest), chart: ChartLayout(c.biggest)),
+      ),
+    ),
+  );
+}
+
+class _Voyage extends StatefulWidget {
+  const _Voyage({super.key, required this.chart});
+  final ChartLayout chart;
+  @override
+  State<_Voyage> createState() => _VoyageState();
+}
+
+class _VoyageState extends State<_Voyage> with SingleTickerProviderStateMixin {
+  final camera = TransformationController();
+  late final AnimationController flight = AnimationController(vsync: this);
+  late Matrix4 from, to;
+  bool entering = false;
+  ChartLayout get chart => widget.chart;
+
+  @override
+  void initState() {
+    super.initState();
+    flight.addListener(() {
+      final t = Curves.easeInOutCubic.transform(flight.value);
+      final a = from.getTranslation(), b = to.getTranslation();
+      final zoom = from.entry(0, 0) * (1 - t) + to.entry(0, 0) * t;
+      camera.value = Matrix4.identity()
+        ..translateByDouble(
+          a.x * (1 - t) + b.x * t,
+          a.y * (1 - t) + b.y * t,
+          0,
+          1,
+        )
+        ..scaleByDouble(zoom, zoom, 1, 1);
+    });
+  }
+
+  @override
+  void dispose() {
+    flight.dispose();
+    camera.dispose();
+    super.dispose();
+  }
+
+  Matrix4 focused(Offset point, double scale) {
+    final view = chart.size;
+    final delta = view.center(Offset.zero) - point * scale;
+    return Matrix4.identity()
+      ..translateByDouble(
+        delta.dx.clamp(view.width * (1 - scale), 0.0),
+        delta.dy.clamp(view.height * (1 - scale), 0.0),
+        0,
+        1,
+      )
+      ..scaleByDouble(scale, scale, 1, 1);
+  }
+
+  Future<void> travel(Matrix4 goal, int ms) async {
+    from = camera.value.clone();
+    to = goal;
+    flight.duration = Duration(milliseconds: ms);
+    await flight.forward(from: 0).orCancel;
+  }
+
+  Future<void> zoom(double factor) async {
+    if (entering) return;
+    final scale = (camera.value.entry(0, 0) * factor).clamp(1.0, 6.0);
+    final center = camera.toScene(chart.size.center(Offset.zero));
+    try {
+      await travel(focused(center, scale), 320);
+    } on TickerCanceled {
+      return;
+    }
+  }
+
+  Future<void> visit(int index) async {
+    if (entering) return;
+    setState(() => entering = true);
+    precacheImage(AssetImage('assets/maps/${index + 1}.webp'), context);
+    final scale = (chart.size.shortestSide * .75 / chart.diameter).clamp(
+      3.0,
+      6.0,
+    );
+    final target = chart.point(index.toDouble());
+    try {
+      await travel(
+        focused(target, math.max(scale, camera.value.entry(0, 0))),
+        730,
+      );
+      if (!mounted) return;
+      await Navigator.of(context).push(
+        PageRouteBuilder<void>(
+          transitionDuration: const Duration(milliseconds: 290),
+          reverseTransitionDuration: const Duration(milliseconds: 220),
+          pageBuilder: (_, _, _) => ExplorePage(index: index),
+          transitionsBuilder: (_, animation, _, child) =>
+              FadeTransition(opacity: animation, child: child),
+        ),
+      );
+      if (mounted) await travel(Matrix4.identity(), 540);
+    } on TickerCanceled {
+      return;
+    } finally {
+      if (mounted) setState(() => entering = false);
+    }
+  }
+
+  void help() => showDialog<void>(
     context: context,
     builder: (context) => AlertDialog(
       title: const Text('Cara meneroka', style: heading),
       scrollable: true,
       content: const Text(
-        'Pilih satu peta untuk membuka bandar 3D. Tekan nama tempat untuk melihatnya dari dekat.\n\n'
-        'Seret dengan satu jari atau tetikus untuk memutar. Cubit dengan dua jari atau gunakan roda tetikus untuk zum.\n\n'
-        'Alihkan pandangan dengan dua jari atau seret sambil menekan butang kanan tetikus. Tekan ikon sasaran untuk kembali ke tengah.\n\n'
-        'Pilih “Peta asal” untuk melihat ilustrasi. Tekan anak panah kembali untuk memilih kerajaan lain.',
+        'Ikut laluan emas dari 1 hingga 8 atau tekan mana-mana kerajaan. Kamera akan mendekat sebelum bandar 3D dibuka.\n\n'
+        'Cubit atau gunakan roda tetikus untuk zum. Seret atlas selepas zum masuk. Tekan ikon sasaran untuk melihat semua peta semula.\n\n'
+        'Dalam bandar 3D, seret untuk memutar dan tekan nama tempat untuk mendekat. Pilih “Peta asal” untuk melihat ilustrasi penuh.',
       ),
       actions: [
         FilledButton(
@@ -48,183 +161,322 @@ class AtlasPage extends StatelessWidget {
     ),
   );
 
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    body: DecoratedBox(
-      decoration: const BoxDecoration(
-        gradient: RadialGradient(
-          center: Alignment(0, -.55),
-          radius: 1.18,
-          colors: [Color(0xff1a5757), ink, Color(0xff051f28)],
-        ),
+  Widget controls() {
+    final compact = chart.compact && !chart.portrait;
+    Widget button(String label, IconData icon, VoidCallback tap) => IconButton(
+      tooltip: label,
+      onPressed: tap,
+      color: gold,
+      icon: Icon(icon, size: 23),
+      constraints: const BoxConstraints(minWidth: 46, minHeight: 46),
+    );
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: const Color(0xed062a2c),
+        borderRadius: BorderRadius.circular(38),
+        border: Border.all(color: const Color(0xffc19a57)),
+        boxShadow: const [BoxShadow(color: Colors.black45, blurRadius: 12)],
       ),
-      child: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, c) {
-            final wide = c.maxWidth > c.maxHeight * 1.06;
-            final compact = c.maxHeight < 510;
-            final columns = wide ? 4 : 2, rows = 8 ~/ columns;
-            final gap = math.min(c.maxWidth, c.maxHeight) < 500 ? 9.0 : 16.0;
-            final header = compact
-                ? 50.0
-                : c.maxHeight < 720
-                ? 76.0
-                : 104.0;
-            final h = (c.maxHeight - header - gap * rows) / rows;
-            final w = (c.maxWidth - gap * (columns + 1)) / columns;
-            final caption = math.min(h * .23, w > 240 ? 43.0 : 31.0);
-            final width = math.min(410.0, math.min(w, (h - caption) * 1.5));
-            final height = width / 1.5 + caption;
-            final area = columns * width + (columns - 1) * gap;
-            return Center(
-              child: SizedBox(
-                width: area,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    SizedBox(
-                      height: header,
-                      child: Row(
+      child: Flex(
+        direction: compact ? Axis.vertical : Axis.horizontal,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          button('Zum keluar atlas', Icons.remove, () => zoom(1 / 1.45)),
+          button('Lihat semua peta', Icons.center_focus_strong, () => zoom(0)),
+          button('Zum masuk atlas', Icons.add, () => zoom(1.45)),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final d = chart.diameter;
+    final compact = chart.compact;
+    final portrait = chart.portrait;
+    final w = chart.size.width;
+    return AbsorbPointer(
+      absorbing: entering,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          InteractiveViewer(
+            key: const ValueKey('atlas-view'),
+            transformationController: camera,
+            minScale: 1,
+            maxScale: 6,
+            onInteractionStart: (_) => flight.stop(),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Image.asset(
+                  portrait
+                      ? 'assets/atlas/sea_tall.webp'
+                      : 'assets/atlas/sea.webp',
+                  fit: BoxFit.fill,
+                  excludeFromSemantics: true,
+                ),
+                RepaintBoundary(
+                  child: CustomPaint(painter: VoyagePainter(chart)),
+                ),
+                for (int i = 0; i < places.length; i++)
+                  Positioned.fromRect(
+                    rect: Rect.fromCenter(
+                      center: chart.point(i.toDouble()),
+                      width: d * 1.24,
+                      height: d * 1.36,
+                    ),
+                    child: _Port(index: i, diameter: d, onTap: () => visit(i)),
+                  ),
+              ],
+            ),
+          ),
+          IgnorePointer(
+            child: ValueListenableBuilder<Matrix4>(
+              valueListenable: camera,
+              builder: (context, matrix, title) => AnimatedOpacity(
+                opacity: entering || matrix.entry(0, 0) > 1.02 ? 0 : 1,
+                duration: const Duration(milliseconds: 140),
+                child: title,
+              ),
+              child: Align(
+                alignment: Alignment.topCenter,
+                child: Padding(
+                  padding: EdgeInsets.only(
+                    top: compact ? 2 : chart.size.height * .023,
+                  ),
+                  child: SizedBox(
+                    width: w * .65,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Column(
                         children: [
-                          Icon(
-                            Icons.explore_rounded,
-                            size: compact ? 30 : 46,
-                            color: gold,
+                          Text(
+                            'Jejak Khalifah',
+                            style: heading.copyWith(
+                              color: const Color(0xffffe1a3),
+                              fontSize: compact
+                                  ? 24
+                                  : math.min(42.0, chart.size.height * .047),
+                              shadows: const [
+                                Shadow(
+                                  color: Colors.black,
+                                  blurRadius: 9,
+                                  offset: Offset(1, 3),
+                                ),
+                              ],
+                            ),
                           ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              alignment: Alignment.centerLeft,
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'Jejak Khalifah',
-                                    style: heading.copyWith(
-                                      fontSize: compact
-                                          ? 20
-                                          : w > 240
-                                          ? 35
-                                          : 27,
-                                    ),
-                                  ),
-                                  if (!compact)
-                                    Text(
-                                      'Pilih peta untuk meneroka bandar 3D',
-                                      style: TextStyle(
-                                        color: mint,
-                                        fontSize: w > 240 ? 16 : 13,
-                                      ),
-                                    ),
+                          if (!compact)
+                            Text(
+                              'Pilih kerajaan untuk diteroka',
+                              style: TextStyle(
+                                color: cream,
+                                fontSize: w < 550 ? 14 : 16,
+                                shadows: const [
+                                  Shadow(color: Colors.black, blurRadius: 6),
                                 ],
                               ),
                             ),
-                          ),
-                          IconButton(
-                            tooltip: 'Cara meneroka',
-                            icon: const Icon(Icons.help_outline_rounded),
-                            onPressed: () => help(context),
-                          ),
                         ],
                       ),
                     ),
-                    Wrap(
-                      spacing: gap,
-                      runSpacing: gap,
-                      children: [
-                        for (int i = 0; i < places.length; i++)
-                          SizedBox(
-                            width: width,
-                            height: height,
-                            child: _MapCard(index: i, caption: caption),
-                          ),
-                      ],
-                    ),
-                    SizedBox(height: gap),
-                  ],
+                  ),
                 ),
               ),
-            );
-          },
-        ),
+            ),
+          ),
+          Positioned(
+            right: compact ? 8 : 14,
+            top: compact ? 6 : 18,
+            child: AnimatedOpacity(
+              opacity: entering ? 0 : 1,
+              duration: const Duration(milliseconds: 160),
+              child: IconButton.filled(
+                tooltip: 'Cara meneroka',
+                onPressed: help,
+                style: IconButton.styleFrom(
+                  backgroundColor: const Color(0xdb082c30),
+                  foregroundColor: gold,
+                  side: const BorderSide(color: Color(0xffc19a57)),
+                ),
+                icon: const Icon(Icons.question_mark_rounded, size: 21),
+              ),
+            ),
+          ),
+          Positioned(
+            right: portrait
+                ? null
+                : compact
+                ? 10
+                : 24,
+            left: portrait ? 0 : null,
+            width: portrait ? w : null,
+            bottom: portrait
+                ? chart.size.height * .047
+                : compact
+                ? 12
+                : 24,
+            child: AnimatedOpacity(
+              opacity: entering ? 0 : 1,
+              duration: const Duration(milliseconds: 160),
+              child: Center(child: controls()),
+            ),
+          ),
+        ],
       ),
-    ),
-  );
+    );
+  }
 }
 
-class _MapCard extends StatelessWidget {
-  const _MapCard({required this.index, required this.caption});
+class _Port extends StatefulWidget {
+  const _Port({
+    required this.index,
+    required this.diameter,
+    required this.onTap,
+  });
   final int index;
-  final double caption;
+  final double diameter;
+  final VoidCallback onTap;
+  @override
+  State<_Port> createState() => _PortState();
+}
+
+class _PortState extends State<_Port> {
+  bool active = false;
   @override
   Widget build(BuildContext context) {
-    final p = places[index];
+    final i = widget.index;
+    final d = widget.diameter;
+    final p = places[i];
+    final long = i == 2;
+    final font = math.min(19.0, d * .151);
     return Semantics(
       button: true,
-      label: '${index + 1}. ${p.era}, ${p.city}. Teroka dalam 3D',
-      child: Material(
-        color: const Color(0xff12474c),
-        elevation: 5,
-        shadowColor: Colors.black54,
-        clipBehavior: Clip.antiAlias,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(13),
-          side: const BorderSide(color: Color(0xb9efc479)),
-        ),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+      label: '${i + 1}. ${p.era}, ${p.city}',
+      child: FocusableActionDetector(
+        mouseCursor: SystemMouseCursors.click,
+        onShowHoverHighlight: (b) => setState(() => active = b),
+        onShowFocusHighlight: (b) => setState(() => active = b),
+        actions: {
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              widget.onTap();
+              return null;
+            },
+          ),
+        },
+        child: GestureDetector(
+          key: ValueKey('map-$i'),
+          onTap: widget.onTap,
+          behavior: HitTestBehavior.opaque,
+          child: AnimatedScale(
+            scale: active ? 1.06 : 1,
+            duration: const Duration(milliseconds: 160),
+            child: Stack(
+              alignment: Alignment.center,
               children: [
-                Expanded(child: MapArt(index, thumbnail: true)),
-                SizedBox(
-                  height: caption,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            alignment: Alignment.centerLeft,
-                            child: Text(
-                              p.era,
-                              style: heading.copyWith(fontSize: caption * .49),
-                            ),
-                          ),
+                Container(
+                  width: d,
+                  height: d,
+                  padding: EdgeInsets.all(d * .038),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: const LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        Color(0xffffefae),
+                        Color(0xffa8601d),
+                        Color(0xffffe8a4),
+                        Color(0xffcf8a32),
+                      ],
+                    ),
+                    boxShadow: [
+                      const BoxShadow(
+                        color: Colors.black87,
+                        blurRadius: 8,
+                        offset: Offset(0, 5),
+                      ),
+                      if (active) const BoxShadow(color: gold, blurRadius: 15),
+                    ],
+                  ),
+                  child: DecoratedBox(
+                    decoration: const BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: ink,
+                    ),
+                    child: Padding(
+                      padding: EdgeInsets.all(d * .018),
+                      child: ClipOval(child: MapArt(i, thumbnail: true)),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  top: d * .068,
+                  child: Container(
+                    width: d * .25,
+                    height: d * .25,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: const Color(0xffffde8f),
+                      border: Border.all(
+                        color: const Color(0xff814918),
+                        width: 1.4,
+                      ),
+                    ),
+                    child: FittedBox(
+                      child: Text(
+                        '${i + 1}',
+                        style: heading.copyWith(
+                          height: 1.1,
+                          fontSize: d * .16,
+                          color: ink,
                         ),
-                        Icon(
-                          Icons.arrow_forward_rounded,
-                          size: caption * .58,
-                          color: gold,
+                      ),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  top: d * (long ? .92 : 1.027),
+                  child: Container(
+                    constraints: BoxConstraints(
+                      maxWidth: d * 1.22,
+                      maxHeight: d * (long ? .43 : .32),
+                    ),
+                    padding: EdgeInsets.symmetric(
+                      vertical: d * .032,
+                      horizontal: d * .072,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xff082e32),
+                      borderRadius: BorderRadius.circular(d * .085),
+                      border: Border.all(color: gold, width: 1.1),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Colors.black54,
+                          blurRadius: 5,
+                          offset: Offset(0, 2),
                         ),
                       ],
+                    ),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        long ? 'Umayyah\nAndalusia' : p.era,
+                        textAlign: TextAlign.center,
+                        style: heading.copyWith(
+                          fontSize: long ? font * .9 : font,
+                          height: 1.14,
+                        ),
+                      ),
                     ),
                   ),
                 ),
               ],
             ),
-            Material(
-              type: MaterialType.transparency,
-              child: InkWell(
-                key: ValueKey('map-$index'),
-                hoverColor: const Color(0x28ffda82),
-                onTap: () => Navigator.of(context).push(
-                  PageRouteBuilder<void>(
-                    transitionDuration: const Duration(milliseconds: 420),
-                    reverseTransitionDuration: const Duration(
-                      milliseconds: 300,
-                    ),
-                    pageBuilder: (_, _, _) => ExplorePage(index: index),
-                    transitionsBuilder: (_, animation, _, child) =>
-                        FadeTransition(opacity: animation, child: child),
-                  ),
-                ),
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );

@@ -1,6 +1,8 @@
 # Jejak Khalifah
 
-Atlas permainan sejarah Islam dalam Flutter untuk Android dan web. Versi pertama ini membolehkan pemain memilih satu daripada lapan peta, memutar bandar 3D dan meneroka tiga tempat di setiap bandar. Semua peta kelihatan pada skrin pertama.
+Dalam atlas 2D ini, lapan peta kerajaan mengelilingi kompas. Ikut laluan emas dari Umayyah hingga Uthmaniyah atau terus pilih kerajaan yang ingin diteroka. Kamera akan mendekati peta itu sebelum bandar 3D dibuka.
+
+![Pandangan keseluruhan atlas dalam orientasi melintang](docs/atlas-lebar.jpg)
 
 | Semua peta | Putaran di Istanbul | Zum di Damsyik |
 | --- | --- | --- |
@@ -26,7 +28,10 @@ Untuk menjalankan aplikasi dari terminal, gunakan `flutter run -d chrome` atau p
 
 | Tindakan | Kawalan |
 | --- | --- |
-| Buka bandar | Tekan mana-mana peta untuk zum masuk secara automatik |
+| Zum atlas 2D | Cubit dengan dua jari, gunakan roda tetikus atau tekan + dan − |
+| Alih atlas | Zum masuk, kemudian seret dengan satu jari atau tetikus |
+| Lihat semua peta | Tekan ikon sasaran pada atlas |
+| Buka bandar | Tekan satu bulatan bernombor atau nama kerajaan untuk zum masuk secara automatik |
 | Putar dan condongkan kamera | Seret dengan satu jari atau butang kiri tetikus |
 | Zum | Cubit dengan dua jari, tatal roda tetikus atau tekan + dan − |
 | Alih pandangan | Seret dengan dua jari atau butang kanan tetikus |
@@ -34,7 +39,7 @@ Untuk menjalankan aplikasi dari terminal, gunakan `flutter run -d chrome` atau p
 | Kembali ke tengah | Tekan ikon sasaran |
 | Tunjukkan atau sembunyikan nama tempat | Tekan ikon pin |
 | Bandingkan dengan ilustrasi | Tekan **Peta asal** dan **Lihat 3D** |
-| Pilih peta lain | Tekan anak panah kembali |
+| Pilih peta lain | Tekan anak panah kembali untuk melihat kesemua lapan peta |
 
 ## Peta dan laluan
 
@@ -53,7 +58,8 @@ Susun atur bandar dan tempat persinggahan ialah tafsiran kreatif untuk permainan
 
 ## Kod dan aset
 
-- `lib/main.dart` mengawal susun atur lapan peta dan peralihan zum.
+- `lib/main.dart` mengawal kamera atlas, sentuhan dan peralihan zum.
+- `lib/chart.dart` menentukan kedudukan lapan peta dan melukis kompas serta laluan. Latar laut dalam `assets/atlas/` berubah mengikut orientasi skrin.
 - `lib/atlas.dart` menyimpan nama bandar, kerajaan dan tahun. Ilustrasi asal dalam `assets/maps/` mengikut turutan jadual.
 - `lib/explore.dart` mengurus kawalan kamera dan paparan ilustrasi yang boleh dizum.
 - `scene_src/model.js` membina geometri bandar, laluan dan tempat persinggahan. `scene_src/atlas.js` mengurus kamera dan gerak isyarat dengan Three.js.
