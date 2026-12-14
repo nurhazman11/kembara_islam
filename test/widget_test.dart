@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:kembara_islam/atlas.dart';
 import 'package:kembara_islam/main.dart';
+import 'package:kembara_islam/journey.dart';
 import 'package:kembara_islam/scene.dart';
 
 void main() {
@@ -96,7 +97,7 @@ void main() {
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = const Size(390, 844);
       addTearDown(tester.view.reset);
-      await tester.pumpWidget(const KembaraApp());
+      await tester.pumpWidget(KembaraApp(journey: JourneyProgress(done: 4)));
       await tester.pumpAndSettle();
       final camera = tester
           .widget<InteractiveViewer>(find.byKey(const ValueKey('atlas-view')))
@@ -137,6 +138,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Damsyik · Umayyah'), findsOneWidget);
     await tester.tap(find.text('Misi'));
+    await tester.pumpAndSettle();
+    expect(find.text('Laluan Damsyik'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('stop-1')));
     await tester.pumpAndSettle();
     expect(find.text('Rahsia Mozek Emas'), findsOneWidget);
   });

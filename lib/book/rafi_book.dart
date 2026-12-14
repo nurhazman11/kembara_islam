@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../atlas.dart';
+import '../journey.dart';
 import '../umayyah_mission.dart';
 import 'reader.dart';
 import 'umayyah.dart';
@@ -20,6 +21,8 @@ const titleStyle = TextStyle(
   height: 1.2,
 );
 
+enum BookResult { completed, travel }
+
 enum Section { notes, mission, quiz, references }
 
 class RafiBook extends StatefulWidget {
@@ -27,15 +30,21 @@ class RafiBook extends StatefulWidget {
     super.key,
     required this.progress,
     this.initial = Section.notes,
+    this.checkpoint,
+    this.fromMap = false,
+    this.replay = false,
   });
   final BookProgress progress;
   final Section initial;
+  final int? checkpoint;
+  final bool fromMap, replay;
   @override
   State<RafiBook> createState() => _RafiBookState();
 }
 
 class _RafiBookState extends State<RafiBook> with WidgetsBindingObserver {
   late Section section = widget.initial;
+  int? get cp => widget.checkpoint;
   BookProgress get data => widget.progress;
   late final reader = MalayReader(finish, unavailable);
   bool playing = false;
@@ -96,6 +105,10 @@ class _RafiBookState extends State<RafiBook> with WidgetsBindingObserver {
 
   void change(Section dest, {int? page}) {
     stop();
+    if (dest == Section.mission && cp == null && widget.fromMap) {
+      Navigator.pop(context, BookResult.travel);
+      return;
+    }
     if (scroll.hasClients) scroll.jumpTo(0);
     setState(() {
       if (page != null) {
@@ -404,11 +417,23 @@ class _RafiBookState extends State<RafiBook> with WidgetsBindingObserver {
                 ),
               ),
               FilledButton(
-                onPressed: last ? () => change(Section.mission) : () => turn(1),
+                onPressed: last
+                    ? () => change(cp == 4 ? Section.quiz : Section.mission)
+                    : () => turn(1),
                 style: FilledButton.styleFrom(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                 ),
-                child: Text(last ? 'Mula misi' : 'Selak'),
+                child: Text(
+                  !last
+                      ? 'Selak'
+                      : cp == 4
+                      ? 'Kuiz'
+                      : cp == 2
+                      ? 'Jawab'
+                      : cp == null
+                      ? 'Mula misi'
+                      : 'Misi',
+                ),
               ),
             ],
           ),
@@ -422,8 +447,29 @@ class _RafiBookState extends State<RafiBook> with WidgetsBindingObserver {
     if (i == questions.length) {
       return Column(
         children: [
-          const Icon(Icons.workspace_premium_rounded, size: 62, color: bronze),
+          if (cp == 4 && data.score >= passingScore)
+            const DamascusStamp()
+          else
+            const Icon(
+              Icons.workspace_premium_rounded,
+              size: 62,
+              color: bronze,
+            ),
           Text('Skor ${data.score} / ${questions.length}', style: titleStyle),
+          if (cp == 4)
+            if (data.score >= passingScore)
+              FilledButton.icon(
+                onPressed: () => Navigator.pop(context, BookResult.completed),
+                icon: const Icon(Icons.verified),
+                label: Text(
+                  widget.replay ? 'Kembali ke Damsyik' : 'Ambil cop Damsyik',
+                ),
+              )
+            else
+              const Text(
+                'Perlu $passingScore jawapan betul untuk membuka Baghdad. Cuba lagi!',
+                textAlign: TextAlign.center,
+              ),
           const SizedBox(height: 14),
           Text(
             data.score == questions.length
@@ -444,10 +490,14 @@ class _RafiBookState extends State<RafiBook> with WidgetsBindingObserver {
                 style: const TextStyle(color: ink, fontSize: 14),
               ),
             ),
-          FilledButton(
-            onPressed: () => setState(data.replayQuiz),
-            child: const Text('Cuba lagi'),
-          ),
+          if (cp != 4 || data.score < passingScore)
+            FilledButton(
+              onPressed: () {
+                scroll.jumpTo(0);
+                setState(data.replayQuiz);
+              },
+              child: const Text('Cuba lagi'),
+            ),
         ],
       );
     }
@@ -461,6 +511,10 @@ class _RafiBookState extends State<RafiBook> with WidgetsBindingObserver {
           style: const TextStyle(color: bronze, letterSpacing: 1.5),
         ),
         const SizedBox(height: 12),
+        if (cp == 4 && !widget.replay)
+          const Text(
+            'Jawab sekurang-kurangnya $passingScore soalan dengan betul untuk membuka Baghdad.',
+          ),
         Text(q.text, style: titleStyle),
         const SizedBox(height: 18),
         for (final (n, choice) in q.choices.indexed)
@@ -542,7 +596,9 @@ class _RafiBookState extends State<RafiBook> with WidgetsBindingObserver {
                           alignment: Alignment.centerLeft,
                           fit: BoxFit.scaleDown,
                           child: Text(
-                            'Buku Rafi · Umayyah',
+                            cp == null
+                                ? 'Buku Rafi · Umayyah'
+                                : 'CP $cp · ${stops[cp! - 1].site}',
                             style: heading.copyWith(fontSize: 20),
                           ),
                         ),
@@ -609,6 +665,12 @@ class _RafiBookState extends State<RafiBook> with WidgetsBindingObserver {
                                       child: switch (section) {
                                         Section.mission => UmayyahMission(
                                           progress: data,
+                                          onComplete: cp == null
+                                              ? null
+                                              : () => Navigator.pop(
+                                                  context,
+                                                  BookResult.completed,
+                                                ),
                                           onQuiz: () => change(Section.quiz),
                                           onNote: () => change(
                                             Section.notes,
@@ -652,25 +714,48 @@ class _RafiBookState extends State<RafiBook> with WidgetsBindingObserver {
                       (Icons.quiz_outlined, 'Kuiz'),
                       (Icons.library_books_outlined, 'Rujukan'),
                     ].indexed)
-                      Expanded(
-                        child: Semantics(
-                          selected: section.index == i,
-                          child: TextButton(
-                            onPressed: () => change(Section.values[i]),
-                            style: TextButton.styleFrom(
-                              padding: const EdgeInsets.symmetric(vertical: 8),
-                              foregroundColor: section.index == i ? gold : mint,
-                            ),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                if (!small) Icon(item.$1, size: 22),
-                                FittedBox(child: Text(item.$2)),
-                              ],
+                      if (cp == null ||
+                          i == 0 ||
+                          i == 3 ||
+                          (i == 1 && cp != 4) ||
+                          (i == 2 && cp == 4))
+                        Expanded(
+                          child: Semantics(
+                            selected: section.index == i,
+                            child: TextButton(
+                              onPressed: () => change(Section.values[i]),
+                              style: TextButton.styleFrom(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 8,
+                                ),
+                                foregroundColor: section.index == i
+                                    ? gold
+                                    : mint,
+                              ),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  if (!small) Icon(item.$1, size: 22),
+                                  FittedBox(
+                                    child: Text(
+                                      i == 1 && cp == 2
+                                          ? 'Jawab'
+                                          : i == 1 &&
+                                                cp == null &&
+                                                widget.fromMap
+                                          ? 'Laluan'
+                                          : i == 2 &&
+                                                cp == null &&
+                                                widget.fromMap
+                                          ? 'Latihan'
+                                          : item.$2,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ),
-                      ),
                   ],
                 ),
               ],

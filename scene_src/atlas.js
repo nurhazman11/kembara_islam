@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { createJourney } from './journey.js';
 import { buildMap } from './model.js';
 
 const notify = event => {
@@ -28,7 +29,7 @@ function mount(id){
   Object.assign(sun.shadow.camera,{top:20,bottom:-20,left:-20,right:20,near:1,far:70});
   sun.shadow.mapSize.set(1536,1536);sun.shadow.bias=-.00035;sun.shadow.normalBias=.032;
   scene.add(sun);
-  const {points,labels}=buildMap(scene,id);
+  const {points,labels,route}=buildMap(scene,id);
   const camera=new T.OrthographicCamera(-1,1,1,-1,.1,180);
   const controls=new OrbitControls(camera,surface);
   controls.minPolarAngle=.16;controls.maxPolarAngle=1.29;
@@ -37,15 +38,35 @@ function mount(id){
   controls.zoomToCursor=true;controls.rotateSpeed=.57;
   const pins=labels.map((label,i)=>{
     const el=document.createElement('button');el.className='pin';
-    el.textContent=(i===2?'★ ':'')+label;
+    el.textContent=(!route&&i===2?'★ ':'')+label;
     el.onclick=()=>command('place'+i);
     document.getElementById('tags').append(el);return el;
   });
   const pos=new T.Vector3();
   let frame=0,flight=null,showPins=true;
+  const journey=route?createJourney(scene,route,pins,camera,controls,notify,request):null;
+  // Tap the clue tokens attached to the boat, gardens and the mosque.
+  const clue=document.getElementById('clue');
+  if(journey){
+    for(const [x,y,z,name,hint] of [
+      [-7,2,-1.2,'Perahu','Jambatan • Cari jalur air biru di bawah gambar. Sambungkan sungai dari kiri ke kanan.'],
+      [11.5,2.1,-5.7,'Kebun','Bengkel • Cari pokok berbuah, gerbang bangunan dan air sungai yang berwarna biru.'],
+      [-3.1,4,-7.2,'Menara','Masjid • Al-Walid I mengarahkan pembinaan masjid. Deretan gerbang menyokong bumbung ruang solat.']
+    ]){
+      const el=document.createElement('button');
+      el.className='pin clue';el.textContent='?';
+      el.setAttribute('aria-label','Petunjuk '+name);
+      document.getElementById('tags').append(el);
+      points.push(new T.Vector3(x,y,z));pins.push(el);
+      const target=points.length-1;
+      el.onclick=()=>{command('place'+target);clue.textContent=hint+'   ×';clue.hidden=false;};
+    }
+    clue.onclick=()=>{clue.hidden=true;command('home');};
+  }
   function request(){if(!frame)frame=requestAnimationFrame(draw);}
   function draw(now){
     frame=0;
+    journey?.step(now);
     if(flight){
       const f=flight, t=Math.min(1,(now-f.start)/f.ms), k=t*t*(3-2*t);
       controls.target.lerpVectors(f.origin,f.target,k);
@@ -56,15 +77,21 @@ function mount(id){
     }
     renderer.render(scene,camera);
     const rects=[];
-    for(let i=2;i>=0;i--){
+    for(let i=0;i<pins.length;i++){
       const el=pins[i];
-      pos.copy(points[i]).project(camera);
+      pos.copy(points[i]);
+      if(journey && i<5)pos.y+=journey.offset(i);
+      pos.project(camera);
       const x=(pos.x+1)*innerWidth/2,y=(1-pos.y)*innerHeight/2;
       const w=el.offsetWidth,h=el.offsetHeight;
       const l=Math.max(4,Math.min(innerWidth-w-4,x-w/2));
       let top=Math.max(4,y-h-9);
-      for(const r of rects) if(l<r.right+4 && l+w>r.left-4 && top<r.bottom+3 && top+h>r.top-3)top=r.top-h-5;
-      el.style.visibility=(!showPins||top<0||Math.abs(pos.x)>1||Math.abs(pos.y)>1)?'hidden':'visible';
+      for(let j=0;j<rects.length;j++){
+        const r=rects.find(r=>l<r.right+4 && l+w>r.left-4 && top<r.bottom+3 && top+h>r.top-3);
+        if(!r)break;
+        top=r.top-h-5;
+      }
+      el.style.visibility=(journey?.moving||!showPins||top<0||Math.abs(pos.x)>1||Math.abs(pos.y)>1)?'hidden':'visible';
       if(el.style.visibility==='visible')rects.push({left:l,right:l+w,top,bottom:top+h});
       el.style.transform='translate('+Math.round(l)+'px,'+Math.round(top)+'px)';
     }
@@ -77,6 +104,11 @@ function mount(id){
   }
   const home=new T.Vector3(0,1.3,0);
   function command(msg){
+    if(journey){
+      clue.hidden=true;
+      if(journey.command(msg)){flight=null;return;}
+      if(journey.moving)return;
+    }
     if(msg==='pins'){showPins=!showPins;request();return;}
     if(msg==='pause'){flight=null;return;}
     const yaw=controls.getAzimuthalAngle(),polar=controls.getPolarAngle();
@@ -85,7 +117,8 @@ function mount(id){
       case 'in':case 'out': f.zoom=T.MathUtils.clamp((flight?.zoom??camera.zoom)*(msg==='in'?1.35:1/1.35),.56,6);break;
       case 'left':case 'right':f.goalYaw+=msg==='left'?-.65:.65;break;
       case 'home':f.target.copy(home);f.goalPolar=.78;f.goalYaw=-.185+2*Math.PI*Math.round((yaw+.185)/(2*Math.PI));f.zoom=1;f.ms=620;break;
-      case 'place0':case 'place1':case 'place2':
+      case 'place0':case 'place1':case 'place2':case 'place3':case 'place4':case 'place5':case 'place6':case 'place7':
+        if(!points[Number(msg.at(-1))])return;
         f.target.copy(points[Number(msg.at(-1))]);f.zoom=innerWidth<innerHeight?2.55:2.15;f.goalPolar=.75;f.ms=720;break;
       default:return;
     }
@@ -105,7 +138,7 @@ function mount(id){
   });
   window.addEventListener('resize',resize);
   window.addEventListener('pagehide',()=>{cancelAnimationFrame(frame);controls.dispose();renderer.dispose();renderer.forceContextLoss();},{once:true});
-  resize();command('home');draw(performance.now());notify('ready');
+  resize();command('home');notify('ready');
 }
 const city=new URLSearchParams(location.search).get('city');
 if(city!==null)window.startAtlas(Number(city));

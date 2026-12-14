@@ -6,11 +6,16 @@ import 'atlas.dart';
 import 'chart.dart';
 import 'book/umayyah.dart';
 import 'explore.dart';
+import 'journey.dart';
 
-void main() => runApp(const KembaraApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(KembaraApp(journey: await JourneyProgress.load()));
+}
 
 class KembaraApp extends StatelessWidget {
-  const KembaraApp({super.key});
+  const KembaraApp({super.key, this.journey});
+  final JourneyProgress? journey;
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: 'Jejak Khalifah',
@@ -24,18 +29,20 @@ class KembaraApp extends StatelessWidget {
       scaffoldBackgroundColor: ink,
       iconTheme: const IconThemeData(color: gold),
     ),
-    home: const AtlasPage(),
+    home: AtlasPage(journey: journey),
   );
 }
 
 class AtlasPage extends StatefulWidget {
-  const AtlasPage({super.key});
+  const AtlasPage({super.key, this.journey});
+  final JourneyProgress? journey;
   @override
   State<AtlasPage> createState() => _AtlasPageState();
 }
 
 class _AtlasPageState extends State<AtlasPage> {
   final book = BookProgress();
+  late final journey = widget.journey ?? JourneyProgress();
   @override
   Widget build(BuildContext context) => Scaffold(
     body: SafeArea(
@@ -43,6 +50,7 @@ class _AtlasPageState extends State<AtlasPage> {
         builder: (context, c) => _Voyage(
           key: ValueKey(c.biggest),
           book: book,
+          journey: journey,
           chart: ChartLayout(c.biggest),
         ),
       ),
@@ -51,7 +59,13 @@ class _AtlasPageState extends State<AtlasPage> {
 }
 
 class _Voyage extends StatefulWidget {
-  const _Voyage({super.key, required this.chart, required this.book});
+  const _Voyage({
+    super.key,
+    required this.chart,
+    required this.book,
+    required this.journey,
+  });
+  final JourneyProgress journey;
   final BookProgress book;
   final ChartLayout chart;
   @override
@@ -123,6 +137,30 @@ class _VoyageState extends State<_Voyage> with SingleTickerProviderStateMixin {
 
   Future<void> visit(int index) async {
     if (entering) return;
+    if (index == 1 && !widget.journey.unlocked) {
+      final start = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          scrollable: true,
+          title: const Text('Baghdad masih terkunci'),
+          content: Text(
+            'Selesaikan empat hentian di Damsyik dan dapatkan sekurang-kurangnya $passingScore/5 dalam kuiz akhir.\n\n${widget.journey.done} daripada 4 hentian selesai.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Kembali'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Teroka Damsyik'),
+            ),
+          ],
+        ),
+      );
+      if (mounted && start == true) await visit(0);
+      return;
+    }
     setState(() => entering = true);
     flight.stop();
     try {
@@ -131,8 +169,11 @@ class _VoyageState extends State<_Voyage> with SingleTickerProviderStateMixin {
         PageRouteBuilder<void>(
           transitionDuration: Duration.zero,
           reverseTransitionDuration: const Duration(milliseconds: 180),
-          pageBuilder: (_, _, _) =>
-              ExplorePage(index: index, book: widget.book),
+          pageBuilder: (_, _, _) => ExplorePage(
+            index: index,
+            book: widget.book,
+            journey: widget.journey,
+          ),
           transitionsBuilder: (_, animation, _, child) =>
               FadeTransition(opacity: animation, child: child),
         ),
@@ -149,9 +190,9 @@ class _VoyageState extends State<_Voyage> with SingleTickerProviderStateMixin {
       title: const Text('Cara meneroka', style: heading),
       scrollable: true,
       content: const Text(
-        'Ikut laluan emas dari 1 hingga 8 atau tekan mana-mana kerajaan. Bandar 3D akan terus dibuka.\n\n'
+        'Pilih Umayyah dan tekan Mula. Bantu Rafi selesaikan empat hentian untuk membuka Baghdad. Enam bandar lain boleh diteroka pada bila-bila masa.\n\n'
         'Cubit atau gunakan roda tetikus untuk zum. Seret atlas selepas zum masuk. Tekan ikon sasaran untuk melihat semua peta semula.\n\n'
-        'Dalam bandar 3D, seret untuk memutar dan tekan nama tempat untuk mendekat. Pilih “Peta asal” untuk melihat ilustrasi penuh.',
+        'Di Damsyik, tekan tanda ? untuk petunjuk. Dalam bandar 3D, seret untuk memutar dan tekan nama tempat untuk mendekat. Pilih “Peta asal” untuk melihat ilustrasi penuh.',
       ),
       actions: [
         FilledButton(
@@ -227,7 +268,12 @@ class _VoyageState extends State<_Voyage> with SingleTickerProviderStateMixin {
                       width: d * 1.24,
                       height: d * 1.36,
                     ),
-                    child: _Port(index: i, diameter: d, onTap: () => visit(i)),
+                    child: _Port(
+                      index: i,
+                      locked: i == 1 && !widget.journey.unlocked,
+                      diameter: d,
+                      onTap: () => visit(i),
+                    ),
                   ),
               ],
             ),
@@ -333,10 +379,12 @@ class _VoyageState extends State<_Voyage> with SingleTickerProviderStateMixin {
 class _Port extends StatefulWidget {
   const _Port({
     required this.index,
+    required this.locked,
     required this.diameter,
     required this.onTap,
   });
   final int index;
+  final bool locked;
   final double diameter;
   final VoidCallback onTap;
   @override
@@ -354,7 +402,8 @@ class _PortState extends State<_Port> {
     final font = math.min(19.0, d * .151);
     return Semantics(
       button: true,
-      label: '${i + 1}. ${p.era}, ${p.city}',
+      label:
+          '${i + 1}. ${p.era}, ${p.city}${widget.locked ? ', terkunci' : ''}',
       child: FocusableActionDetector(
         mouseCursor: SystemMouseCursors.click,
         onShowHoverHighlight: (b) => setState(() => active = b),
@@ -428,14 +477,16 @@ class _PortState extends State<_Port> {
                       ),
                     ),
                     child: FittedBox(
-                      child: Text(
-                        '${i + 1}',
-                        style: heading.copyWith(
-                          height: 1.1,
-                          fontSize: d * .16,
-                          color: ink,
-                        ),
-                      ),
+                      child: widget.locked
+                          ? Icon(Icons.lock, color: ink, size: d * .15)
+                          : Text(
+                              '${i + 1}',
+                              style: heading.copyWith(
+                                height: 1.1,
+                                fontSize: d * .16,
+                                color: ink,
+                              ),
+                            ),
                     ),
                   ),
                 ),

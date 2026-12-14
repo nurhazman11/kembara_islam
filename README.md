@@ -1,6 +1,6 @@
 # Jejak Khalifah
 
-Dalam atlas 2D ini, lapan peta kerajaan mengelilingi kompas. Ikut laluan emas dari Umayyah hingga Uthmaniyah atau terus pilih kerajaan yang ingin diteroka. Tekan kerajaan untuk terus membuka bandar 3D. Kamera bergerak mendekati model bandar semasa ketibaan.
+Dalam atlas 2D ini, lapan peta kerajaan mengelilingi kompas. Mulakan perjalanan Rafi di Damsyik untuk membuka Baghdad. Enam bandar lain boleh diteroka pada bila-bila masa. Tekan kerajaan yang tersedia untuk terus membuka bandar 3D. Kamera bergerak mendekati model bandar semasa ketibaan.
 
 ![Pandangan keseluruhan atlas dalam orientasi melintang](docs/atlas-lebar.jpg)
 
@@ -41,27 +41,43 @@ Untuk menjalankan aplikasi dari terminal, gunakan `flutter run -d chrome` atau p
 | Bandingkan dengan ilustrasi | Tekan **Peta asal** dan **Lihat 3D**. Pada skrin kecil di Damsyik, gunakan ikon peta atau kiub. |
 | Pilih peta lain | Tekan anak panah kembali untuk melihat kesemua lapan peta |
 
-## Bab 1 · Buku Rafi
+## Bab 1 · Laluan Damsyik
+
+Pilih **Umayyah** dan tekan **Mula**. Kamera mengikuti Rafi di sepanjang laluan emas. Apabila Rafi tiba, tugasan terbuka secara automatik. Selepas menyiapkannya, tekan butang **Ke CP** atau penanda emas seterusnya pada peta.
+
+| Laluan emas | Rafi berjalan | Petunjuk perahu |
+| --- | --- | --- |
+| ![Empat hentian di Damsyik](docs/laluan.jpg) | ![Rafi menuju ke Masjid Agung](docs/rafi.jpg) | ![Petunjuk di jambatan](docs/petunjuk.jpg) |
+
+| Hentian | Tugasan |
+| --- | --- |
+| CP 1 · Jambatan | Tekan atau seret dua cebisan mozek supaya sungai bersambung. |
+| CP 2 · Gerai buku | Baca atau dengar nota pengenalan. Tekan **Jawab** dan pilih ibu kota Umayyah. |
+| CP 3 · Bengkel mozek | Cari dan sentuh pokok, bangunan dan sungai pada mozek. |
+| CP 4 · Masjid Agung | Jawab lima soalan. Dapatkan sekurang-kurangnya 3/5, tekan **Ambil cop Damsyik**, kemudian **Ke Baghdad**. |
+
+Tekan **?** pada perahu, kebun dan menara untuk mendapatkan petunjuk. Tekan kotak petunjuk untuk kembali ke laluan. **Misi** memaparkan semua hentian. Penanda hijau membolehkan pemain mengulang tugasan tanpa mengubah kemajuan. Jika keluar sebelum selesai, tekan **Buka CP** untuk menyambung dalam sesi yang sama.
+
+## Buku Rafi
 
 | Nota bergambar | Misi mozek | Kuiz |
 | --- | --- | --- |
 | ![Buku Rafi](docs/nota.jpg) | ![Cari tiga corak](docs/mozek.jpg) | ![Semak jawapan](docs/kuiz.jpg) |
 
-Pilih **Umayyah** pada atlas. Di Damsyik, tekan **Nota** untuk membuka buku atau **Misi** untuk terus bermain. Tekan anak panah kembali untuk menyambung penerokaan bandar 3D.
+Pilih **Umayyah** pada atlas. Di Damsyik, tekan **Nota** untuk membuka buku. Tekan anak panah kembali untuk menyambung penerokaan bandar 3D.
 
 - **Nota** memuatkan lima halaman bergambar tentang sejarah Umayyah di Damsyik, garis masa, tokoh, seni bina dan seni mozek. Leret ke kiri atau kanan, atau gunakan butang selak. Pilih **Mudah** untuk bacaan ringkas atau **Terperinci** untuk penjelasan lanjut.
 - **Dengar** membaca halaman semasa menggunakan suara Bahasa Melayu pada peranti. Pasang atau aktifkan suara Melayu jika perlu. Sesetengah enjin suara memerlukan internet. Bacaan berhenti apabila halaman atau mod ditukar.
-- **Misi** membawa pemain melalui tiga cabaran Rahsia Mozek Emas. Cari pokok, bangunan dan sungai pada ilustrasi. Seret dua cebisan mozek untuk bertukar tempat atau tekan kedua-duanya. Kemudian pilih ibu kota yang betul untuk memperoleh cop Damsyik.
-- **Kuiz** mempunyai lima soalan, penjelasan jawapan dan pautan kembali ke nota. Skor dipaparkan selepas soalan terakhir. Pemain boleh mencuba lagi.
+- **Latihan** membolehkan pemain mengulang kaji tanpa mengubah keputusan CP 4. Kuiz memberikan penjelasan dan pautan kembali ke nota.
 - **Rujukan** menyenaraikan sumber The Metropolitan Museum of Art dan Kementerian Kebudayaan Perancis. Setiap halaman juga mempunyai pautan sumber sendiri. Internet diperlukan untuk melayari sumber luar.
 
-Ilustrasi ialah rekaan untuk pembelajaran. Kemajuan misi, halaman semasa dan jawapan kuiz kekal sepanjang sesi permainan. Menutup aplikasi atau memuatkan semula laman memulakan sesi baharu.
+Ilustrasi ialah rekaan untuk pembelajaran. Permainan menyimpan bilangan hentian yang selesai pada peranti atau pelayar jika storan tersedia. Halaman buku, jawapan dan tugasan separuh siap kekal sepanjang sesi sahaja.
 
 ## Peta dan laluan
 
 | Kerajaan | Bandar | Persinggahan | Destinasi |
 | --- | --- | --- | --- |
-| Umayyah | Damsyik | Bengkel Mozek | Masjid Agung |
+| Umayyah | Damsyik | Jambatan, Gerai Buku, Bengkel Mozek | Masjid Agung |
 | Abbasiyah | Baghdad | Pasar Buku | Baitul Hikmah |
 | Umayyah Andalusia | Córdoba | Taman Oren | Masjid Agung |
 | Fatimiyah | Kaherah | Rumah Peta | Al-Azhar |
@@ -70,7 +86,7 @@ Ilustrasi ialah rekaan untuk pembelajaran. Kemajuan misi, halaman semasa dan jaw
 | Mamluk | Kaherah | Pasar Tanglung | Bengkel Kaca |
 | Uthmaniyah | Istanbul | Bengkel Jubin | Istana Topkapı |
 
-Susun atur bandar dan tempat persinggahan ialah tafsiran kreatif untuk permainan. Tarikh pada tajuk merujuk kepada tempoh pemerintahan yang dipilih untuk setiap bab. Buku dan misi pembelajaran tersedia untuk Umayyah di Damsyik sahaja. Pemain masih boleh meneroka tujuh bandar lain.
+Susun atur bandar dan tempat persinggahan ialah tafsiran kreatif untuk permainan. Tarikh pada tajuk merujuk kepada tempoh pemerintahan yang dipilih untuk setiap bab. Buku dan misi pembelajaran tersedia untuk Umayyah di Damsyik sahaja. Baghdad dibuka selepas mendapat cop Damsyik.
 
 ## Kod dan aset
 
@@ -78,9 +94,10 @@ Susun atur bandar dan tempat persinggahan ialah tafsiran kreatif untuk permainan
 - `lib/chart.dart` menentukan kedudukan lapan peta dan melukis kompas serta laluan. Latar laut dalam `assets/atlas/` berubah mengikut orientasi skrin.
 - `lib/atlas.dart` menyimpan nama bandar, kerajaan dan tahun. Ilustrasi asal dalam `assets/maps/` mengikut turutan jadual.
 - `lib/book/` mengandungi paparan buku, kandungan, soalan, sumber dan pengawal bacaan suara. `lib/umayyah_mission.dart` mengurus tiga cabaran mozek.
-- `lib/explore.dart` mengurus kawalan kamera dan paparan ilustrasi yang boleh dizum.
+- `lib/explore.dart` menyelaras perjalanan dengan paparan Flutter. `lib/journey.dart` menyemak syarat setiap hentian dan menyimpan kemajuan.
+- `scene_src/journey.js` menggerakkan Rafi dan kamera mengikut titik laluan yang sama dengan penanda emas.
 - `scene_src/model.js` membina geometri bandar, laluan dan tempat persinggahan. `scene_src/atlas.js` mengurus kamera dan gerak isyarat dengan Three.js.
-- Flutter memuatkan satu bandar pada satu masa melalui iframe pada web atau WebView pada Android. Paparan 3D memerlukan WebGL 2. Jika enjin 3D gagal dimuatkan, pemain masih boleh memilih **Peta asal** secara manual.
+- Flutter memuatkan satu bandar pada satu masa melalui iframe pada web atau WebView pada Android. Paparan 3D memerlukan WebGL 2. Jika enjin 3D gagal dimuatkan, Damsyik menggunakan ilustrasi dan tugasan masih boleh dimainkan tanpa animasi berjalan. Di bandar lain, pilih **Peta asal** secara manual.
 - Fail JavaScript siap bina disertakan dalam `assets/scene/`. Node.js hanya diperlukan jika mengubah sumber 3D. Lesen Three.js dan fon Noto disertakan dalam folder aset masing-masing.
 
 Selepas mengubah sumber 3D, bina semula fail JavaScript dan mulakan semula aplikasi.

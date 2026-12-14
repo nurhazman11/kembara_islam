@@ -217,6 +217,7 @@ class BookProgress {
   int stage = 0;
   final found = <int>{};
   final tiles = [0, 2, 1];
+  bool capitalCorrect = false;
   bool stamped = false;
   int question = 0;
   final answers = <int>[];

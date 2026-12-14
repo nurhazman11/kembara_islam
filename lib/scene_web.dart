@@ -10,8 +10,10 @@ class SceneView extends StatefulWidget {
     required this.index,
     required this.onReady,
     required this.bind,
+    required this.onEvent,
   });
   final int index;
+  final ValueChanged<String> onEvent;
   final ValueChanged<bool> onReady;
   final ValueChanged<ValueChanged<String>> bind;
 
@@ -37,6 +39,8 @@ class _SceneViewState extends State<SceneView> {
       final data = e.data.dartify();
       if (data == 'atlas:ready' || data == 'atlas:error') {
         widget.onReady(data == 'atlas:ready');
+      } else if (data is String && data.startsWith('atlas:')) {
+        widget.onEvent(data.substring(6));
       }
     });
     widget.bind(

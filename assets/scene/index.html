@@ -12,9 +12,16 @@ canvas{display:block;cursor:grab;touch-action:none}canvas:active{cursor:grabbing
 .pin{position:absolute;left:0;top:0;background:#093940;color:#fff3d0;box-shadow:0 4px 9px #13212254;border:1.5px solid #ffda80;font:700 clamp(11px,1.2vw,15px) system-ui,sans-serif;padding:5px 9px;border-radius:9px;pointer-events:auto;cursor:pointer;white-space:nowrap}
 .pin:last-child{background:#ffd476;color:#263323}
 .pin:after{content:'';position:absolute;top:100%;left:50%;margin-left:-5px;border-top:8px solid #ffd476;border-left:5px solid transparent;border-right:5px solid transparent}
+.pin.cp{padding:5px 7px;font-size:clamp(10px,1.16vw,15px)}
+.pin.active{color:#392a0b;background:#ffdb74;border:2px solid #fff1bf;box-shadow:0 0 0 3px #eda01868,0 3px 8px #0007}
+.pin.passed{background:#076457;border-color:#7affe2;color:white}
+.pin.locked{background:#173442e8;color:#fff4dc;border-color:#f5e4c3}
+.pin.clue{background:#fff6d6;color:#76421b;border:2px solid #bb792e;border-radius:50%;width:27px;height:27px;padding:0; font-size:16px}
+.pin.clue:after{display:none}
+#clue{position:fixed;z-index:3;left:50%;transform:translateX(-50%);bottom:8px;width:min(90%,440px);border:2px solid #f3b85c;background:#fff3ce;color:#163838;border-radius:13px;box-shadow:0 4px 10px #0005;font:600 14px/1.42 system-ui;padding:12px;cursor:pointer}
 </style>
 </head>
 <body>
-<div id="tags"></div>
+<div id="tags"></div><button id="clue" hidden></button>
 <script src="atlas.js"></script>
 </body></html>

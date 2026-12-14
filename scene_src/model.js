@@ -218,21 +218,59 @@ export function buildMap(scene, id) {
  }
  const points=[], labels=['Mula',...stops[id]];
  // Ordered ground anchors for the lit path. Heights are used on the hill.
- let path,stopIndex;
+ let path,stopIndex,checkpoints;
  const ground=(x,z,w,d,h,col)=>B(x,h-.14,z,w,.14,d,col);
  B(0,-1.08,0,28,.92,20,0x103c46);B(0,-.92,0,28.06,.08,20.06,gold);
  B(0,-.21,0,28.05,.1,20.05,gold);
  ground(0,0,28,20,0,base);
  if(id===0){
    mosque(2,-5.45,14,7.6);
-   canal(-7,0,3.45,20);stripe(-7,6,-7,9,1.3,.1,sand);
-   B(-7,.11,5,5,.13,2.15,white);
-   for(let i=-1;i<2;i++)stall(9+i*2.4,4.1,[red,teal,red][i+1]);
-   for(let i=-1;i<=1;i++)house(-11.2,-3+i*4,3.85,3.2,2.3);
-   for(let x of [-3.6,1.4,6])tree(x,.8,1.1,0,'pine');
+   canal(-7,0,3.45,20);
+   boat(-7,-1.2);
+   // A paved crossing, a reading kiosk, a mosaic workshop and a courtyard.
+   B(-7,.11,5,5.4,.13,2.6,white);
+   for(const z of [3.82,6.18]){
+     B(-7,.24,z,5.4,.25,.18,sand);
+     for(let i=-2;i<=2;i++){
+       B(-7+i*1.24,.25,z,.23,.49,.23,wall);
+       light(-7+i*1.24,.79,z,.12);
+     }
+   }
+   for(let i=-1;i<2;i++)stall(9+i*2.4,6.2,[red,teal,red][i+1]);
+   // Tiled sample board directly behind the third stop.
+   B(9,0,.25,3.5,2.18,.24,0x814534);
+   for(let r=0;r<6;r++)for(let x=-5;x<=5;x++)
+     B(9+x*.286,.18+.30*r,.40,.272,.28,.08,r===0?blue:
+       (r===1?teal:(Math.abs(x)%3===0&&r<5?green:r===3?white:gold)));
+   for(let i=-1;i<=1;i++)house(-11.3,-3+i*4,3.85,3.2,2.3);
+   for(let x of [-3.6,1.2,6])tree(x,.07,1.1,0,'pine');
    for(let j=0;j<4;j++)tree(-9.4,-7+3.3*j,1.1,0,'palm');
-   gate(-11,8);house(-2,7.9,4,2.7,1.8);
-   path=[[-11,7],[-11,5],[-4,5],[1,3],[6.5,2.4],[4,1.6],[3,-1.95]];stopIndex=4;
+   gate(-11,9.35);house(-2.55,8.68,3.45,1.88,1.35);
+   // Open book with gold clasps and two shelves of manuscripts.
+   B(.6,0,3.5,2.35,.86,1.12,0x924725);
+   for(let j=-4;j<=4;j++)B(.6+.226*j,.08,4.08,.196,.49+.11*(j%2),.18,[red,teal,slate,gold][j+4&3]);
+   for(let side of [-1,1]){
+     part('box',.6+side*.47,1,3.55,.95,.2,1.21,white,0,0,side*.21);
+     for(let j=-1;j<=1;j++)
+       part('box',.6+side*.47,1.11,3.55+j*.21,.62,.025,.035,dark,0,0,side*.21);
+   }
+   for(let x of [10.3,12.5]){
+     for(let z of [-8.3,-5.8,-3.3])tree(x,z,1.13);
+   }
+   for(let x of [3.5,5.3,11.9])tree(x,8.1,1.02,0,'palm');
+   for(let z of [2.1,3.5])tree(12.5,z,.82);
+   for(let x of [-4,-2.4])tree(x,2, .76);
+   for(let x of [4,5.4]){
+     for(let z of [6.1,6.95]){
+       B(x,0,z,1.22,.18,.73,white);
+       for(let j=-2;j<=2;j++)part('leaf',x+j*.22,.3,z,.24,.23,.24,green);
+       for(let j=-2;j<=2;j++)part('ball',x+j*.22,.51,z,.093,.095,.085,j%2?red:gold);
+     }
+   }
+   path=[[-11,5.95],[-11,5],[-7,5],[-4.2,5],[.55,5.55],[4.1,3.38],
+         [9,2.54],[6.92,1.32],[4.1,.5],[3,-2.73]];
+   checkpoints=[0,2,4,6,9];
+   labels.splice(0,labels.length,'Mula','Puzzle','Nota','Corak','Kuiz');
  }else if(id===1){
    canal(11.8,0,4.38,20);boat(11.95,1);boat(11.9,-6.5);
    const cx=-1.4;
@@ -328,7 +366,10 @@ export function buildMap(scene, id) {
  }
  function terrain(x,z){
    if(id===5&&x>3.3&&x<7.6&&z<=5.26)return Math.min(3,.125+Math.max(0,(5.2-z)/.32)*.125);
-   if(id===0&&Math.abs(x+7)<2.5&&Math.abs(z-5)<1.1)return .25;
+   if(id===0){
+     if(z<-1.4)return .19;
+     if(Math.abs(z-5)<1.2)return .065+.19*T.MathUtils.smoothstep(2.95-Math.abs(x+7),0,.55);
+   }
    if(id===2&&z>2.84&&z<8.33)return .27;
    if(id===7&&z>5.11)return .36;
    return .065;
@@ -342,10 +383,20 @@ export function buildMap(scene, id) {
     light(a,h+.105,b,.104,0xffe44d);
    }
  }
- for(let j of [0,stopIndex,path.length-1]){
+ for(let j of checkpoints??[0,stopIndex,path.length-1]){
    const [x,z]=path[j],y=terrain(x,z);
    C(x,y+.11,z,.45,.06,gold);C(x,y+.17,z,.33,.05,0x16716d);
    points.push(new T.Vector3(x,y+.66,z));
+ }
+ if(checkpoints){
+   // Two lanterns mark each active task area, clear of the walking line.
+   for(const [x,z] of [[-9.5,3.9],[-4.5,3.9],[-.88,3.6],[2.1,3.6],[7.1,.39],[10.9,.39],[1.55,-1.55],[4.45,-1.55]]){
+     C(x,0,z,.14,.26,slate); C(x,.24,z,.055,.9,dark);
+     C(x,1.14,z,.17,.42,gold);light(x,1.35,z,.2,0xffda89);
+     part('cone',x,1.68,z,.25,.27,.25,teal);
+   }
+   finish();
+   return {points,labels,route:{path,checkpoints,terrain}};
  }
  // Miniature Rafi marks the start.
  const {x,z}=points[0],y=terrain(x,z);

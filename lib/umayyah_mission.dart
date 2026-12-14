@@ -10,7 +10,9 @@ class UmayyahMission extends StatefulWidget {
     required this.onQuiz,
     required this.onNote,
     required this.onStep,
+    this.onComplete,
   });
+  final VoidCallback? onComplete;
   final BookProgress progress;
   final VoidCallback onQuiz, onNote, onStep;
   @override
@@ -24,6 +26,10 @@ class _MissionState extends State<UmayyahMission> {
   static const labels = ['Pokok', 'Bangunan', 'Sungai'];
   static const art = 'assets/book/mozek.webp';
   void next() {
+    if (widget.onComplete != null) {
+      widget.onComplete!();
+      return;
+    }
     widget.onStep();
     setState(() {
       feedback = '';
@@ -124,7 +130,12 @@ class _MissionState extends State<UmayyahMission> {
         ],
       ),
       if (p.found.length == 3)
-        FilledButton(onPressed: next, child: const Text('Sambung mozek')),
+        FilledButton(
+          onPressed: next,
+          child: Text(
+            widget.onComplete == null ? 'Sambung mozek' : 'Selesai CP 3',
+          ),
+        ),
     ],
   );
 
@@ -218,7 +229,12 @@ class _MissionState extends State<UmayyahMission> {
           ),
         ),
         if (solved)
-          FilledButton(onPressed: next, child: const Text('Teka ibu kota')),
+          FilledButton(
+            onPressed: next,
+            child: Text(
+              widget.onComplete == null ? 'Teka ibu kota' : 'Selesai CP 1',
+            ),
+          ),
       ],
     );
   }
@@ -228,12 +244,18 @@ class _MissionState extends State<UmayyahMission> {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       Text(
-        p.stage == 3 ? 'COP PASPORT' : 'CABARAN ${p.stage + 1} / 3',
+        widget.onComplete != null
+            ? const ['CARI TIGA CORAK', 'SUSUN MOZEK', 'TEKA IBU KOTA'][p.stage]
+            : p.stage == 3
+            ? 'COP PASPORT'
+            : 'CABARAN ${p.stage + 1} / 3',
         style: const TextStyle(letterSpacing: 1.6, color: Color(0xff85511a)),
       ),
       const SizedBox(height: 7),
       Text(
-        'Rahsia Mozek Emas',
+        widget.onComplete != null && p.stage == 2
+            ? 'Jejak ibu kota'
+            : 'Rahsia Mozek Emas',
         style: heading.copyWith(color: ink, fontSize: 24),
       ),
       const SizedBox(height: 12),
@@ -248,7 +270,8 @@ class _MissionState extends State<UmayyahMission> {
           OutlinedButton(
             onPressed: () {
               if (city == 'Damsyik') {
-                p.stamped = true;
+                p.capitalCorrect = true;
+                if (widget.onComplete == null) p.stamped = true;
                 next();
               } else {
                 setState(
@@ -260,30 +283,7 @@ class _MissionState extends State<UmayyahMission> {
           ),
       ],
       if (p.stage == 3) ...[
-        Center(
-          child: Transform.rotate(
-            angle: -.10,
-            child: Container(
-              width: 148,
-              height: 148,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: ink, width: 3),
-              ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(Icons.verified_rounded, size: 40, color: ink),
-                  Text(
-                    'DAMSYIK',
-                    style: heading.copyWith(color: ink, fontSize: 20),
-                  ),
-                  const Text('661–750 M'),
-                ],
-              ),
-            ),
-          ),
-        ),
+        const DamascusStamp(),
         const SizedBox(height: 12),
         const Text(
           'Syabas! Kamu memperoleh cop Damsyik. Ibu kota Kerajaan Umayyah ini terkenal dengan seni mozek di Masjid Agung.',
@@ -315,5 +315,37 @@ class _MissionState extends State<UmayyahMission> {
           label: const Text('Baca petunjuk'),
         ),
     ],
+  );
+}
+
+class DamascusStamp extends StatelessWidget {
+  const DamascusStamp({super.key});
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 12),
+    child: Center(
+      child: Transform.rotate(
+        angle: -.10,
+        child: Container(
+          width: 148,
+          height: 148,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(color: ink, width: 3),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(Icons.verified_rounded, size: 40, color: ink),
+              Text(
+                'DAMSYIK',
+                style: heading.copyWith(color: ink, fontSize: 20),
+              ),
+              const Text('661–750 M'),
+            ],
+          ),
+        ),
+      ),
+    ),
   );
 }
