@@ -5,7 +5,7 @@ import 'package:kembara_islam/main.dart';
 
 void main() {
   test('Istanbul memerlukan tugasan yang betul pada setiap hentian', () {
-    final path = JourneyProgress(istanbul: true);
+    final path = JourneyProgress(city: 7);
     expect(path.arrive(5), isFalse);
     expect(path.arrive(1), isTrue);
     expect(path.complete(1), isFalse);
@@ -16,9 +16,9 @@ void main() {
     }
     expect(path.complete(1), isTrue);
     expect(path.complete(1), isFalse);
-    expect(JourneyProgress(done: 5, istanbul: true).unlocked, isTrue);
+    expect(JourneyProgress(done: 5, city: 7).unlocked, isTrue);
     expect(JourneyProgress(done: 5).done, 0);
-    expect(JourneyProgress(done: 6, istanbul: true).done, 0);
+    expect(JourneyProgress(done: 6, city: 7).done, 0);
   });
 
   testWidgets('Lima misi, sambung, ulang dan cop Istanbul pada skrin kecil', (
@@ -36,8 +36,8 @@ void main() {
 
     Future<void> press(String s) => tap(find.text(s).last);
     Future<void> key(String s) => tap(find.byKey(ValueKey(s)));
-    final path = JourneyProgress(istanbul: true), damascus = JourneyProgress();
-    await t.pumpWidget(KembaraApp(journey: damascus, istanbul: path));
+    final path = JourneyProgress(city: 7), damascus = JourneyProgress();
+    await t.pumpWidget(KembaraApp(routes: {0: damascus, 7: path}));
     await t.pumpAndSettle();
     await key('map-7');
     await press('Mula');

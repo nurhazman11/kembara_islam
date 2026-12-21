@@ -35,7 +35,7 @@ export function createJourney(scene,route,pins,camera,controls,notify,request){
       const active=i===done+1 || (i===0 && done===0);
       const passed=i<=done;
       el.className='pin cp '+(active?'active':passed?'passed':'locked');
-      const title=i===0?(position===0?'Mula':route.angles?'Jeti':'Pintu'):'CP '+i+' · '+el.dataset.label;
+      const title=i===0?(position===0?'Mula':route.startLabel??(route.angles?'Jeti':'Pintu')):'CP '+i+' · '+el.dataset.label;
       el.textContent=(i===0?'':passed?'✓ ':'')+title;
       markers[i].material.color.set(colors[active?0:passed?1:2]);
       el.setAttribute('aria-label',title+(active?'':passed?', selesai':', terkunci'));

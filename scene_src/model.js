@@ -1,6 +1,7 @@
 // World units: east is +x, up is +y, south is +z. All eight scenes share
 // primitives and use instances, so the number of draw calls stays small.
 import * as T from 'three';
+import { buildCapital } from './capitals.js';
 import { buildIstanbul } from './istanbul.js';
 
 export const stops = [
@@ -219,6 +220,10 @@ export function buildMap(scene, id, miniature=false) {
     for(let j=0;j<=6;j++)B(x+s*1.35,.26,z+len*(j/6-.5),.3,.54,.31,sand);
    }
  }
+ if(id===1 || id===2){
+   const result=buildCapital(scene,id,{geom,part,B,C,tree,stall,fountain,light,random,pick,miniature});
+   finish();return result;
+ }
  if(id===7){
    const result=buildIstanbul(scene,{geom,part,B,C,light,random,pick,miniature});
    finish();
@@ -279,33 +284,6 @@ export function buildMap(scene, id, miniature=false) {
          [9,2.54],[6.92,1.32],[4.1,.5],[3,-2.73]];
    checkpoints=[0,2,4,6,9];
    labels.splice(0,labels.length,'Mula','Puzzle','Nota','Corak','Kuiz');
- }else if(id===1){
-   canal(11.8,0,4.38,20);boat(11.95,1);boat(11.9,-6.5);
-   const cx=-1.4;
-   for(let j=0;j<48;j++){
-    const a=pi*j/24;
-    if(j%12<2||j%12>10)continue;
-    const sx=Math.sin(a),sz=Math.cos(a);
-    B(cx+sx*9.1,0,sz*9.1,1.32,1.42,.59,sand,a);
-    if(j%3===0)C(cx+sx*9.1,0,sz*9.1,.53,1.95,wall);
-    B(cx+sx*6.69,0,sz*6.69,.83,.85+random()*1.25,2,pick([wall,sand,0xcb8545]),a);
-    B(cx+sx*5.17,0,sz*5.17,.5,.54,.72,white,a);
-   }
-   gate(cx,9.1);
-   for(let i of [-1,1]){tower(cx+i*3,-.04,-3,4.2);tree(cx+i*3.95,1.46,1,0,'palm')}
-   house(cx,-1.8,5.51,4,2.6,0,white);dome(cx,2.6,-1.8,1.83,0x149b80);
-   arch(cx,0,.24,1.58,2.51,teal,dark);
-   stall(-4.3,2.9,red);stall(-6.6,1.9,teal);
-   path=[[8,8],[5.6,8.8],[cx,9.3],[cx,5.2],[-4.1,4.3],[cx,3.3],[cx,.87]];stopIndex=4;
- }else if(id===2){
-   canal(0,5.6,28,4.8);bridge(4,5.6,5.52);gate(4,9.1);boat(-7.4,5.6);
-   mosque(3,-5.5,14,8);
-   ground(-7.4,-.5,5.71,6,.045,0x789e42);
-   for(let i=0;i<4;i++)for(let k=0;k<2;k++)tree(-9.38+i*1.34,.49-2.65*k,.91);
-   fountain(-7.3,-.83,.89);
-   for(let i=-2;i<=1;i++)house(-7+i*2.8,-6.65,2.48,3.8,1.6+random()*1.7);
-   house(11.66,1,4,3.38,2.39);house(-12,-.23,2.7,4,2.4);
-   path=[[4,8.92],[4,2.25],[-1,1.1],[-6.6,1.66],[-3.67,-.14],[.4,-.2],[1,-2.15]];stopIndex=3;
  }else if(id===3){
    canal(-12.27,0,3.4,20);boat(-12,3.4);
    mosque(5,-5.16,13,7.83);
@@ -362,7 +340,6 @@ export function buildMap(scene, id, miniature=false) {
      if(z<-1.4)return .19;
      if(Math.abs(z-5)<1.2)return .065+.19*T.MathUtils.smoothstep(2.95-Math.abs(x+7),0,.55);
    }
-   if(id===2&&z>2.84&&z<8.33)return .27;
    return .065;
  }
  for(let j=1;j<path.length;j++){

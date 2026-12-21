@@ -35,7 +35,7 @@ void main() {
 
     Future<void> press(String label) => tap(find.text(label).last);
     final path = JourneyProgress();
-    await t.pumpWidget(KembaraApp(journey: path));
+    await t.pumpWidget(KembaraApp(routes: {0: path}));
     await t.pumpAndSettle();
     await tap(find.byKey(const ValueKey('map-1')));
     expect(find.text('Baghdad masih terkunci'), findsOneWidget);

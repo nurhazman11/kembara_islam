@@ -50,25 +50,25 @@ const chronicles = [
   (
     era: '1520–1566 M',
     title: 'Zaman kegemilangan',
-    story: 'Sultan Süleyman I memerintah dari Istana Topkapı. Baginda dikenali sebagai al-Qanuni kerana pembaharuan undang-undang. Ketika itu, seni khat, seramik dan seni bina berkembang. Mimar Sinan, ketua arkitek istana, mereka bentuk kompleks Masjid Süleymaniye.',
+    story: 'Sultan Süleyman I memerintah dari Istana Topkapı. Baginda dikenali sebagai al-Qanuni kerana pembaharuan undang-undang. Ketika itu, seni khat, seramik dan seni bina berkembang. Mimar Sinan, ketua arkitek istana, mereka bentuk kompleks Masjid Süleymaniye. Piri Reis pula menghasilkan peta dunia pada 1513 dan panduan pelayaran.',
     prompt: 'Bantu penjaga istana melabelkan tiga bahan pameran.',
     hints: [
       'Himpunan undang-undang yang diperbaharui',
       'Pelan Masjid Süleymaniye',
-      'Manuskrip dengan tulisan indah',
+      'Peta dunia tahun 1513',
     ],
-    options: ['Mimar Sinan', 'Seni khat', 'Süleyman I'],
+    options: ['Mimar Sinan', 'Piri Reis', 'Süleyman I'],
     order: [2, 0, 1],
     facts: [
       'Gelaran al-Qanuni berkaitan dengan usaha Süleyman menyusun undang-undang.',
       'Sinan membina kompleks Süleymaniye di Istanbul pada abad ke-16.',
-      'Seni khat ialah seni menulis dengan indah.',
+      'Piri Reis mahir dalam kartografi, iaitu ilmu membuat peta.',
     ],
   ),
   (
     era: 'Awal abad ke-17',
     title: 'Rahsia warna biru',
-    story: 'Masjid Sultan Ahmed mempunyai enam menara. Gelaran Masjid Biru berasal daripada ribuan jubin İznik di bahagian dalamnya. Perhatikan bagaimana motif bunga berulang apabila empat jubin bercantum.',
+    story: 'Masjid Sultan Ahmed direka oleh Sedefkâr Mehmed Ağa dan mempunyai enam menara. Gelaran Masjid Biru berasal daripada ribuan jubin İznik di bahagian dalamnya. Perhatikan bagaimana motif bunga berulang apabila empat jubin bercantum.',
     prompt: 'Tekan jubin untuk memutarnya. Satukan empat suku bulatan emas di tengah.',
     hints: <String>[],
     options: <String>[],
@@ -97,28 +97,3 @@ const chronicles = [
     ],
   ),
 ];
-
-class IstanbulChallenge {
-  IstanbulChallenge(this.cp) : assert(cp >= 1 && cp <= istanbulStops.length);
-  final int cp;
-  final _turns = [3, 2, 1, 3];
-  int _step = 0;
-  int get step => _step;
-  int turns(int tile) => _turns[tile];
-  bool get mosaic => cp == 4;
-  int get total => mosaic ? 4 : chronicles[cp - 1].order.length;
-  int get correct => mosaic ? _turns.where((t) => t % 4 == 0).length : step;
-  bool get solved => correct == total;
-
-  void rotate(int tile) {
-    if (mosaic && !solved && tile >= 0 && tile < 4) _turns[tile]++;
-  }
-
-  bool choose(int index) {
-    if (mosaic || solved || chronicles[cp - 1].order[step] != index) {
-      return false;
-    }
-    _step++;
-    return true;
-  }
-}

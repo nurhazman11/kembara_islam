@@ -71,6 +71,22 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(MapArt), findsNWidgets(8));
   });
+  testWidgets('Butang kembali sistem memulihkan atlas yang dizum', (t) async {
+    await t.pumpWidget(const KembaraApp());
+    await t.pumpAndSettle();
+    final atlas = find.byKey(const ValueKey('atlas-view'));
+    final camera = t.widget<InteractiveViewer>(atlas).transformationController!;
+    await t.tap(find.byTooltip('Zum masuk atlas'));
+    await t.pumpAndSettle();
+    expect(camera.value.entry(0, 0), greaterThan(1));
+    await t.tap(find.byKey(const ValueKey('map-2')));
+    await t.pumpAndSettle();
+    expect(find.byTooltip('Semua peta'), findsOneWidget);
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    expect(camera.value.isIdentity(), isTrue);
+    expect(find.byKey(const ValueKey('map-7')).hitTestable(), findsOneWidget);
+  });
   testWidgets('Fail peta dan enjin 3D tersedia', (tester) async {
     for (final asset in [
       'assets/scene/index.html',
@@ -108,7 +124,9 @@ void main() {
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = const Size(390, 844);
       addTearDown(tester.view.reset);
-      await tester.pumpWidget(KembaraApp(journey: JourneyProgress(done: 4)));
+      await tester.pumpWidget(
+        KembaraApp(routes: {0: JourneyProgress(done: 4)}),
+      );
       await tester.pumpAndSettle();
       final camera = tester
           .widget<InteractiveViewer>(find.byKey(const ValueKey('atlas-view')))
@@ -129,7 +147,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(
           find.text('Misi'),
-          i == 0 || i == 7 ? findsOneWidget : findsNothing,
+          JourneyProgress.keys.containsKey(i) ? findsOneWidget : findsNothing,
         );
         await tester.tap(find.byTooltip('Semua peta'));
         await tester.pumpAndSettle();

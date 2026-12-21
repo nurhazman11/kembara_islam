@@ -4,8 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'atlas.dart';
 import 'journey.dart';
-import 'istanbul.dart';
-import 'istanbul_mission.dart';
+import 'city_challenges.dart';
+import 'city_mission.dart';
 import 'scene.dart';
 import 'book/rafi_book.dart';
 import 'book/umayyah.dart';
@@ -15,9 +15,11 @@ class ExplorePage extends StatefulWidget {
     super.key,
     required this.index,
     required this.book,
-    required this.journey,
+    required this.routes,
+    required this.onBaghdad,
   });
-  final JourneyProgress journey;
+  final VoidCallback onBaghdad;
+  final Map<int, JourneyProgress> routes;
   final BookProgress book;
   final int index;
   @override
@@ -34,9 +36,10 @@ class _ExplorePageState extends State<ExplorePage> {
   Timer? timer, watchdog;
   bool walking = false;
   String? message;
-  bool get istanbul => widget.index == 7;
-  bool get hasRoute => widget.index == 0 || istanbul;
-  JourneyProgress get route => widget.journey;
+  bool get hasRoute => widget.routes.containsKey(widget.index);
+  bool get hasProfiles => profiles.containsKey(widget.index);
+  JourneyProgress get route => widget.routes[widget.index]!;
+  String get cityName => places[widget.index].city;
   ValueChanged<String>? send;
 
   @override
@@ -57,7 +60,7 @@ class _ExplorePageState extends State<ExplorePage> {
         if (hasRoute) original = true;
       }
     });
-    if (ok && route.position > 0) syncMap();
+    if (ok && hasRoute && route.position > 0) syncMap();
   }
 
   @override
@@ -118,7 +121,7 @@ class _ExplorePageState extends State<ExplorePage> {
     } else {
       setState(
         () => message = cp == 0
-            ? (istanbul ? 'Jeti Istanbul' : 'Pintu masuk Damsyik')
+            ? (widget.index == 7 ? 'Jeti Istanbul' : 'Pintu masuk $cityName')
             : 'Selesaikan CP ${route.next} dahulu',
       );
       send?.call('place$cp');
@@ -132,7 +135,7 @@ class _ExplorePageState extends State<ExplorePage> {
       context: context,
       builder: (context) => AlertDialog(
         scrollable: true,
-        title: Text(istanbul ? 'Laluan Istanbul' : 'Laluan Damsyik'),
+        title: Text('Laluan $cityName'),
         content: SizedBox(
           width: 390,
           child: Column(
@@ -182,16 +185,11 @@ class _ExplorePageState extends State<ExplorePage> {
   void advance() {
     if (reading || walking || (!ready && !failed)) return;
     if (route.unlocked) {
-      if (istanbul) {
+      if (hasProfiles) {
         missions();
         return;
       }
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute<void>(
-          builder: (_) =>
-              ExplorePage(index: 1, book: widget.book, journey: route),
-        ),
-      );
+      widget.onBaghdad();
       return;
     }
     setState(() {
@@ -225,14 +223,16 @@ class _ExplorePageState extends State<ExplorePage> {
     openTask(cp);
   }
 
-  Future<void> openIstanbul(int cp) async {
+  Future<void> openCityTask(int cp) async {
     if (reading || walking) return;
     final replay = cp <= route.done;
-    final challenge = replay ? IstanbulChallenge(cp) : route.challenge!;
+    final challenge = replay
+        ? CityChallenge(widget.index, cp)
+        : route.challenge!;
     setState(() => reading = true);
     final accepted = await Navigator.of(context).push<bool>(
       MaterialPageRoute(
-        builder: (_) => IstanbulMission(challenge: challenge, replay: replay),
+        builder: (_) => CityMission(challenge: challenge, replay: replay),
       ),
     );
     if (!mounted) return;
@@ -248,8 +248,8 @@ class _ExplorePageState extends State<ExplorePage> {
   }
 
   void openTask(int cp) {
-    if (istanbul) {
-      openIstanbul(cp);
+    if (hasProfiles) {
+      openCityTask(cp);
       return;
     }
     final tasks = cp <= route.done ? BookProgress() : route.tasks;
@@ -295,7 +295,7 @@ class _ExplorePageState extends State<ExplorePage> {
     final next = route.next;
     final site = complete ? null : route.sites[next - 1];
     final action = complete
-        ? (istanbul ? 'Ulang misi' : 'Ke Baghdad')
+        ? (hasProfiles ? 'Ulang misi' : 'Ke Baghdad')
         : walking
         ? 'Berjalan…'
         : route.arrived
@@ -320,8 +320,8 @@ class _ExplorePageState extends State<ExplorePage> {
                 children: [
                   Text(
                     complete
-                        ? (istanbul
-                              ? 'Cop Istanbul · 5/5'
+                        ? (hasProfiles
+                              ? 'Cop $cityName · 5/5'
                               : 'Cop Damsyik · 4/4')
                         : 'CP $next/${route.sites.length} · ${site!.site}',
                     style: heading.copyWith(fontSize: 18, color: gold),
@@ -331,7 +331,7 @@ class _ExplorePageState extends State<ExplorePage> {
                         ? 'Rafi menuju ke CP $next'
                         : message ??
                               (complete
-                                  ? (istanbul
+                                  ? (hasProfiles
                                         ? 'Semua misi selesai!'
                                         : 'Baghdad kini dibuka!')
                                   : site!.activity),
@@ -356,7 +356,17 @@ class _ExplorePageState extends State<ExplorePage> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => PopScope<void>(
+    onPopInvokedWithResult: (didPop, _) {
+      if (!didPop) return;
+      timer?.cancel();
+      watchdog?.cancel();
+      if (ready && !original) send?.call('depart');
+    },
+    child: cityView(context),
+  );
+
+  Widget cityView(BuildContext context) {
     final p = places[widget.index];
     return Scaffold(
       body: SafeArea(
@@ -432,7 +442,25 @@ class _ExplorePageState extends State<ExplorePage> {
                       ),
                       if (hasRoute) ...[
                         const SizedBox(width: 10),
-                        if (!istanbul)
+                        if (hasProfiles)
+                          TextButton(
+                            onPressed: walking
+                                ? null
+                                : () async {
+                                    setState(() => reading = true);
+                                    await showProfiles(context, widget.index);
+                                    if (mounted) {
+                                      setState(() => reading = false);
+                                    }
+                                  },
+                            style: TextButton.styleFrom(
+                              minimumSize: const Size(48, 48),
+                              padding: EdgeInsets.zero,
+                              foregroundColor: gold,
+                            ),
+                            child: const Text('Tokoh'),
+                          )
+                        else
                           TextButton(
                             onPressed: walking
                                 ? null

@@ -2,6 +2,8 @@
 
 Lapan miniatur bandar 3D mengelilingi kompas. Halakan tetikus ke sebuah bandar untuk melihatnya dari sudut lain. Tekan model atau nama kerajaan dan kamera akan mendekati bandar pilihan. Seret untuk berpusing selepas tiba. Mulakan perjalanan Rafi di Damsyik untuk membuka Baghdad. Enam bandar lain boleh diteroka pada bila-bila masa.
 
+Tekan anak panah **Semua peta** atau butang kembali peranti untuk zum keluar dari bandar ke atlas. Kamera kembali ke sudut asal dan bandar mengecil ke kedudukannya di antara lapan miniatur. Animasi ini dilangkau apabila tetapan kurangkan gerakan diaktifkan.
+
 ![Pandangan keseluruhan atlas dalam orientasi melintang](docs/atlas-lebar.jpg)
 
 | Semua peta | Putaran di Istanbul | Zum di Damsyik |
@@ -58,6 +60,34 @@ Pilih **Umayyah** dan tekan **Mula**. Kamera mengikuti Rafi di sepanjang laluan 
 
 Tekan **?** pada perahu, kebun dan menara untuk mendapatkan petunjuk. Tekan kotak petunjuk untuk kembali ke laluan. **Misi** memaparkan semua hentian. Penanda hijau membolehkan pemain mengulang tugasan tanpa mengubah kemajuan. Jika keluar sebelum selesai, tekan **Buka CP** untuk menyambung dalam sesi yang sama.
 
+## Baghdad dan Córdoba · Dua pusat ilmu
+
+Pilih **Umayyah Andalusia** untuk terus ke Córdoba. Selesaikan perjalanan Damsyik untuk membuka **Abbasiyah** di Baghdad. Tekan **Mula** dan Rafi akan bergerak ke hentian pertama. Setiap bandar mempunyai simpanan kemajuan sendiri.
+
+| Baghdad · Abbasiyah | Córdoba · Umayyah Andalusia |
+| --- | --- |
+| ![Kota Bulat dan Sungai Tigris](docs/baghdad.jpg) | ![Gerbang dan taman Córdoba](docs/cordoba.jpg) |
+| CP 1 · Kenali empat pintu Kota Bulat dan Sungai Tigris. | CP 1 · Kenali Jambatan Rom dan asal usul pemerintahan Umayyah di Córdoba. |
+| CP 2 · Hantar pesanan ke istana, masjid dan pasar. | CP 2 · Tekan batu pada gerbang bawah Masjid Agung untuk meniru corak di atas. |
+| CP 3 · Gunakan butang tambah dan tolak untuk mengimbangkan tiga persamaan di Pasar Buku. | CP 3 · Kelaskan manuskrip di perpustakaan mengikut bidang. |
+| CP 4 · Padankan empat tokoh dengan sumbangan mereka di Baitul Hikmah. | CP 4 · Padankan ilmuwan dan penaung dengan hasil kerja mereka di taman. |
+| CP 5 · Susun garis masa di Madrasah al-Mustansiriyyah. | CP 5 · Susun peristiwa di Madinat al-Zahra hingga akhir khilafah pada 1031. |
+
+Tekan **Tokoh** pada peta atau semasa misi di Baghdad, Córdoba dan Istanbul untuk membaca bidang kepakaran dan sumbangan empat tokoh setiap bandar. Di Istanbul, cari Piri Reis dalam cabaran Istana Topkapı dan kenali Sedefkâr Mehmed Ağa di Masjid Biru.
+
+| Algebra di Pasar Buku | Gerbang Masjid Agung | Tokoh Uthmaniyyah |
+| --- | --- | --- |
+| ![Cabaran peti buku](docs/algebra.jpg) | ![Gerbang dua tingkat](docs/gerbang.jpg) | ![Galeri tokoh](docs/ottoman-tokoh.jpg) |
+
+Peta menggabungkan bangunan daripada abad yang berlainan. Kota Bulat dan Baitul Hikmah digambarkan secara imaginatif. Madinat al-Zahra terletak di luar Córdoba dan dirapatkan dalam peta permainan. Teka-teki peti buku ialah contoh algebra rekaan untuk pembelajaran.
+
+### Rujukan untuk misi dan tokoh
+
+- Baghdad menggunakan [sejarah Abbasiyah oleh The Met](https://www.metmuseum.org/essays/the-art-of-the-abbasid-period-750-1258) serta rekod Archnet tentang [Kota Bulat](https://www.archnet.org/sites/3826) dan [Madrasah al-Mustansiriyyah](https://www.archnet.org/sites/3836).
+- Riwayat [al-Khwarizmi oleh University of St Andrews](https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/) dan [Hunayn ibn Ishaq oleh National Library of Medicine](https://www.nlm.nih.gov/hmd/arabic/bioH.html) menerangkan kegiatan ilmiah di Baghdad.
+- Córdoba menggunakan [sejarah Umayyah di Sepanyol oleh The Met](https://www.metmuseum.org/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-five/chapter-one/the-spanish-umayyads), [Jambatan Rom](https://www.turismodecordoba.org/puente-romano-roman-bridge/), [Masjid Agung Córdoba](https://smarthistory.org/the-great-mosque-of-cordoba/) dan [Madinat al-Zahra oleh UNESCO](https://whc.unesco.org/en/list/1560/).
+- Rujukan tokoh termasuk [al-Zahrawi](https://pmc.ncbi.nlm.nih.gov/articles/PMC13236124/), [al-Majriti](https://www.islamsci.mcgill.ca/RASI/BEA/Majriti_BEA.htm) dan [Piri Reis](https://www.ktb.gov.tr/EN-113854/map-of-piri-reis.html).
+
 ## Istanbul · Uthmaniyyah
 
 Pilih **Uthmaniyyah** pada atlas dan tekan **Mula**. Tekan **?** di atas mercu tanda untuk mendekatkan kamera dan membaca petunjuk. Tekan semula kotak petunjuk untuk melihat seluruh peta. Gunakan **Misi** untuk menyambung atau mengulang cabaran.
@@ -104,15 +134,15 @@ Ilustrasi ialah rekaan untuk pembelajaran. Permainan menyimpan bilangan hentian 
 | Kerajaan | Bandar | Persinggahan | Destinasi |
 | --- | --- | --- | --- |
 | Umayyah | Damsyik | Jambatan, Gerai Buku, Bengkel Mozek | Masjid Agung |
-| Abbasiyah | Baghdad | Pasar Buku | Baitul Hikmah |
-| Umayyah Andalusia | Córdoba | Taman Oren | Masjid Agung |
+| Abbasiyah | Baghdad | Kota Bulat, Istana Kubah Hijau, Pasar Buku, Baitul Hikmah | Al-Mustansiriyyah |
+| Umayyah Andalusia | Córdoba | Jambatan Rom, Masjid Agung, Perpustakaan, Taman | Madinat al-Zahra |
 | Fatimiyah | Kaherah | Rumah Peta | Al-Azhar |
 | Seljuk Agung | Isfahan | Taman Air | Masjid Jamek |
 | Ayyubiyah | Kaherah | Teras Tinjau | Kubu Salahuddin |
 | Mamluk | Kaherah | Pasar Tanglung | Bengkel Kaca |
 | Uthmaniyyah | Istanbul | Bazar, Hagia Sophia, Istana Topkapı, Masjid Biru | Pelabuhan |
 
-Susun atur bandar dan tempat persinggahan ialah tafsiran kreatif untuk permainan. Tarikh pada tajuk merujuk kepada tempoh pemerintahan yang dipilih untuk setiap bab. Misi pembelajaran tersedia di Damsyik dan Istanbul. Buku Rafi tersedia di Damsyik. Baghdad dibuka selepas mendapat cop Damsyik.
+Susun atur bandar dan tempat persinggahan ialah tafsiran kreatif untuk permainan. Tarikh pada tajuk merujuk kepada tempoh pemerintahan yang dipilih untuk setiap bab. Misi pembelajaran tersedia di Damsyik, Baghdad, Córdoba dan Istanbul. Buku Rafi tersedia di Damsyik. Baghdad dibuka selepas mendapat cop Damsyik.
 
 ## Kod dan aset
 
@@ -121,11 +151,11 @@ Susun atur bandar dan tempat persinggahan ialah tafsiran kreatif untuk permainan
 - `lib/atlas.dart` menyimpan nama bandar, kerajaan dan tahun. Ilustrasi asal dalam `assets/maps/` mengikut turutan jadual.
 - `lib/book/` mengandungi paparan buku, kandungan, soalan, sumber dan pengawal bacaan suara. `lib/umayyah_mission.dart` mengurus tiga cabaran mozek.
 - `lib/explore.dart` menyelaras perjalanan dengan paparan Flutter. `lib/journey.dart` menyemak syarat setiap hentian dan menyimpan kemajuan.
-- `scene_src/istanbul.js` membina Istanbul. `lib/istanbul.dart` dan `lib/istanbul_mission.dart` mengurus bahan sejarah, cabaran dan jubin interaktif.
+- `scene_src/istanbul.js` membina Istanbul dan `scene_src/capitals.js` membina Baghdad dan Córdoba. `lib/city_challenges.dart`, `lib/istanbul.dart` dan `lib/city_mission.dart` mengurus bahan sejarah, tokoh dan permainan.
 - `scene_src/journey.js` menggerakkan Rafi dan kamera mengikut titik laluan yang sama dengan penanda emas.
 - `scene_src/model.js` membina geometri bandar, laluan dan tempat persinggahan. `scene_src/atlas.js` mengurus kamera dan gerak isyarat dengan Three.js.
 - `scene_src/overview.js` memaparkan lapan model dalam satu kanvas WebGL. Flutter menyelaraskan label, zum dan kedudukan miniatur. Semasa animasi masuk, paparan bandar terperinci dimuatkan melalui iframe pada web atau WebView pada Android.
-- Paparan 3D memerlukan WebGL 2. Jika enjin 3D gagal dimuatkan, atlas memaparkan ilustrasi. Tugasan di Damsyik dan Istanbul masih boleh dimainkan tanpa animasi berjalan. Di bandar lain, pilih **Peta asal** secara manual.
+- Paparan 3D memerlukan WebGL 2. Jika enjin 3D gagal dimuatkan, atlas memaparkan ilustrasi. Semua misi masih boleh dimainkan tanpa animasi berjalan. Di bandar lain, pilih **Peta asal** secara manual.
 - Fail JavaScript siap bina disertakan dalam `assets/scene/`. Node.js hanya diperlukan jika mengubah sumber 3D. Lesen Three.js dan fon Noto disertakan dalam folder aset masing-masing.
 
 Selepas mengubah sumber 3D, bina semula fail JavaScript dan mulakan semula aplikasi.

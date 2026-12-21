@@ -13,17 +13,15 @@ import 'scene.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(
-    KembaraApp(
-      journey: await JourneyProgress.load(),
-      istanbul: await JourneyProgress.load(istanbul: true),
-    ),
+  final paths = await Future.wait(
+    JourneyProgress.keys.keys.map(JourneyProgress.load),
   );
+  runApp(KembaraApp(routes: {for (final route in paths) route.city: route}));
 }
 
 class KembaraApp extends StatelessWidget {
-  const KembaraApp({super.key, this.journey, this.istanbul});
-  final JourneyProgress? journey, istanbul;
+  const KembaraApp({super.key, this.routes = const {}});
+  final Map<int, JourneyProgress> routes;
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: 'Jejak Khalifah',
@@ -37,21 +35,23 @@ class KembaraApp extends StatelessWidget {
       scaffoldBackgroundColor: ink,
       iconTheme: const IconThemeData(color: gold),
     ),
-    home: AtlasPage(journey: journey, istanbul: istanbul),
+    home: AtlasPage(routes: routes),
   );
 }
 
 class AtlasPage extends StatefulWidget {
-  const AtlasPage({super.key, this.journey, this.istanbul});
-  final JourneyProgress? journey, istanbul;
+  const AtlasPage({super.key, this.routes = const {}});
+  final Map<int, JourneyProgress> routes;
   @override
   State<AtlasPage> createState() => _AtlasPageState();
 }
 
 class _AtlasPageState extends State<AtlasPage> {
   final book = BookProgress();
-  late final istanbul = widget.istanbul ?? JourneyProgress(istanbul: true);
-  late final journey = widget.journey ?? JourneyProgress();
+  late final routes = {
+    for (final city in JourneyProgress.keys.keys)
+      city: widget.routes[city] ?? JourneyProgress(city: city),
+  };
   @override
   Widget build(BuildContext context) => Scaffold(
     body: SafeArea(
@@ -59,8 +59,7 @@ class _AtlasPageState extends State<AtlasPage> {
         builder: (context, c) => _Voyage(
           key: ValueKey(c.biggest),
           book: book,
-          journey: journey,
-          istanbul: istanbul,
+          routes: routes,
           chart: ChartLayout(c.biggest),
         ),
       ),
@@ -73,10 +72,9 @@ class _Voyage extends StatefulWidget {
     super.key,
     required this.chart,
     required this.book,
-    required this.journey,
-    required this.istanbul,
+    required this.routes,
   });
-  final JourneyProgress journey, istanbul;
+  final Map<int, JourneyProgress> routes;
   final BookProgress book;
   final ChartLayout chart;
   @override
@@ -87,7 +85,7 @@ class _VoyageState extends State<_Voyage> with SingleTickerProviderStateMixin {
   final camera = TransformationController();
   late final AnimationController flight = AnimationController(vsync: this);
   late Matrix4 from, to;
-  bool entering = false;
+  bool entering = false, returning = false;
   bool overviewReady = false, overviewFailed = false;
   Timer? timeout;
   ValueChanged<String>? send;
@@ -104,7 +102,7 @@ class _VoyageState extends State<_Voyage> with SingleTickerProviderStateMixin {
   }
 
   void syncOverview() {
-    if (!overviewReady || entering) return;
+    if (!overviewReady || (entering && !returning)) return;
     final matrix = camera.value;
     final points = <List<double>>[];
     for (var i = 0; i < places.length; i++) {
@@ -126,21 +124,26 @@ class _VoyageState extends State<_Voyage> with SingleTickerProviderStateMixin {
     send?.call('hover:$hover');
   }
 
-  void approach(int index) {
+  void flyTo(int index, {bool reverse = false}) {
     final view = chart.size;
     final header = view.height < 500 ? 50.0 : 76.0;
     final footer = view.height < 500 ? 54.0 : 94.0;
     final height =
-        view.height - header - footer - ((index == 0 || index == 7) ? 60 : 0);
+        view.height -
+        header -
+        footer -
+        (widget.routes.containsKey(index) ? 60 : 0);
     final aspect = view.width / math.max(height, 1);
-    final worldWidth = index == 7
+    final worldWidth = index != 0 && widget.routes.containsKey(index)
         ? math.max(56.0, aspect * 35)
         : math.max(34.0, math.min(2.6, aspect) * 25);
     final approach = jsonEncode({
       'id': index,
       'center': header + height / 2,
-      'scale': view.width / worldWidth,
-      'ms': 850,
+      'scale': view.width / worldWidth * (reverse ? .84 : 1),
+      'ms': reverse ? 900 : 850,
+      'reverse': reverse,
+      'delay': reverse ? 430 : 0,
     });
     send?.call('enter:$approach');
   }
@@ -208,14 +211,14 @@ class _VoyageState extends State<_Voyage> with SingleTickerProviderStateMixin {
 
   Future<void> visit(int index) async {
     if (entering) return;
-    if (index == 1 && !widget.journey.unlocked) {
+    if (index == 1 && !widget.routes[0]!.unlocked) {
       final start = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
           scrollable: true,
           title: const Text('Baghdad masih terkunci'),
           content: Text(
-            'Selesaikan empat hentian di Damsyik dan dapatkan sekurang-kurangnya $passingScore/5 dalam kuiz akhir.\n\n${widget.journey.done} daripada 4 hentian selesai.',
+            'Selesaikan empat hentian di Damsyik dan dapatkan sekurang-kurangnya $passingScore/5 dalam kuiz akhir.\n\n${widget.routes[0]!.done} daripada 4 hentian selesai.',
           ),
           actions: [
             TextButton(
@@ -238,36 +241,52 @@ class _VoyageState extends State<_Voyage> with SingleTickerProviderStateMixin {
       // Build the destination concurrently, then reveal it at the end of
       // the approach. Both cameras finish with the same scale and angle.
       final animate = overviewReady && !MediaQuery.disableAnimationsOf(context);
-      if (animate) approach(index);
-      await Navigator.of(context).push(
-        PageRouteBuilder<void>(
-          transitionDuration: animate
-              ? const Duration(milliseconds: 1120)
-              : Duration.zero,
-          allowSnapshotting: false,
-          reverseTransitionDuration: const Duration(milliseconds: 180),
-          pageBuilder: (_, _, _) => ExplorePage(
-            index: index,
+      if (animate) flyTo(index);
+      var city = index;
+      final journey = PageRouteBuilder<void>(
+        transitionDuration: animate
+            ? const Duration(milliseconds: 1120)
+            : Duration.zero,
+        allowSnapshotting: false,
+        reverseTransitionDuration: animate
+            ? const Duration(milliseconds: 1400)
+            : Duration.zero,
+        // Keep the same route if Rafi goes straight from Damascus to Baghdad.
+        pageBuilder: (_, _, _) => StatefulBuilder(
+          builder: (_, changeCity) => ExplorePage(
+            key: ValueKey(city),
+            index: city,
             book: widget.book,
-            journey: index == 7 ? widget.istanbul : widget.journey,
-          ),
-          transitionsBuilder: (_, animation, _, child) => FadeTransition(
-            opacity: animate
-                ? animation.drive(
-                    CurveTween(
-                      curve: const Interval(.72, 1, curve: Curves.easeOut),
-                    ),
-                  )
-                : animation,
-            child: child,
+            routes: widget.routes,
+            onBaghdad: () => changeCity(() => city = 1),
           ),
         ),
+        transitionsBuilder: (_, animation, _, child) => FadeTransition(
+          opacity: animate
+              ? animation.drive(
+                  CurveTween(
+                    curve: animation.status == AnimationStatus.reverse
+                        ? const Interval(.62, .79, curve: Curves.easeInOut)
+                        : const Interval(.72, 1, curve: Curves.easeOut),
+                  ),
+                )
+              : animation,
+          child: child,
+        ),
       );
-      if (mounted) camera.value = Matrix4.identity();
+      // push completes when the pop starts. Keep the model in flight until
+      // the reverse transition has actually finished.
+      await Navigator.of(context).push(journey);
+      if (!mounted) return;
+      setState(() => returning = true);
+      camera.value = Matrix4.identity();
+      if (animate && overviewReady) flyTo(city, reverse: true);
+      await journey.completed;
     } finally {
       if (mounted) {
         setState(() {
           entering = false;
+          returning = false;
           hover = -1;
         });
         send?.call('reset');
@@ -284,7 +303,7 @@ class _VoyageState extends State<_Voyage> with SingleTickerProviderStateMixin {
       content: const Text(
         'Pilih Umayyah dan tekan Mula. Bantu Rafi selesaikan empat hentian untuk membuka Baghdad. Enam bandar lain boleh diteroka pada bila-bila masa.\n\n'
         'Cubit atau gunakan roda tetikus untuk zum. Seret atlas selepas zum masuk. Tekan ikon sasaran untuk melihat semua peta semula.\n\n'
-        'Di Damsyik dan Istanbul, tekan tanda ? untuk petunjuk. Dalam bandar 3D, seret untuk memutar dan tekan nama tempat untuk mendekat. Pilih “Peta asal” untuk melihat ilustrasi penuh.',
+        'Di bandar yang ada misi, tekan tanda ? untuk petunjuk. Dalam bandar 3D, seret untuk memutar dan tekan nama tempat untuk mendekat. Pilih “Peta asal” untuk melihat ilustrasi penuh.',
       ),
       actions: [
         FilledButton(
@@ -340,8 +359,8 @@ class _VoyageState extends State<_Voyage> with SingleTickerProviderStateMixin {
             builder: (_, matrix, child) =>
                 Transform(transform: matrix, child: child),
             child: AnimatedOpacity(
-              opacity: entering ? 0 : 1,
-              duration: const Duration(milliseconds: 440),
+              opacity: entering && !returning ? 0 : 1,
+              duration: Duration(milliseconds: returning ? 950 : 440),
               child: Stack(
                 fit: StackFit.expand,
                 children: [
@@ -389,7 +408,7 @@ class _VoyageState extends State<_Voyage> with SingleTickerProviderStateMixin {
                       duration: const Duration(milliseconds: 160),
                       child: _Port(
                         index: i,
-                        locked: i == 1 && !widget.journey.unlocked,
+                        locked: i == 1 && !widget.routes[0]!.unlocked,
                         diameter: d,
                         models: showModels,
                         onHighlight: (b) => highlight(i, b),

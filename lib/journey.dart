@@ -1,7 +1,7 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'book/umayyah.dart';
-import 'istanbul.dart';
+import 'city_challenges.dart';
 
 const stops = [
   (site: 'Jambatan', activity: 'Susun mozek'),
@@ -13,20 +13,22 @@ const passingScore = 3;
 
 /// The route owns its own activities. Free practice cannot open the next city.
 class JourneyProgress {
-  JourneyProgress({int done = 0, this.store, this.istanbul = false})
-    : _done = done >= 0 && done <= (istanbul ? istanbulStops : stops).length
-          ? done
-          : 0;
-
-  final bool istanbul;
-  static String _key(bool istanbul) =>
-      istanbul ? 'istanbul.route.v1' : 'umayyah.route.v1';
+  JourneyProgress({int done = 0, this.store, this.city = 0}) {
+    _done = done >= 0 && done <= sites.length ? done : 0;
+  }
+  final int city;
+  static const keys = {
+    0: 'umayyah.route.v1',
+    1: 'baghdad.route.v1',
+    2: 'cordoba.route.v1',
+    7: 'istanbul.route.v1',
+  };
   List<({String site, String activity})> get sites =>
-      istanbul ? istanbulStops : stops;
-  IstanbulChallenge? challenge;
+      city == 0 ? stops : cityStops[city]!;
+  CityChallenge? challenge;
   final SharedPreferencesAsync? store;
   final tasks = BookProgress();
-  int _done;
+  late int _done;
   bool _arrived = false;
   int get done => _done;
   bool get arrived => _arrived;
@@ -34,25 +36,25 @@ class JourneyProgress {
   int get next => done + 1;
   int get position => arrived ? next : done;
 
-  static Future<JourneyProgress> load({bool istanbul = false}) async {
+  static Future<JourneyProgress> load(int city) async {
     try {
       final store = SharedPreferencesAsync();
       return JourneyProgress(
-        done: await store.getInt(_key(istanbul)) ?? 0,
+        done: await store.getInt(keys[city]!) ?? 0,
         store: store,
-        istanbul: istanbul,
+        city: city,
       );
     } catch (_) {
       // Storage may be unavailable in private browsing.
-      return JourneyProgress(istanbul: istanbul);
+      return JourneyProgress(city: city);
     }
   }
 
   bool arrive(int cp) {
     if (unlocked || cp != next || arrived) return false;
     _arrived = true;
-    if (istanbul) {
-      challenge = IstanbulChallenge(cp);
+    if (city != 0) {
+      challenge = CityChallenge(city, cp);
     } else if (cp == 2) {
       tasks.page = 0;
     }
@@ -61,7 +63,7 @@ class JourneyProgress {
 
   bool complete(int cp) {
     if (!arrived || cp != next) return false;
-    final solved = istanbul
+    final solved = city != 0
         ? challenge?.cp == cp && challenge!.solved
         : switch (cp) {
             1 => tasks.tiles[1] == 1,
@@ -79,7 +81,7 @@ class JourneyProgress {
 
   Future<bool> save() async {
     try {
-      await store?.setInt(_key(istanbul), done);
+      await store?.setInt(keys[city]!, done);
       return store != null;
     } catch (_) {
       return false;
