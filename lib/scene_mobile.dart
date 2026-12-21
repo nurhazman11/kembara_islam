@@ -45,7 +45,9 @@ class _SceneViewState extends State<SceneView> {
     try {
       final view = WebViewController();
       await view.setJavaScriptMode(JavaScriptMode.unrestricted);
-      await view.setBackgroundColor(const Color(0xff082f36));
+      await view.setBackgroundColor(
+        widget.index == -1 ? Colors.transparent : const Color(0xff082f36),
+      );
       await view.addJavaScriptChannel(
         'AtlasChannel',
         onMessageReceived: (msg) {
@@ -100,8 +102,8 @@ class _SceneViewState extends State<SceneView> {
       ? const SizedBox.expand()
       : WebViewWidget(
           controller: controller!,
-          gestureRecognizers: {
-            Factory<EagerGestureRecognizer>(EagerGestureRecognizer.new),
-          },
+          gestureRecognizers: widget.index == -1
+              ? const {}
+              : {Factory<EagerGestureRecognizer>(EagerGestureRecognizer.new)},
         );
 }

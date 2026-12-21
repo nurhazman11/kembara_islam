@@ -7,6 +7,20 @@ import 'package:kembara_islam/journey.dart';
 import 'package:kembara_islam/scene.dart';
 
 void main() {
+  testWidgets('Atlas berkongsi satu kanvas dan pulih tanpa WebGL', (t) async {
+    await t.pumpWidget(const KembaraApp());
+    expect(t.widget<SceneView>(find.byType(SceneView)).index, -1);
+    // The widget test host has no Android WebView. All stops stay accessible.
+    await t.pumpAndSettle();
+    expect(find.byType(SceneView), findsNothing);
+    expect(find.byType(MapArt), findsNWidgets(8));
+    await t.tap(find.byKey(const ValueKey('map-1')));
+    await t.pumpAndSettle();
+    expect(find.text('Baghdad masih terkunci'), findsOneWidget);
+    await t.tap(find.text('Kembali'));
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('map-7')).hitTestable(), findsOneWidget);
+  });
   for (final size in const [
     Size(320, 568),
     Size(390, 844),
@@ -38,11 +52,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('map-7')));
     await tester.pumpAndSettle();
-    expect(find.text('Istanbul · Uthmaniyah'), findsOneWidget);
-    expect(find.text('Bandar 3D tidak dapat dibuka.'), findsOneWidget);
-    expect(find.byType(MapArt), findsNothing);
-    await tester.tap(find.text('Peta asal'));
-    await tester.pumpAndSettle();
+    expect(find.text('Istanbul · Uthmaniyyah'), findsOneWidget);
+    expect(find.text('CP 1/5 · Bazar'), findsOneWidget);
     expect(find.byType(MapArt), findsOneWidget);
     final viewer = tester.widget<InteractiveViewer>(
       find.byType(InteractiveViewer),
@@ -116,7 +127,10 @@ void main() {
           findsNothing,
         );
         await tester.pumpAndSettle();
-        expect(find.text('Misi'), i == 0 ? findsOneWidget : findsNothing);
+        expect(
+          find.text('Misi'),
+          i == 0 || i == 7 ? findsOneWidget : findsNothing,
+        );
         await tester.tap(find.byTooltip('Semua peta'));
         await tester.pumpAndSettle();
         expect(find.byType(MapArt), findsNWidgets(8));

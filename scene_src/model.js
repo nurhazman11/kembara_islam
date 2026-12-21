@@ -1,15 +1,16 @@
 // World units: east is +x, up is +y, south is +z. All eight scenes share
 // primitives and use instances, so the number of draw calls stays small.
 import * as T from 'three';
+import { buildIstanbul } from './istanbul.js';
 
 export const stops = [
  ['Bengkel Mozek','Masjid Agung'], ['Pasar Buku','Baitul Hikmah'],
  ['Taman Oren','Masjid Agung'], ['Rumah Peta','Al-Azhar'],
  ['Taman Air','Masjid Jamek'], ['Teras Tinjau','Kubu Salahuddin'],
- ['Pasar Tanglung','Bengkel Kaca'], ['Bengkel Jubin','Istana Topkapı']
+ ['Pasar Tanglung','Bengkel Kaca']
 ];
 
-export function buildMap(scene, id) {
+export function buildMap(scene, id, miniature=false) {
  let seed=1147+id*17;
  const random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
  const pick=a=>a[Math.floor(random()*a.length)];
@@ -25,6 +26,8 @@ export function buildMap(scene, id) {
    flare:new T.CylinderGeometry(.72,1,1,10), ring:new T.TorusGeometry(1,.08,6,24)};
  const obj=new T.Object3D();
  function part(kind,x,y,z,w,h,d,color,ry=0,rx=0,rz=0,bright=false){
+   // Omit subpixel ornaments on the atlas, especially Istanbul's railings.
+   if(miniature && (kind==='seam'||kind==='crescent'||Math.max(w,h,d)<.28))return;
    const key=kind+(bright?'Glow':'');
    if(!blocks.has(key)) blocks.set(key,{g:geom[kind],bright,items:[]});
    obj.position.set(x,y,z);obj.scale.set(w,h,d);obj.rotation.set(rx,ry,rz,'YXZ');
@@ -34,7 +37,7 @@ export function buildMap(scene, id) {
    const matte=new T.MeshStandardMaterial({roughness:.88});
    const glow=new T.MeshBasicMaterial();
    for(const {g,bright,items} of blocks.values()){
-     const mesh=new T.InstancedMesh(g,bright?glow:matte,items.length);
+     const mesh=new T.InstancedMesh(g,bright?glow:g.userData.material??matte,items.length);
      items.forEach(([m,c],i)=>{mesh.setMatrixAt(i,m);mesh.setColorAt(i,c)});
      mesh.castShadow=mesh.receiveShadow=!bright;scene.add(mesh);
    }
@@ -80,7 +83,7 @@ export function buildMap(scene, id) {
  function house(x,z,w,d,h,y=0,c=pick([sand,wall,0xecad73,0xdba768])){
    if(id===2)c=white;
    B(x,y,z,w,h,d,c);B(x,y+h-.19,z,w+.13,.11,d+.13,white);
-   if(id===2||id===7){
+   if(id===2){
     for(let s of [-1,1])part('box',x,y+h+.18,z+s*d*.25,w+.22,.15,d*.59,red,0,s*.32);
    }else{
     B(x,y+h,z,w+.07,.13,d+.07,c);B(x,y+h+.13,z,w-.25,.025,d-.25,base);
@@ -216,6 +219,11 @@ export function buildMap(scene, id) {
     for(let j=0;j<=6;j++)B(x+s*1.35,.26,z+len*(j/6-.5),.3,.54,.31,sand);
    }
  }
+ if(id===7){
+   const result=buildIstanbul(scene,{geom,part,B,C,light,random,pick,miniature});
+   finish();
+   return result;
+ }
  const points=[], labels=['Mula',...stops[id]];
  // Ordered ground anchors for the lit path. Heights are used on the hill.
  let path,stopIndex,checkpoints;
@@ -347,22 +355,6 @@ export function buildMap(scene, id) {
     for(let j=0;j<7;j++)light(x,2.8-.34*Math.sin(j*pi/6),-3+j,.114);
    }
    path=[[-9,6.95],[-8,4.21],[2.4,3.41],[6,3.44],[7.58,.03],[4,-1.65],[-3,-1.97],[-6,-2.72]];stopIndex=3;
- }else{
-   canal(0,7.74,28,4.44);canal(-11.97,-2.19,4.05,15.5);
-   boat(-11.83,-.41);boat(10.47,7.8);boat(-7,7.55);
-   B(5.4,.1,7.42,3.1,.26,4.6,0xaa6339);
-   for(let i=0;i<4;i++)for(const a of [4.1,6.7])C(a,0,6.26+i,.1,.79,dark);
-   gate(5,-3.86,0,true);
-   for(let j=0;j<4;j++){
-    const x=-5+j*4.6;house(x,-7.71,4.22,3.38,2.42,0,white);dome(x,2.7,-7.71,1.37)
-   }
-   for(let x of [-7.1,-2.8]) tower(x,0,-6,6.46,.42,'cone');
-   for(let x of [.02,10.95]){B(x,0,-3.89,4.8,1.85,1.9,white);B(x,1.85,-3.89,5,.24,2.15,slate)}
-   house(-6.38,-.6,5.18,3.61,2.41,0,white);arch(-6.38,0,1.24,1.65,2.12,blue,dark);
-   for(const x of [-8,-4.76])for(let j=0;j<3;j++)part('box',x,.52+j*.64,1.24,.44,.44,.1,blue,0,0,pi/4);
-   for(let x of [-1,9,12])for(let z of [-1.45,.8,3])tree(x,z,1.16,0,z===.8?'pine':'tree');
-   fountain(1.82,.57,1.31);
-   path=[[5.4,8.21],[5.4,4.64],[-2.15,4.51],[-6.23,2.47],[-2.68,2.53],[4.71,1.67],[5,-3.31]];stopIndex=3;
  }
  function terrain(x,z){
    if(id===5&&x>3.3&&x<7.6&&z<=5.26)return Math.min(3,.125+Math.max(0,(5.2-z)/.32)*.125);
@@ -371,7 +363,6 @@ export function buildMap(scene, id) {
      if(Math.abs(z-5)<1.2)return .065+.19*T.MathUtils.smoothstep(2.95-Math.abs(x+7),0,.55);
    }
    if(id===2&&z>2.84&&z<8.33)return .27;
-   if(id===7&&z>5.11)return .36;
    return .065;
  }
  for(let j=1;j<path.length;j++){

@@ -29,7 +29,13 @@ class _SceneViewState extends State<SceneView> {
       ..border = '0'
       ..width = '100%'
       ..height = '100%';
-    frame.title = 'Peta interaktif 3D';
+    frame.title = widget.index == -1
+        ? 'Atlas kerajaan 3D'
+        : 'Peta interaktif 3D';
+    if (widget.index == -1) {
+      frame.style.pointerEvents = 'none';
+      frame.tabIndex = -1;
+    }
     final origin = web.window.location.origin;
     listener?.cancel();
     listener = web.window.onMessage.listen((e) {

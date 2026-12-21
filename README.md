@@ -1,12 +1,12 @@
 # Jejak Khalifah
 
-Dalam atlas 2D ini, lapan peta kerajaan mengelilingi kompas. Mulakan perjalanan Rafi di Damsyik untuk membuka Baghdad. Enam bandar lain boleh diteroka pada bila-bila masa. Tekan kerajaan yang tersedia untuk terus membuka bandar 3D. Kamera bergerak mendekati model bandar semasa ketibaan.
+Lapan miniatur bandar 3D mengelilingi kompas. Halakan tetikus ke sebuah bandar untuk melihatnya dari sudut lain. Tekan model atau nama kerajaan dan kamera akan mendekati bandar pilihan. Seret untuk berpusing selepas tiba. Mulakan perjalanan Rafi di Damsyik untuk membuka Baghdad. Enam bandar lain boleh diteroka pada bila-bila masa.
 
 ![Pandangan keseluruhan atlas dalam orientasi melintang](docs/atlas-lebar.jpg)
 
 | Semua peta | Putaran di Istanbul | Zum di Damsyik |
 | --- | --- | --- |
-| ![Pilihan lapan kerajaan](docs/atlas.jpg) | ![Pandangan sisi Istanbul](docs/istanbul.jpg) | ![Halaman Masjid Agung](docs/damsyik.jpg) |
+| ![Pilihan lapan kerajaan](docs/atlas.jpg) | ![Pandangan sisi Istanbul](docs/istanbul-biru.jpg) | ![Halaman Masjid Agung](docs/damsyik.jpg) |
 
 ## Jalankan dalam VS Code
 
@@ -28,10 +28,10 @@ Untuk menjalankan aplikasi dari terminal, gunakan `flutter run -d chrome` atau p
 
 | Tindakan | Kawalan |
 | --- | --- |
-| Zum atlas 2D | Cubit dengan dua jari, gunakan roda tetikus atau tekan + dan − |
+| Zum atlas 3D | Cubit dengan dua jari, gunakan roda tetikus atau tekan + dan − |
 | Alih atlas | Zum masuk, kemudian seret dengan satu jari atau tetikus |
 | Lihat semua peta | Tekan ikon sasaran pada atlas |
-| Buka bandar | Tekan bulatan atau nama kerajaan untuk terus ke peta 3D |
+| Buka bandar | Tekan miniatur 3D atau nama kerajaan |
 | Putar dan condongkan kamera | Seret dengan satu jari atau butang kiri tetikus |
 | Zum | Cubit dengan dua jari, tatal roda tetikus atau tekan + dan − |
 | Alih pandangan | Seret dengan dua jari atau butang kanan tetikus |
@@ -57,6 +57,32 @@ Pilih **Umayyah** dan tekan **Mula**. Kamera mengikuti Rafi di sepanjang laluan 
 | CP 4 · Masjid Agung | Jawab lima soalan. Dapatkan sekurang-kurangnya 3/5, tekan **Ambil cop Damsyik**, kemudian **Ke Baghdad**. |
 
 Tekan **?** pada perahu, kebun dan menara untuk mendapatkan petunjuk. Tekan kotak petunjuk untuk kembali ke laluan. **Misi** memaparkan semua hentian. Penanda hijau membolehkan pemain mengulang tugasan tanpa mengubah kemajuan. Jika keluar sebelum selesai, tekan **Buka CP** untuk menyambung dalam sesi yang sama.
+
+## Istanbul · Uthmaniyyah
+
+Pilih **Uthmaniyyah** pada atlas dan tekan **Mula**. Tekan **?** di atas mercu tanda untuk mendekatkan kamera dan membaca petunjuk. Tekan semula kotak petunjuk untuk melihat seluruh peta. Gunakan **Misi** untuk menyambung atau mengulang cabaran.
+
+![Laluan Istanbul](docs/istanbul-laluan.jpg)
+
+| Hagia Sophia | Masjid Biru |
+| --- | --- |
+| ![Kubah dan tembok sokongan](docs/istanbul-sophia.jpg) | ![Enam menara dan halaman berarkad](docs/istanbul-biru.jpg) |
+
+| Hentian | Aktiviti |
+| --- | --- |
+| CP 1 · Bazar | Kenal pasti Osman I, Anatolia dan tarikh tradisional penubuhan kerajaan sekitar 1299. |
+| CP 2 · Hagia Sophia | Susun kisah bangunan sebelum dan selepas penaklukan Konstantinopel pada 1453. |
+| CP 3 · Istana Topkapı | Padankan bahan pameran dengan Süleyman I, Mimar Sinan dan seni khat. |
+| CP 4 · Masjid Biru | Putar empat jubin bercorak bunga sehingga lingkaran emas bercantum di tengah. |
+| CP 5 · Pelabuhan | Padankan empat peristiwa dari 1918 hingga 1924 dengan tarikhnya dan ambil cop Istanbul. |
+
+Istanbul di sini menggabungkan mercu tanda daripada beberapa zaman. Kedudukan, rupa bangunan dan jarak disesuaikan untuk permainan. Aktiviti di bazar menceritakan asal usul dinasti di Anatolia. Parlimen memansuhkan kesultanan pada 1 November 1922, diikuti pengisytiharan Republik Turki pada 29 Oktober 1923 dan pemansuhan khilafah pada 3 Mac 1924. Kemajuan Istanbul disimpan berasingan daripada kemajuan Damsyik.
+
+### Rujukan untuk misi
+
+- [The Metropolitan Museum of Art · Asal usul dan perkembangan Uthmaniyyah](https://www.metmuseum.org/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-five/chapter-two/the-ottoman-empire) dan [zaman Süleyman I](https://www.metmuseum.org/essays/the-age-of-suleyman-the-magnificent-r-1520-1566)
+- [Hagia Sophia · Sejarah bangunan](https://muze.gen.tr/muze-detay/ayasofya) dan [Smarthistory · Masjid Sultan Ahmed](https://smarthistory.org/the-blue-mosque-sultan-ahmet-camii/)
+- [World History Encyclopedia · Perubahan wilayah dan kejatuhan empayar](https://www.worldhistory.org/Ottoman_Empire/) dan [Parlimen Turki · Kesultanan, republik dan khilafah, hlm. 162](https://cdn.tbmm.gov.tr/TbmmWeb/Yayinlar/MeclisHaberDergisi/9013bba0-76ce-449a-895d-d57f53aa76e6.pdf#page=162)
 
 ## Buku Rafi
 
@@ -84,9 +110,9 @@ Ilustrasi ialah rekaan untuk pembelajaran. Permainan menyimpan bilangan hentian 
 | Seljuk Agung | Isfahan | Taman Air | Masjid Jamek |
 | Ayyubiyah | Kaherah | Teras Tinjau | Kubu Salahuddin |
 | Mamluk | Kaherah | Pasar Tanglung | Bengkel Kaca |
-| Uthmaniyah | Istanbul | Bengkel Jubin | Istana Topkapı |
+| Uthmaniyyah | Istanbul | Bazar, Hagia Sophia, Istana Topkapı, Masjid Biru | Pelabuhan |
 
-Susun atur bandar dan tempat persinggahan ialah tafsiran kreatif untuk permainan. Tarikh pada tajuk merujuk kepada tempoh pemerintahan yang dipilih untuk setiap bab. Buku dan misi pembelajaran tersedia untuk Umayyah di Damsyik sahaja. Baghdad dibuka selepas mendapat cop Damsyik.
+Susun atur bandar dan tempat persinggahan ialah tafsiran kreatif untuk permainan. Tarikh pada tajuk merujuk kepada tempoh pemerintahan yang dipilih untuk setiap bab. Misi pembelajaran tersedia di Damsyik dan Istanbul. Buku Rafi tersedia di Damsyik. Baghdad dibuka selepas mendapat cop Damsyik.
 
 ## Kod dan aset
 
@@ -95,9 +121,11 @@ Susun atur bandar dan tempat persinggahan ialah tafsiran kreatif untuk permainan
 - `lib/atlas.dart` menyimpan nama bandar, kerajaan dan tahun. Ilustrasi asal dalam `assets/maps/` mengikut turutan jadual.
 - `lib/book/` mengandungi paparan buku, kandungan, soalan, sumber dan pengawal bacaan suara. `lib/umayyah_mission.dart` mengurus tiga cabaran mozek.
 - `lib/explore.dart` menyelaras perjalanan dengan paparan Flutter. `lib/journey.dart` menyemak syarat setiap hentian dan menyimpan kemajuan.
+- `scene_src/istanbul.js` membina Istanbul. `lib/istanbul.dart` dan `lib/istanbul_mission.dart` mengurus bahan sejarah, cabaran dan jubin interaktif.
 - `scene_src/journey.js` menggerakkan Rafi dan kamera mengikut titik laluan yang sama dengan penanda emas.
 - `scene_src/model.js` membina geometri bandar, laluan dan tempat persinggahan. `scene_src/atlas.js` mengurus kamera dan gerak isyarat dengan Three.js.
-- Flutter memuatkan satu bandar pada satu masa melalui iframe pada web atau WebView pada Android. Paparan 3D memerlukan WebGL 2. Jika enjin 3D gagal dimuatkan, Damsyik menggunakan ilustrasi dan tugasan masih boleh dimainkan tanpa animasi berjalan. Di bandar lain, pilih **Peta asal** secara manual.
+- `scene_src/overview.js` memaparkan lapan model dalam satu kanvas WebGL. Flutter menyelaraskan label, zum dan kedudukan miniatur. Semasa animasi masuk, paparan bandar terperinci dimuatkan melalui iframe pada web atau WebView pada Android.
+- Paparan 3D memerlukan WebGL 2. Jika enjin 3D gagal dimuatkan, atlas memaparkan ilustrasi. Tugasan di Damsyik dan Istanbul masih boleh dimainkan tanpa animasi berjalan. Di bandar lain, pilih **Peta asal** secara manual.
 - Fail JavaScript siap bina disertakan dalam `assets/scene/`. Node.js hanya diperlukan jika mengubah sumber 3D. Lesen Three.js dan fon Noto disertakan dalam folder aset masing-masing.
 
 Selepas mengubah sumber 3D, bina semula fail JavaScript dan mulakan semula aplikasi.

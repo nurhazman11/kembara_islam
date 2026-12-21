@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'atlas.dart';
 import 'journey.dart';
+import 'istanbul.dart';
+import 'istanbul_mission.dart';
 import 'scene.dart';
 import 'book/rafi_book.dart';
 import 'book/umayyah.dart';
@@ -32,6 +34,8 @@ class _ExplorePageState extends State<ExplorePage> {
   Timer? timer, watchdog;
   bool walking = false;
   String? message;
+  bool get istanbul => widget.index == 7;
+  bool get hasRoute => widget.index == 0 || istanbul;
   JourneyProgress get route => widget.journey;
   ValueChanged<String>? send;
 
@@ -50,7 +54,7 @@ class _ExplorePageState extends State<ExplorePage> {
       if (!ok) {
         walking = false;
         watchdog?.cancel();
-        if (widget.index == 0) original = true;
+        if (hasRoute) original = true;
       }
     });
     if (ok && route.position > 0) syncMap();
@@ -91,16 +95,17 @@ class _ExplorePageState extends State<ExplorePage> {
   }
 
   void syncMap() {
-    if (!ready || widget.index != 0) return;
+    if (!ready || !hasRoute) return;
     send?.call('sync:${route.done}:${route.position}');
     send?.call('home');
   }
 
   void onEvent(String event) {
-    if (!mounted || !ready || widget.index != 0 || reading) return;
-    final match = RegExp(r'^(pin|arrive):([0-4])$').firstMatch(event);
+    if (!mounted || !ready || !hasRoute || reading) return;
+    final match = RegExp(r'^(pin|arrive):([0-9])$').firstMatch(event);
     if (match == null) return;
     final cp = int.parse(match[2]!);
+    if (cp > route.sites.length) return;
     if (match[1] == 'arrive') {
       if (walking && cp == route.next) reach(cp);
       return;
@@ -113,7 +118,7 @@ class _ExplorePageState extends State<ExplorePage> {
     } else {
       setState(
         () => message = cp == 0
-            ? 'Pintu masuk Damsyik'
+            ? (istanbul ? 'Jeti Istanbul' : 'Pintu masuk Damsyik')
             : 'Selesaikan CP ${route.next} dahulu',
       );
       send?.call('place$cp');
@@ -127,13 +132,13 @@ class _ExplorePageState extends State<ExplorePage> {
       context: context,
       builder: (context) => AlertDialog(
         scrollable: true,
-        title: const Text('Laluan Damsyik'),
+        title: Text(istanbul ? 'Laluan Istanbul' : 'Laluan Damsyik'),
         content: SizedBox(
           width: 390,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              for (final (i, stop) in stops.indexed)
+              for (final (i, stop) in route.sites.indexed)
                 ListTile(
                   key: ValueKey('stop-${i + 1}'),
                   contentPadding: EdgeInsets.zero,
@@ -177,6 +182,10 @@ class _ExplorePageState extends State<ExplorePage> {
   void advance() {
     if (reading || walking || (!ready && !failed)) return;
     if (route.unlocked) {
+      if (istanbul) {
+        missions();
+        return;
+      }
       Navigator.of(context).pushReplacement(
         MaterialPageRoute<void>(
           builder: (_) =>
@@ -216,7 +225,33 @@ class _ExplorePageState extends State<ExplorePage> {
     openTask(cp);
   }
 
+  Future<void> openIstanbul(int cp) async {
+    if (reading || walking) return;
+    final replay = cp <= route.done;
+    final challenge = replay ? IstanbulChallenge(cp) : route.challenge!;
+    setState(() => reading = true);
+    final accepted = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => IstanbulMission(challenge: challenge, replay: replay),
+      ),
+    );
+    if (!mounted) return;
+    final completed = accepted == true && !replay && route.complete(cp);
+    setState(() {
+      reading = false;
+      message = completed && !route.unlocked ? 'CP $cp selesai' : null;
+    });
+    syncMap();
+    if (completed && !await route.save() && mounted) {
+      setState(() => message = 'Kemajuan disimpan untuk sesi ini sahaja');
+    }
+  }
+
   void openTask(int cp) {
+    if (istanbul) {
+      openIstanbul(cp);
+      return;
+    }
     final tasks = cp <= route.done ? BookProgress() : route.tasks;
     final section = switch (cp) {
       2 => Section.notes,
@@ -258,9 +293,9 @@ class _ExplorePageState extends State<ExplorePage> {
   Widget routeBar() {
     final complete = route.unlocked;
     final next = route.next;
-    final site = complete ? null : stops[next - 1];
+    final site = complete ? null : route.sites[next - 1];
     final action = complete
-        ? 'Ke Baghdad'
+        ? (istanbul ? 'Ulang misi' : 'Ke Baghdad')
         : walking
         ? 'Berjalan…'
         : route.arrived
@@ -285,8 +320,10 @@ class _ExplorePageState extends State<ExplorePage> {
                 children: [
                   Text(
                     complete
-                        ? 'Cop Damsyik · 4/4'
-                        : 'CP $next/4 · ${site!.site}',
+                        ? (istanbul
+                              ? 'Cop Istanbul · 5/5'
+                              : 'Cop Damsyik · 4/4')
+                        : 'CP $next/${route.sites.length} · ${site!.site}',
                     style: heading.copyWith(fontSize: 18, color: gold),
                   ),
                   Text(
@@ -294,7 +331,9 @@ class _ExplorePageState extends State<ExplorePage> {
                         ? 'Rafi menuju ke CP $next'
                         : message ??
                               (complete
-                                  ? 'Baghdad kini dibuka!'
+                                  ? (istanbul
+                                        ? 'Semua misi selesai!'
+                                        : 'Baghdad kini dibuka!')
                                   : site!.activity),
                     style: const TextStyle(fontSize: 14, color: cream),
                   ),
@@ -326,7 +365,7 @@ class _ExplorePageState extends State<ExplorePage> {
             final small = c.maxHeight < 500;
             final header = small ? 50.0 : 76.0;
             final footer = small ? 54.0 : 94.0;
-            final showRoute = widget.index == 0 && (ready || failed);
+            final showRoute = hasRoute && (ready || failed);
             final view = Size(
               c.maxWidth,
               c.maxHeight - header - footer - (showRoute ? 60 : 0),
@@ -349,7 +388,7 @@ class _ExplorePageState extends State<ExplorePage> {
                 ? '3D tidak tersedia. Zum atau seret peta asal.'
                 : original
                 ? 'Zum dengan dua jari atau roda tetikus'
-                : pins && widget.index == 0
+                : pins && hasRoute
                 ? walking
                       ? 'Tugasan akan dibuka apabila Rafi tiba'
                       : 'Tekan ? untuk petunjuk  •  Seret untuk putar'
@@ -391,20 +430,21 @@ class _ExplorePageState extends State<ExplorePage> {
                           ),
                         ),
                       ),
-                      if (widget.index == 0) ...[
+                      if (hasRoute) ...[
                         const SizedBox(width: 10),
-                        TextButton(
-                          onPressed: walking
-                              ? null
-                              : () => openBook(Section.notes),
-                          style: TextButton.styleFrom(
-                            backgroundColor: const Color(0xff195154),
-                            foregroundColor: gold,
-                            padding: EdgeInsets.zero,
-                            minimumSize: const Size(48, 48),
+                        if (!istanbul)
+                          TextButton(
+                            onPressed: walking
+                                ? null
+                                : () => openBook(Section.notes),
+                            style: TextButton.styleFrom(
+                              backgroundColor: const Color(0xff195154),
+                              foregroundColor: gold,
+                              padding: EdgeInsets.zero,
+                              minimumSize: const Size(48, 48),
+                            ),
+                            child: const Text('Nota'),
                           ),
-                          child: const Text('Nota'),
-                        ),
                         TextButton(
                           onPressed: walking || (!ready && !failed)
                               ? null
@@ -416,7 +456,7 @@ class _ExplorePageState extends State<ExplorePage> {
                           child: const Text('Misi'),
                         ),
                       ],
-                      if (ready && widget.index == 0 && c.maxWidth < 470)
+                      if (ready && hasRoute && c.maxWidth < 470)
                         IconButton(
                           tooltip: original ? 'Lihat 3D' : 'Peta asal',
                           onPressed: walking

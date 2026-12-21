@@ -3,6 +3,7 @@ import * as T from 'three';
 // The same waypoints drive the yellow lane in model.js and the walking rig.
 export function createJourney(scene,route,pins,camera,controls,notify,request){
   const {path,checkpoints,terrain}=route;
+  const last=checkpoints.length-1;
   pins = pins.slice(0, checkpoints.length); // Exclude clue buttons added later.
   const avatar=makeRafi();
   scene.add(avatar.root);
@@ -34,26 +35,26 @@ export function createJourney(scene,route,pins,camera,controls,notify,request){
       const active=i===done+1 || (i===0 && done===0);
       const passed=i<=done;
       el.className='pin cp '+(active?'active':passed?'passed':'locked');
-      const title=i===0?(position===0?'Mula':'Pintu'):'CP '+i+' · '+el.dataset.label;
+      const title=i===0?(position===0?'Mula':route.angles?'Jeti':'Pintu'):'CP '+i+' · '+el.dataset.label;
       el.textContent=(i===0?'':passed?'✓ ':'')+title;
       markers[i].material.color.set(colors[active?0:passed?1:2]);
       el.setAttribute('aria-label',title+(active?'':passed?', selesai':', terkunci'));
     });
   }
   function sync(completed,current){
-    if(completed<0||completed>4||current<completed||current>Math.min(4,completed+1))return;
+    if(completed<0||completed>last||current<completed||current>Math.min(last,completed+1))return;
     walk=null; controls.enabled=true;
     done=completed;position=current;
     const [x,z]=path[checkpoints[position]];
     place(x,z,-.3);updatePins();request();
   }
   function start(cp){
-    if(walk || cp!==done+1 || position!==done || cp>4)return;
+    if(walk || cp!==done+1 || position!==done || cp>last)return;
     const routePoints=path.slice(checkpoints[position],checkpoints[cp]+1)
       .map(([x,z])=>new T.Vector3(x,0,z));
     const curve=new T.CatmullRomCurve3(routePoints,false,'centripetal');
     const distance=curve.getLength();
-    walk={cp,curve,distance,start:performance.now(),ms:distance*310,
+    walk={cp,curve,distance,start:performance.now(),ms:distance*(route.angles?245:310),
       cameraStart:controls.target.clone(),zoom:camera.zoom,
       polar:controls.getPolarAngle(),yaw:controls.getAzimuthalAngle(),
       reduced:matchMedia('(prefers-reduced-motion: reduce)').matches};
@@ -76,11 +77,11 @@ export function createJourney(scene,route,pins,camera,controls,notify,request){
       const blend=T.MathUtils.smoothstep(elapsed,0,630);
       controls.target.lerpVectors(w.cameraStart,avatar.root.position,blend);
       controls.target.y+=.85*blend;
-      const angle=w.cp===1?-.76:-.22;
+      const angle=route.angles?.[w.cp-1]??(w.cp===1?-.76:-.22);
       const goal=angle+Math.PI*2*Math.round((w.yaw-angle)/(Math.PI*2));
       camera.position.setFromSpherical(new T.Spherical(52,T.MathUtils.lerp(w.polar,w.cp===1 ? .81 : .97,blend),
         T.MathUtils.lerp(w.yaw,goal,blend))).add(controls.target);
-      camera.zoom=T.MathUtils.lerp(w.zoom,innerWidth<innerHeight?3.45:2.85,blend);
+      camera.zoom=T.MathUtils.lerp(w.zoom,route.angles?Math.min(7,camera.right/6.9):innerWidth<innerHeight?3.45:2.85,blend);
       camera.updateProjectionMatrix();controls.update();
     }
     if(w.reduced||elapsed>=w.ms+870){
@@ -89,11 +90,11 @@ export function createJourney(scene,route,pins,camera,controls,notify,request){
   }
   function command(msg){
     if(msg.startsWith('sync:')){
-      const fields=msg.match(/^sync:([0-4]):([0-4])$/);
+      const fields=msg.match(/^sync:([0-9]):([0-9])$/);
       if(fields)sync(+fields[1],+fields[2]);
       return true;
     }
-    if(/^walk:[1-4]$/.test(msg)){start(Number(msg.at(-1)));return true;}
+    if(/^walk:[1-9]$/.test(msg)){start(Number(msg.at(-1)));return true;}
     return false;
   }
   pins.forEach((el,i)=>{

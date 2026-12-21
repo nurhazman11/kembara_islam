@@ -17,7 +17,7 @@ const places = [
   (city: 'Isfahan', era: 'Seljuk Agung', years: 'Sekitar 1040–1157 M'),
   (city: 'Kaherah', era: 'Ayyubiyah', years: '1171–1250 M di Mesir'),
   (city: 'Kaherah', era: 'Mamluk', years: '1250–1517 M'),
-  (city: 'Istanbul', era: 'Uthmaniyah', years: 'Sekitar 1299–1922 M'),
+  (city: 'Istanbul', era: 'Uthmaniyyah', years: 'Sekitar 1299–1922 M'),
 ];
 
 class MapArt extends StatelessWidget {

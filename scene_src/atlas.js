@@ -2,6 +2,7 @@ import * as T from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { createJourney } from './journey.js';
 import { buildMap } from './model.js';
+import { mountOverview } from './overview.js';
 
 const notify = event => {
   if (window.AtlasChannel) window.AtlasChannel.postMessage(event);
@@ -9,9 +10,12 @@ const notify = event => {
 };
 let active = false;
 window.startAtlas = function(id) {
-  if(active || !Number.isInteger(id) || id < 0 || id > 7) return;
+  if(active || !Number.isInteger(id) || id < -1 || id > 7) return;
   active = true;
-  try {mount(id);} catch(err) {console.error(err);notify('error');}
+  try {
+    if(id===-1)mountOverview(notify);
+    else mount(id);
+  } catch(err) {console.error(err);notify('error');}
 };
 function mount(id){
   const renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
@@ -21,19 +25,27 @@ function mount(id){
   const surface=renderer.domElement;
   surface.addEventListener('webglcontextlost',()=>notify('error'));
   document.body.append(surface);
-  const scene=new T.Scene(), night=id===6;
+  const scene=new T.Scene(), night=id===6, istanbul=id===7;
   const hemi=new T.HemisphereLight(night?0xbfdcff:0xfff6ef,0xe4b094,night?1.36:1.68);
   scene.add(hemi);
   const sun=new T.DirectionalLight(night?0xffc794:0xffefd6,night?1.66:2.04);
   sun.position.set(-13,24,12);sun.castShadow=true;
   Object.assign(sun.shadow.camera,{top:20,bottom:-20,left:-20,right:20,near:1,far:70});
   sun.shadow.mapSize.set(1536,1536);sun.shadow.bias=-.00035;sun.shadow.normalBias=.032;
+  if(istanbul){
+    hemi.color.set(0xe1efff); hemi.groundColor.set(0xdebca1);
+    sun.position.set(-27,38,18);
+    Object.assign(sun.shadow.camera,{top:33,bottom:-33,left:-33,right:33,far:96});
+    sun.shadow.mapSize.set(2048,2048);
+    sun.shadow.bias=-.00018;
+    scene.background=new T.Color(0x0a414f);
+  }
   scene.add(sun);
   const {points,labels,route}=buildMap(scene,id);
   const camera=new T.OrthographicCamera(-1,1,1,-1,.1,180);
   const controls=new OrbitControls(camera,surface);
   controls.minPolarAngle=.16;controls.maxPolarAngle=1.29;
-  controls.minZoom=.56;controls.maxZoom=6;
+  controls.minZoom=.56;controls.maxZoom=istanbul?10:6;
   controls.enableDamping=false;controls.screenSpacePanning=false;
   controls.zoomToCursor=true;controls.rotateSpeed=.57;
   const pins=labels.map((label,i)=>{
@@ -45,10 +57,11 @@ function mount(id){
   const pos=new T.Vector3();
   let frame=0,flight=null,showPins=true;
   const journey=route?createJourney(scene,route,pins,camera,controls,notify,request):null;
-  // Tap the clue tokens attached to the boat, gardens and the mosque.
+  // Clues share the same camera and collision handling as the route pins.
   const clue=document.getElementById('clue');
+  const viewpoints=new Map();
   if(journey){
-    for(const [x,y,z,name,hint] of [
+    for(const [x,y,z,name,hint,angle] of route.clues??[
       [-7,2,-1.2,'Perahu','Jambatan • Cari jalur air biru di bawah gambar. Sambungkan sungai dari kiri ke kanan.'],
       [11.5,2.1,-5.7,'Kebun','Bengkel • Cari pokok berbuah, gerbang bangunan dan air sungai yang berwarna biru.'],
       [-3.1,4,-7.2,'Menara','Masjid • Al-Walid I mengarahkan pembinaan masjid. Deretan gerbang menyokong bumbung ruang solat.']
@@ -59,6 +72,7 @@ function mount(id){
       document.getElementById('tags').append(el);
       points.push(new T.Vector3(x,y,z));pins.push(el);
       const target=points.length-1;
+      if(angle!==undefined)viewpoints.set(target,angle);
       el.onclick=()=>{command('place'+target);clue.textContent=hint+'   ×';clue.hidden=false;};
     }
     clue.onclick=()=>{clue.hidden=true;command('home');};
@@ -80,7 +94,7 @@ function mount(id){
     for(let i=0;i<pins.length;i++){
       const el=pins[i];
       pos.copy(points[i]);
-      if(journey && i<5)pos.y+=journey.offset(i);
+      if(journey && i<route.checkpoints.length)pos.y+=journey.offset(i);
       pos.project(camera);
       const x=(pos.x+1)*innerWidth/2,y=(1-pos.y)*innerHeight/2;
       const w=el.offsetWidth,h=el.offsetHeight;
@@ -98,11 +112,11 @@ function mount(id){
   }
   function resize(){
     const aspect=innerWidth/Math.max(innerHeight,1);
-    const width=Math.max(34,Math.min(2.6,aspect)*25);
+    const width=istanbul?Math.max(56,aspect*35):Math.max(34,Math.min(2.6,aspect)*25);
     Object.assign(camera,{left:-width/2,right:width/2,top:width/aspect/2,bottom:-width/aspect/2});
     camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);request();
   }
-  const home=new T.Vector3(0,1.3,0);
+  const home=new T.Vector3(0,istanbul?1.6:1.3,0);
   function command(msg){
     if(journey){
       clue.hidden=true;
@@ -114,13 +128,23 @@ function mount(id){
     const yaw=controls.getAzimuthalAngle(),polar=controls.getPolarAngle();
     const f={start:performance.now(),ms:360,origin:controls.target.clone(),target:controls.target.clone(),yaw,polar,scale:camera.zoom,goalPolar:polar,goalYaw:yaw,zoom:camera.zoom};
     switch(msg){
-      case 'in':case 'out': f.zoom=T.MathUtils.clamp((flight?.zoom??camera.zoom)*(msg==='in'?1.35:1/1.35),.56,6);break;
+      case 'in':case 'out': f.zoom=T.MathUtils.clamp((flight?.zoom??camera.zoom)*(msg==='in'?1.35:1/1.35),controls.minZoom,controls.maxZoom);break;
       case 'left':case 'right':f.goalYaw+=msg==='left'?-.65:.65;break;
-      case 'home':f.target.copy(home);f.goalPolar=.78;f.goalYaw=-.185+2*Math.PI*Math.round((yaw+.185)/(2*Math.PI));f.zoom=1;f.ms=620;break;
-      case 'place0':case 'place1':case 'place2':case 'place3':case 'place4':case 'place5':case 'place6':case 'place7':
-        if(!points[Number(msg.at(-1))])return;
-        f.target.copy(points[Number(msg.at(-1))]);f.zoom=innerWidth<innerHeight?2.55:2.15;f.goalPolar=.75;f.ms=720;break;
-      default:return;
+      case 'home':f.target.copy(home);f.goalPolar=istanbul ? .92 : .78;f.goalYaw=-.185+2*Math.PI*Math.round((yaw+.185)/(2*Math.PI));f.zoom=1;f.ms=620;break;
+      default:{
+        if(!/^place\d+$/.test(msg))return;
+        const index=Number(msg.slice(5));
+        if(!points[index])return;
+        f.target.copy(points[index]);
+        if(istanbul){
+          const angle=viewpoints.get(index);
+          f.target.y=angle!==undefined ? 4.65 : Math.min(3.4,f.target.y);
+          f.zoom=Math.min(camera.right/9.5,camera.top/10.5);
+          f.goalPolar=1.13;
+          if(angle!==undefined)f.goalYaw=angle+2*Math.PI*Math.round((yaw-angle)/(2*Math.PI));
+        }else{f.zoom=innerWidth<innerHeight?2.55:2.15;f.goalPolar=.75;}
+        f.ms=720;
+      }
     }
     if(matchMedia('(prefers-reduced-motion: reduce)').matches) f.ms=1;
     flight=f;request();
@@ -128,17 +152,18 @@ function mount(id){
   window.atlasCommand=command;
   addEventListener('message',e=>{if(e.source===parent&&e.origin===location.origin&&typeof e.data==='string')command(e.data)});
   controls.target.copy(home);
-  camera.position.setFromSpherical(new T.Spherical(52,.58,.24)).add(home);
-  camera.zoom=.71;controls.update();
+  camera.position.setFromSpherical(new T.Spherical(52,istanbul ? .92 : .78,-.185)).add(home);
+  controls.update();
   controls.addEventListener('start',()=>{flight=null;});
   controls.addEventListener('change',()=>{
     const delta=controls.target.clone();
-    controls.target.clamp(new T.Vector3(-14,0,-10),new T.Vector3(14,5,10));
+    if(istanbul)controls.target.clamp(new T.Vector3(-25,0,-18),new T.Vector3(25,9,21));
+    else controls.target.clamp(new T.Vector3(-14,0,-10),new T.Vector3(14,5,10));
     camera.position.sub(delta.sub(controls.target));request();
   });
   window.addEventListener('resize',resize);
   window.addEventListener('pagehide',()=>{cancelAnimationFrame(frame);controls.dispose();renderer.dispose();renderer.forceContextLoss();},{once:true});
-  resize();command('home');notify('ready');
+  resize();notify('ready');
 }
 const city=new URLSearchParams(location.search).get('city');
 if(city!==null)window.startAtlas(Number(city));

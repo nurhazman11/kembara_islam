@@ -22,6 +22,11 @@ canvas{display:block;cursor:grab;touch-action:none}canvas:active{cursor:grabbing
 </style>
 </head>
 <body>
+<script>
+if(new URLSearchParams(location.search).get('city')==='-1'){
+  document.documentElement.style.background=document.body.style.background='transparent';
+}
+</script>
 <div id="tags"></div><button id="clue" hidden></button>
 <script src="atlas.js"></script>
 </body></html>

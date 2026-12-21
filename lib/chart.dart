@@ -20,7 +20,7 @@ class ChartLayout {
     diameter = math.min(180.0, math.min(w * .23, available * .226));
     origin = Offset(w / 2, top + available / 2 - diameter * .04);
     radiusY = (available - diameter * 1.36) / 2;
-    radiusX = math.min(w / 2 - diameter * .63, radiusY * 1.56);
+    radiusX = math.min(w / 2 - diameter * .74, radiusY * 1.56);
   }
   final Size size;
   late final bool portrait, compact;
