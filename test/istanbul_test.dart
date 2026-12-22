@@ -81,6 +81,6 @@ void main() {
     expect(path.done, 5);
     await tap(find.byTooltip('Semua peta'));
     await key('map-1');
-    expect(find.text('Baghdad masih terkunci'), findsOneWidget);
+    expect(find.text('Baghdad · Abbasiyah'), findsOneWidget);
   });
 }

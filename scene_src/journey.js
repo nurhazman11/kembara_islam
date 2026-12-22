@@ -42,19 +42,27 @@ export function createJourney(scene,route,pins,camera,controls,notify,request){
     });
   }
   function sync(completed,current){
-    if(completed<0||completed>last||current<completed||current>Math.min(last,completed+1))return;
+    if(completed<0||completed>last||current<0||current>Math.min(last,completed+1))return;
     walk=null; controls.enabled=true;
     done=completed;position=current;
     const [x,z]=path[checkpoints[position]];
     place(x,z,-.3);updatePins();request();
   }
   function start(cp){
-    if(walk || cp!==done+1 || position!==done || cp>last)return;
-    const routePoints=path.slice(checkpoints[position],checkpoints[cp]+1)
-      .map(([x,z])=>new T.Vector3(x,0,z));
-    const curve=new T.CatmullRomCurve3(routePoints,false,'centripetal');
-    const distance=curve.getLength();
-    walk={cp,curve,distance,start:performance.now(),ms:distance*(route.angles?245:310),
+    if(walk || cp>done+1 || cp>last)return;
+    // Preserve each drawn spline, even when walking the route in reverse.
+    // Revisiting the current stop includes a short walk out and back.
+    const same=cp===position, from=same?cp-1:Math.min(cp,position);
+    const curve=new T.CurvePath();
+    for(let i=from;i<Math.max(cp,position);i++){
+      const leg=path.slice(checkpoints[i],checkpoints[i+1]+1);
+      curve.add(new T.CatmullRomCurve3(leg.map(([x,z])=>new T.Vector3(x,0,z))));
+    }
+    const length=curve.getLength();
+    const distance=same?Math.min(length,2.5)*2:length;
+    const reversed=cp<position;
+    walk={cp,curve,distance,same,reversed,length,start:performance.now(),
+      ms:T.MathUtils.clamp(distance*(route.angles?245:310),1250,7900),
       cameraStart:controls.target.clone(),zoom:camera.zoom,
       polar:controls.getPolarAngle(),yaw:controls.getAzimuthalAngle(),
       reduced:matchMedia('(prefers-reduced-motion: reduce)').matches};
@@ -66,8 +74,10 @@ export function createJourney(scene,route,pins,camera,controls,notify,request){
     const w=walk;
     const elapsed=Math.max(0,now-w.start);
     const t=w.reduced?1:T.MathUtils.clamp((elapsed-350)/w.ms,0,1);
-    const at=w.curve.getPointAt(t);
-    const dir=w.curve.getTangentAt(t);
+    const u=w.same ? 1-Math.min(t,1-t)*w.distance/w.length : w.reversed ? 1-t : t;
+    const at=w.curve.getPoint(u);
+    const dir=w.curve.getTangent(u);
+    if(w.reversed || (w.same && t<.5))dir.negate();
     const amount=Math.min(1,t*10,(1-t)*10);
     const yaw=Math.atan2(dir.x,dir.z);
     const turn=T.MathUtils.smoothstep(t,.88,1);
@@ -79,8 +89,10 @@ export function createJourney(scene,route,pins,camera,controls,notify,request){
       controls.target.y+=.85*blend;
       const angle=route.angles?.[w.cp-1]??(w.cp===1?-.76:-.22);
       const goal=angle+Math.PI*2*Math.round((w.yaw-angle)/(Math.PI*2));
-      camera.position.setFromSpherical(new T.Spherical(52,T.MathUtils.lerp(w.polar,w.cp===1 ? .81 : .97,blend),
-        T.MathUtils.lerp(w.yaw,goal,blend))).add(controls.target);
+      const lift=T.MathUtils.smoothstep(route.overhead?.(at.x,at.z)??0,0,1);
+      const polar=T.MathUtils.lerp(w.cp===1 ? .81 : .97,.4,lift);
+      camera.position.setFromSpherical(new T.Spherical(52,T.MathUtils.lerp(w.polar,polar,blend),
+        T.MathUtils.lerp(w.yaw,goal-angle*lift,blend))).add(controls.target);
       camera.zoom=T.MathUtils.lerp(w.zoom,route.angles?Math.min(7,camera.right/6.9):innerWidth<innerHeight?3.45:2.85,blend);
       camera.updateProjectionMatrix();controls.update();
     }

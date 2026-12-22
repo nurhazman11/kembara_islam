@@ -11,7 +11,7 @@ const stops = [
 ];
 const passingScore = 3;
 
-/// The route owns its own activities. Free practice cannot open the next city.
+/// A stamp records completed tasks, independently of the current stop.
 class JourneyProgress {
   JourneyProgress({int done = 0, this.store, this.city = 0}) {
     _done = done >= 0 && done <= sites.length ? done : 0;
@@ -21,6 +21,8 @@ class JourneyProgress {
     0: 'umayyah.route.v1',
     1: 'baghdad.route.v1',
     2: 'cordoba.route.v1',
+    3: 'fatimid.route.v1',
+    4: 'seljuk.route.v1',
     7: 'istanbul.route.v1',
   };
   List<({String site, String activity})> get sites =>

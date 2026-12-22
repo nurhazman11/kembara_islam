@@ -15,6 +15,20 @@ const cityStops = {
     (site: 'Taman', activity: 'Kenali ilmuwan dan penaung'),
     (site: 'Madinat al-Zahra', activity: 'Susun sejarah Córdoba'),
   ],
+  3: [
+    (site: "Jeti Nil", activity: "Susun pesanan pengasas kota"),
+    (site: "Al-Azhar", activity: "Agihkan bekalan ke masjid"),
+    (site: "Dar al-Ilm", activity: "Uji cahaya dalam kebuk gelap"),
+    (site: "Masjid al-Hakim", activity: "Padankan tokoh Kaherah"),
+    (site: "Bab al-Futuh", activity: "Susun garis masa Fatimiyah"),
+  ],
+  4: [
+    (site: "Bazar Isfahan", activity: "Jejaki pusat pemerintahan"),
+    (site: "Menara Chihil Dukhtaran", activity: "Kenal pasti corak binaan"),
+    (site: "Balai Cerap", activity: "Cari tengah hari suria"),
+    (site: "Taman Air", activity: "Kenali penaung dan ilmuwan"),
+    (site: "Masjid Jamek", activity: "Susun sejarah Seljuk Agung"),
+  ],
   7: istanbulStops,
 };
 
@@ -69,6 +83,58 @@ const profiles = {
       field: 'Astronomi dan matematik',
       work: 'Ahli astronomi di Córdoba yang menyemak jadual astronomi al-Khwarizmi. Karyanya menunjukkan bagaimana ilmu dari Baghdad dikembangkan di Andalusia.',
       object: 'Semakan jadual astronomi di Córdoba',
+    ),
+  ],
+  3: [
+    (
+      name: "Jawhar al-Siqilli",
+      field: "Ketenteraan dan perancangan bandar",
+      work: "Panglima yang mengasaskan Kaherah pada 969 atas perintah Khalifah al-Muizz. Beliau juga memulakan pembinaan Masjid al-Azhar.",
+      object: "Pengasas kota Kaherah",
+    ),
+    (
+      name: "Ibn al-Haytham",
+      field: "Optik dan matematik",
+      work: "Mengkaji penglihatan dan perjalanan cahaya. Di Mesir, beliau menulis Kitab al-Manazir dan menyiasat bagaimana cahaya memasuki mata.",
+      object: "Kitab al-Manazir",
+    ),
+    (
+      name: "Al-Hakim bi-Amr Allah",
+      field: "Pemerintahan dan penaungan ilmu",
+      work: "Mengasaskan Dar al-Ilm di Kaherah pada 1005. Pusat pengajian ini mempunyai perpustakaan untuk membantu para pembaca dan sarjana.",
+      object: "Penubuhan Dar al-Ilm",
+    ),
+    (
+      name: "Badr al-Jamali",
+      field: "Pentadbiran dan pertahanan kota",
+      work: "Wazir yang mengukuhkan tembok Kaherah. Antara pintu yang dibinanya ialah Bab al-Futuh, dengan dua menara berbentuk bulat.",
+      object: "Pertahanan Bab al-Futuh",
+    ),
+  ],
+  4: [
+    (
+      name: "Malik Shah I",
+      field: "Pemerintahan dan penaungan sains",
+      work: "Sultan yang memerintah dari 1072 hingga 1092. Baginda menaungi ahli astronomi di Isfahan untuk memperbaik takwim.",
+      object: "Penaung projek takwim diraja",
+    ),
+    (
+      name: "Nizam al-Mulk",
+      field: "Pentadbiran dan pendidikan",
+      work: "Wazir yang menyokong rangkaian madrasah Nizamiyah. Beliau juga menaungi pembinaan kubah selatan Masjid Jamek Isfahan.",
+      object: "Madrasah Nizamiyah",
+    ),
+    (
+      name: "Umar Khayyam",
+      field: "Astronomi dan matematik",
+      work: "Mengkaji persamaan kubik dengan kaedah geometri. Bersama sekumpulan ahli astronomi beliau mengusahakan takwim suria Jalali.",
+      object: "Pengiraan takwim Jalali",
+    ),
+    (
+      name: "Taj al-Mulk",
+      field: "Pentadbiran dan penaungan seni bina",
+      work: "Pembesar Seljuk yang menaungi pembinaan kubah utara Masjid Jamek Isfahan pada 1088. Susunan bata membentuk corak geometri di dalam kubah.",
+      object: "Kubah utara Masjid Jamek",
     ),
   ],
   7: [
@@ -258,6 +324,168 @@ final cityChapters = {
       ],
     ),
   ],
+  3: [
+    (
+      era: "909–969 M",
+      title: "Utusan di tebing Nil",
+      story: "Kerajaan Fatimiyah bermula di Afrika Utara pada 909. Pada 969, Khalifah al-Muizz mengutus Jawhar al-Siqilli ke Mesir. Jawhar mendirikan al-Qahirah, iaitu Kaherah, di utara Fustat.",
+      prompt: "Lengkapkan tiga ruang dalam catatan utusan.",
+      hints: [
+        "Wilayah asal kerajaan",
+        "Panglima yang mendirikan kota",
+        "Nama kota baharu",
+      ],
+      options: [
+        "Fustat",
+        "Jawhar al-Siqilli",
+        "Kaherah",
+        "Afrika Utara",
+        "Al-Muizz",
+      ],
+      order: [3, 1, 2],
+      facts: [
+        "Kerajaan ini sudah wujud enam dekad sebelum Kaherah diasaskan.",
+        "Jawhar mengetuai angkatan yang memasuki Mesir.",
+        "Kaherah dan Fustat bermula sebagai dua kota yang berlainan.",
+      ],
+    ),
+    (
+      era: "970 M",
+      title: "Halaman ilmu al-Azhar",
+      story: "Jawhar memulakan pembinaan al-Azhar pada 970. Di masjid ini, orang ramai bersolat dan berguru. Bayangkan Rafi membantu menyediakan ruang bacaan serta tempat menyalin buku.",
+      prompt: "Pilih bekalan yang paling sesuai untuk setiap tugas.",
+      hints: [
+        "Membentangkan alas solat",
+        "Menyediakan bahan untuk pena",
+        "Menerangi naskhah selepas senja",
+      ],
+      options: ["Lampu minyak", "Tikar", "Batu tembok", "Dakwat"],
+      order: [1, 3, 0],
+      facts: [
+        "Al-Azhar ialah masjid jemaah pertama di kota baharu ini.",
+        "Teks yang disalin dengan tangan membantu menyebarkan ilmu.",
+        "Masjid ini berkembang menjadi pusat pembelajaran.",
+      ],
+    ),
+    (
+      era: "Abad ke-11 M",
+      title: "Eksperimen Ibn al-Haytham",
+      story: "Bayangkan sebuah bilik gelap dengan satu lubang kecil. Cahaya bergerak lurus dari pelita melalui lubang ke skrin. Cahaya dari atas tiba di bawah, manakala cahaya dari bawah tiba di atas.",
+      prompt: "Ikut sinar kuning melalui lubang. Tekan tempat cahaya akan jatuh pada skrin.",
+      hints: ["Pelita di atas", "Pelita di bawah", "Pelita di tengah"],
+      options: ["Atas", "Tengah", "Bawah"],
+      order: [2, 0, 1],
+      facts: [
+        "Sinar dari atas melintasi lubang lalu sampai ke bawah.",
+        "Sinar dari bawah pula menuju ke bahagian atas.",
+        "Sinar yang sejajar dengan lubang terus ke tengah. Inilah prinsip imej terbalik.",
+      ],
+    ),
+    peopleChapter(
+      3,
+      "Abad ke-10 hingga ke-11",
+      "Siapa membina Kaherah?",
+      "Al-Aziz memulakan pembinaan masjid ini pada 990. Anaknya, al-Hakim, menyempurnakannya pada 1013. Kenali juga panglima, saintis dan wazir yang membentuk kehidupan kota.",
+    ),
+    (
+      era: "909–1171 M",
+      title: "Jejak pada tembok kota",
+      story: "Di antara dua menara Bab al-Futuh, Rafi menemui empat tarikh. Pintu ini dibina pada 1087. Pada 1171, Salahuddin menamatkan pemerintahan Fatimiyah di Mesir dan zaman Ayyubiyah bermula.",
+      prompt: "Padankan setiap tahun dengan peristiwa yang berlaku.",
+      hints: ["909", "969", "1087", "1171"],
+      options: [
+        "Bab al-Futuh dibina",
+        "Fatimiyah berakhir",
+        "Fatimiyah bermula",
+        "Kaherah diasaskan",
+      ],
+      order: [2, 3, 0, 1],
+      facts: [
+        "Kerajaan diasaskan di Afrika Utara.",
+        "Jawhar mengasaskan Kaherah.",
+        "Badr al-Jamali mengukuhkan pintu utara kota.",
+        "Kaherah terus berkembang di bawah pemerintahan Ayyubiyah.",
+      ],
+    ),
+  ],
+  4: [
+    (
+      era: "Sekitar 1040–1092 M",
+      title: "Pesanan dari bazar",
+      story: "Kemenangan Seljuk di Dandanqan pada 1040 mengukuhkan kuasa mereka di Khurasan. Isfahan berkembang sebagai pusat pemerintahan di bawah Malik Shah I. Pedagang di bazar membawa berita dari serata wilayah.",
+      prompt: "Bantu Rafi melengkapkan catatan pedagang.",
+      hints: [
+        "Pertempuran penting pada 1040",
+        "Pusat pemerintahan dalam peta ini",
+        "Sultan yang memerintah pada 1072–1092",
+      ],
+      options: ["Isfahan", "Sanjar", "Malik Shah I", "Dandanqan", "Kaherah"],
+      order: [3, 0, 2],
+      facts: [
+        "Kemenangan ini mengubah imbangan kuasa di Khurasan.",
+        "Isfahan menjadi pusat pentadbiran dan seni bina.",
+        "Malik Shah I juga menaungi kajian astronomi.",
+      ],
+    ),
+    (
+      era: "1107–1108 M",
+      title: "Rahsia menara bata",
+      story: "Menara Chihil Dukhtaran berbentuk silinder. Tukang menyusun bata dalam jalur bercorak. Inskripsi pada menara membantu ahli sejarah menentukan tarikh pembinaannya.",
+      prompt: "Cari padanan untuk catatan tukang bina.",
+      hints: [
+        "Bentuk batang menara",
+        "Bahan yang membentuk jalur hiasan",
+        "Bukti bertulis bagi tarikh binaan",
+      ],
+      options: ["Bata", "Kayu", "Inskripsi", "Silinder", "Piramid"],
+      order: [3, 0, 2],
+      facts: [
+        "Bentuk bulat menara dapat dilihat dari pelbagai arah.",
+        "Kedudukan bata mengubah corak bayang pada dinding.",
+        "Inskripsi mencatatkan tahun 501 Hijrah.",
+      ],
+    ),
+    (
+      era: "Sekitar 1079 M",
+      title: "Bayang di balai cerap",
+      story: "Umar Khayyam dan rakan-rakannya mengkaji pergerakan Matahari untuk menyusun takwim Jalali. Cuba cerapan mudah di Isfahan. Pada hari yang sama, bayang sebatang tiang paling pendek ketika tengah hari suria.",
+      prompt: "Pilih bayang paling pendek bagi setiap hari cerapan. Ketiga-tiga tiang sama tinggi.",
+      hints: ["Hari pertama", "Hari kedua", "Hari ketiga"],
+      options: ["A", "B", "C"],
+      order: [1, 2, 0],
+      facts: [
+        "Semakin tinggi kedudukan Matahari di langit, semakin pendek bayang tiang.",
+        "Pada tengah hari suria, Matahari mencapai kedudukan tertinggi untuk hari itu.",
+        "Pemerhatian berulang membantu ahli astronomi menjejaki perubahan musim.",
+      ],
+    ),
+    peopleChapter(
+      4,
+      "Abad ke-11 M",
+      "Majlis di taman",
+      "Di sekitar kolam taman, Rafi membaca catatan tentang sultan, wazir dan ahli matematik. Bezakan tokoh yang menaungi projek dengan sarjana yang membuat pengiraan.",
+    ),
+    (
+      era: "Sekitar 1040–1157 M",
+      title: "Dua kubah, satu kota",
+      story: "Masjid Jamek sudah wujud sebelum Seljuk. Nizam al-Mulk menaungi kubah selatan, manakala Taj al-Mulk menaungi kubah utara pada 1088. Perebutan kuasa selepas kematian Malik Shah pada 1092 melemahkan kesatuan empayar. Sanjar mangkat pada 1157.",
+      prompt: "Padankan tahun dengan peristiwa untuk melengkapkan catatan.",
+      hints: ["1040", "1088", "1092", "1157"],
+      options: [
+        "Sanjar mangkat",
+        "Kubah utara dibina",
+        "Kemenangan di Dandanqan",
+        "Malik Shah mangkat",
+      ],
+      order: [2, 1, 3, 0],
+      facts: [
+        "Seljuk mengukuhkan kuasa di Khurasan.",
+        "Taj al-Mulk menaungi kubah ini.",
+        "Persaingan pewaris memecahkan kuasa pusat.",
+        "Bab Seljuk Agung ini tamat di sini. Cabang Seljuk lain terus memerintah.",
+      ],
+    ),
+  ],
   7: chronicles,
 };
 
@@ -298,6 +526,7 @@ class CityChallenge {
   int get step => _step;
   int turns(int tile) => _turns[tile];
   bool red(int tile) => _stones[tile];
+  bool get experiment => (city == 3 || city == 4) && cp == 3;
   bool get mosaic => city == 7 && cp == 4;
   bool get arches => city == 2 && cp == 2;
   bool get algebra => city == 1 && cp == 3;

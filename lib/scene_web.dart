@@ -22,6 +22,10 @@ class SceneView extends StatefulWidget {
 }
 
 class _SceneViewState extends State<SceneView> {
+  // Load fresh scene assets on each app launch, but share the same bundle
+  // across the atlas and every city opened during this session.
+  static final _session = DateTime.now().millisecondsSinceEpoch;
+
   StreamSubscription<web.MessageEvent>? listener;
   void create(Object element) {
     final frame = element as web.HTMLIFrameElement;
@@ -52,7 +56,8 @@ class _SceneViewState extends State<SceneView> {
     widget.bind(
       (cmd) => frame.contentWindow?.postMessage(cmd.toJS, origin.toJS),
     );
-    frame.src = 'assets/assets/scene/index.html?city=${widget.index}';
+    frame.src =
+        'assets/assets/scene/index.html?v=$_session&city=${widget.index}';
   }
 
   @override

@@ -20,9 +20,7 @@ void main() {
     expect(path.unlocked, isFalse);
   });
 
-  testWidgets('Dari atlas berkunci hingga Baghdad dengan semua tugasan', (
-    t,
-  ) async {
+  testWidgets('Dari Damsyik ke Baghdad dengan semua tugasan', (t) async {
     t.view.devicePixelRatio = 1;
     t.view.physicalSize = const Size(390, 844);
     addTearDown(t.view.reset);
@@ -37,9 +35,7 @@ void main() {
     final path = JourneyProgress();
     await t.pumpWidget(KembaraApp(routes: {0: path}));
     await t.pumpAndSettle();
-    await tap(find.byKey(const ValueKey('map-1')));
-    expect(find.text('Baghdad masih terkunci'), findsOneWidget);
-    await press('Teroka Damsyik');
+    await tap(find.byKey(const ValueKey('map-0')));
     await press('Mula');
     expect(find.text('Kuiz'), findsNothing);
     await tap(find.byTooltip('Kembali ke peta'));

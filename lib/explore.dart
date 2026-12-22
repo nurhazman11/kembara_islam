@@ -34,7 +34,10 @@ class _ExplorePageState extends State<ExplorePage> {
       original = false,
       pins = true;
   Timer? timer, watchdog;
-  bool walking = false;
+  // Playback position can move backwards without changing saved answers.
+  late int location = hasRoute ? route.position : 0;
+  int? destination;
+  bool get walking => destination != null;
   String? message;
   bool get hasRoute => widget.routes.containsKey(widget.index);
   bool get hasProfiles => profiles.containsKey(widget.index);
@@ -55,12 +58,12 @@ class _ExplorePageState extends State<ExplorePage> {
       ready = ok;
       failed = !ok;
       if (!ok) {
-        walking = false;
+        destination = null;
         watchdog?.cancel();
         if (hasRoute) original = true;
       }
     });
-    if (ok && hasRoute && route.position > 0) syncMap();
+    if (ok && hasRoute && location > 0) syncMap();
   }
 
   @override
@@ -99,7 +102,7 @@ class _ExplorePageState extends State<ExplorePage> {
 
   void syncMap() {
     if (!ready || !hasRoute) return;
-    send?.call('sync:${route.done}:${route.position}');
+    send?.call('sync:${route.done}:$location');
     send?.call('home');
   }
 
@@ -110,14 +113,14 @@ class _ExplorePageState extends State<ExplorePage> {
     final cp = int.parse(match[2]!);
     if (cp > route.sites.length) return;
     if (match[1] == 'arrive') {
-      if (walking && cp == route.next) reach(cp);
+      if (cp == destination) reach(cp);
       return;
     }
     if (walking) return;
     if (cp == route.next || (cp == 0 && route.done == 0)) {
       advance();
     } else if (cp > 0 && cp <= route.done) {
-      openTask(cp);
+      walkTo(cp);
     } else {
       setState(
         () => message = cp == 0
@@ -175,11 +178,7 @@ class _ExplorePageState extends State<ExplorePage> {
     if (!mounted) return;
     setState(() => reading = false);
     if (cp == null) return;
-    if (cp <= route.done) {
-      openTask(cp);
-    } else if (cp == route.next) {
-      advance();
-    }
+    walkTo(cp);
   }
 
   void advance() {
@@ -192,23 +191,31 @@ class _ExplorePageState extends State<ExplorePage> {
       widget.onBaghdad();
       return;
     }
+    walkTo(route.next);
+  }
+
+  void walkTo(int cp) {
+    if (reading ||
+        walking ||
+        cp < 1 ||
+        cp > route.sites.length ||
+        cp > route.next) {
+      return;
+    }
     setState(() {
       message = null;
       if (ready) original = false;
     });
-    final cp = route.next;
-    if (route.arrived) {
-      openTask(cp);
-    } else if (failed) {
+    if (failed) {
       reach(cp);
     } else {
-      setState(() => walking = true);
+      setState(() => destination = cp);
       send?.call('walk:$cp');
       // If rendering stops mid-walk, never grant the checkpoint automatically.
       watchdog = Timer(const Duration(seconds: 12), () {
         if (!mounted || !walking) return;
         setState(() {
-          walking = false;
+          destination = null;
           message = 'Perjalanan terhenti. Cuba lagi.';
         });
         syncMap();
@@ -217,9 +224,10 @@ class _ExplorePageState extends State<ExplorePage> {
   }
 
   void reach(int cp) {
-    if (!route.arrive(cp)) return;
+    if (cp > route.done && !route.arrived && !route.arrive(cp)) return;
+    location = cp;
     watchdog?.cancel();
-    setState(() => walking = false);
+    setState(() => destination = null);
     openTask(cp);
   }
 
@@ -292,12 +300,12 @@ class _ExplorePageState extends State<ExplorePage> {
 
   Widget routeBar() {
     final complete = route.unlocked;
-    final next = route.next;
-    final site = complete ? null : route.sites[next - 1];
-    final action = complete
-        ? (hasProfiles ? 'Ulang misi' : 'Ke Baghdad')
-        : walking
+    final next = destination ?? route.next;
+    final site = complete && !walking ? null : route.sites[next - 1];
+    final action = walking
         ? 'Berjalan…'
+        : complete
+        ? (hasProfiles ? 'Ulang misi' : 'Ke Baghdad')
         : route.arrived
         ? 'Buka CP $next'
         : next == 1
@@ -319,7 +327,7 @@ class _ExplorePageState extends State<ExplorePage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    complete
+                    complete && !walking
                         ? (hasProfiles
                               ? 'Cop $cityName · 5/5'
                               : 'Cop Damsyik · 4/4')
@@ -331,9 +339,7 @@ class _ExplorePageState extends State<ExplorePage> {
                         ? 'Rafi menuju ke CP $next'
                         : message ??
                               (complete
-                                  ? (hasProfiles
-                                        ? 'Semua misi selesai!'
-                                        : 'Baghdad kini dibuka!')
+                                  ? 'Semua misi selesai!'
                                   : site!.activity),
                     style: const TextStyle(fontSize: 14, color: cream),
                   ),
@@ -360,6 +366,7 @@ class _ExplorePageState extends State<ExplorePage> {
     onPopInvokedWithResult: (didPop, _) {
       if (!didPop) return;
       timer?.cancel();
+      destination = null;
       watchdog?.cancel();
       if (ready && !original) send?.call('depart');
     },

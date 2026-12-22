@@ -16,8 +16,8 @@ void main() {
     expect(find.byType(MapArt), findsNWidgets(8));
     await t.tap(find.byKey(const ValueKey('map-1')));
     await t.pumpAndSettle();
-    expect(find.text('Baghdad masih terkunci'), findsOneWidget);
-    await t.tap(find.text('Kembali'));
+    expect(find.text('Baghdad · Abbasiyah'), findsOneWidget);
+    await t.tap(find.byTooltip('Semua peta'));
     await t.pumpAndSettle();
     expect(find.byKey(const ValueKey('map-7')).hitTestable(), findsOneWidget);
   });
@@ -124,9 +124,7 @@ void main() {
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = const Size(390, 844);
       addTearDown(tester.view.reset);
-      await tester.pumpWidget(
-        KembaraApp(routes: {0: JourneyProgress(done: 4)}),
-      );
+      await tester.pumpWidget(const KembaraApp());
       await tester.pumpAndSettle();
       final camera = tester
           .widget<InteractiveViewer>(find.byKey(const ValueKey('atlas-view')))

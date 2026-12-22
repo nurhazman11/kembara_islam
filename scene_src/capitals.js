@@ -1,23 +1,29 @@
 import * as T from 'three';
+import { waterHorizon } from './water.js';
+import { buildCairo, buildIsfahan, easternRoutes } from './eastern.js';
 
 // The river, monuments and public squares are compressed for exploration.
 // Paths share the same spline and elevation samples as Rafi's walking rig.
 export function buildCapital(scene,id,kit){
   const {part,geom,B,C,tree,stall,fountain,light,random,pick,miniature}=kit;
-  const baghdad=id===1;
+  const baghdad=id===1, cairo=id===3, isfahan=id===4;
+  const special=easternRoutes[id];
+  const vertical=baghdad||cairo;
+  const bx=cairo?-16:baghdad?9.5:isfahan?-16:12, bz=cairo?9:baghdad?-1:9.2;
+  if(!miniature)waterHorizon(scene,id);
   const pi=Math.PI, signs=[-1,1], cream=0xffebc9, plaster=0xfff3da, clay=0xc87843,
     brick=0xa74629, teal=0x086660, amber=0xffc155, wood=0x73402d,
     ink=0x253444, green=0x47813f, limestone=0xe8bd86;
-  const path=baghdad ?
+  const path=special?.path ?? (baghdad ?
     [[-19,14.65],[-14.7,14.6],[-8,13],[-8,11],[-8,5],[-8,1.3],
       [-4.8,.5],[-2,-1],[.3,-1],[4.45,-1],[9.5,-1],[14,-1],[15,2.3],[17,5],
       [20,4.7],[21.5,1],[20,-2],[17.8,-3.7]] :
     [[12,14.5],[12,11],[12,8.1],[12,5.6],[10,2.55],[5,2],[1.25,.6],[.8,-3.8],[.4,-6],
-      [-3.1,-5.6],[-4,-1.1],[-6.7,2],[-12,2.6],[-12,.2],[-12,-3.3],[-12,-6.4]];
-  const checkpoints=baghdad?[0,2,5,8,13,17]:[0,2,4,8,12,15];
-  const labels=baghdad?['Mula','Kota Bulat','Istana','Pasar Buku','Baitul Hikmah','Madrasah']:
-    ['Mula','Jambatan','Masjid Agung','Pustaka','Taman','Al-Zahra'];
-  const clues=baghdad?[
+      [-3.1,-5.6],[-4,-1.1],[-6.7,2],[-12,2.6],[-12,.2],[-12,-3.3],[-12,-6.4]]);
+  const checkpoints=special?.checkpoints ?? (baghdad?[0,2,5,8,13,17]:[0,2,4,8,12,15]);
+  const labels=special?.labels ?? (baghdad?['Mula','Kota Bulat','Istana','Pasar Buku','Baitul Hikmah','Madrasah']:
+    ['Mula','Jambatan','Masjid Agung','Pustaka','Taman','Al-Zahra']);
+  const clues=special?.clues ?? (baghdad?[
     [-8,8,-4,'Kubah Hijau','Al-Mansur mengasaskan Baghdad pada 762. Di tengah Kota Bulat berdiri istana berkubah hijau dan masjid.',-.54],
     [1.6,3,1.6,'Pasar Buku','Al-Khwarizmi menulis tentang algebra. Untuk mencari bilangan buku di dalam peti, tolak bilangan di luar daripada jumlahnya.'],
     [17.6,6,10,'Baitul Hikmah','Baghdad ialah pusat ilmu. Hunayn ibn Ishaq menterjemah teks perubatan Yunani. Rupa perpustakaan ini ialah tafsiran.',2.7],
@@ -27,11 +33,11 @@ export function buildCapital(scene,id,kit){
     [12,5,-6,'Masjid Agung','Perhatikan dua tingkat gerbang. Bata merah berselang dengan batu cerah. Masjid ini diperluas beberapa kali.',.36],
     [0,4,-11,'Perpustakaan','Al-Hakam II mengumpulkan buku. Al-Zahrawi menulis tentang pembedahan manakala al-Majriti mengkaji astronomi.',-.37],
     [-12,6,-11,'Madinat al-Zahra','Abd al-Rahman III membangunkan kota istana ini di luar Córdoba. Jarak dipendekkan untuk permainan.',-.47]
-  ];
+  ]);
   const terrain=(x,z)=>{
-    if(baghdad)return Math.abs(z+1)<1.8?.25*T.MathUtils.smoothstep(4.1-Math.abs(x-9.5),0,1.2):0;
-    if(Math.abs(x-12)<1.8 && z>5.25)return .32*T.MathUtils.smoothstep(4.3-Math.abs(z-9.2),0,1.1);
-    if(x<-7 && x>-17 && z<.6)return Math.min(1.7,Math.max(0,(.6-z)*.28));
+    if(vertical)return Math.abs(z-bz)<1.8?.25*T.MathUtils.smoothstep(4.1-Math.abs(x-bx),0,1.2):0;
+    if(Math.abs(x-bx)<1.8 && z>5.25)return .32*T.MathUtils.smoothstep(4.3-Math.abs(z-9.2),0,1.1);
+    if(id===2 && x<-7 && x>-17 && z<.6)return Math.min(1.7,Math.max(0,(.6-z)*.28));
     return 0;
   };
   geom.onion=new T.SphereGeometry(1,miniature?14:36,miniature?8:16,0,2*pi,0,pi*.52);
@@ -46,7 +52,7 @@ export function buildCapital(scene,id,kit){
     const ctx=canvas.getContext('2d');ctx.scale(canvas.width/w,canvas.height/d);
     ctx.fillStyle=water?'#167d8c':baghdad?'#bb885a':'#b39378';ctx.fillRect(0,0,w,d);
     if(water){
-      const g=ctx.createLinearGradient(0,0,baghdad?w:0,baghdad?0:d);
+      const g=ctx.createLinearGradient(0,0,vertical?w:0,vertical?0:d);
       g.addColorStop(0,'#62cab5');g.addColorStop(.43,'#248999');g.addColorStop(1,'#51bfb7');
       ctx.fillStyle=g;ctx.fillRect(0,0,w,d);
       for(let i=0;i<1700;i++){
@@ -55,7 +61,7 @@ export function buildCapital(scene,id,kit){
       }
     }else{
       for(let j=0;j<80;j++)for(let i=-1;i<=80;i++){
-        ctx.fillStyle=baghdad?pick(['#ecc08a','#e2b57f','#f2ca96']):pick(['#e6c9a6','#efdebc','#e5cfb0']);
+        ctx.fillStyle=vertical?pick(['#ecc08a','#e2b57f','#f2ca96']):pick(['#e6c9a6','#efdebc','#e5cfb0']);
         ctx.fillRect((i+j%2*.5)*.64,j*.4,.62,.38);
       }
     }
@@ -71,31 +77,45 @@ export function buildCapital(scene,id,kit){
     B(x,-.23,z,w+.05,.12,d+.05,cream);
     surface(w,d,x,0,z,false);
   }
-  if(baghdad){
-    bank(-8.75,0,30.5,32);bank(18.25,0,11.5,32);
-    surface(6,32,9.5,-.7,0,true);
+  if(vertical){
+    bank((bx-27)/2,0,bx+21,32);bank((bx+27)/2,0,21-bx,32);
+    surface(6,32,bx,-.7,0,true);
   }else{
     bank(0,-5,48,22);bank(0,14.2,48,3.6);
     surface(48,6.4,0,-.7,9.2,true);
   }
+  // A curved lateen sail with a continuous silhouette, even at close zoom.
+  const sail=new T.PlaneGeometry(1,1,6,8);
+  const vertices=sail.attributes.position;
+  for(let i=0;i<vertices.count;i++){
+    const u=vertices.getX(i)+.5, v=vertices.getY(i)+.5;
+    vertices.setXYZ(i,.22*Math.sin(pi*u)*(1-v),v*1.91,u*(1-v)*1.19);
+  }
+  sail.computeVertexNormals();
+  sail.userData.material=new T.MeshStandardMaterial({side:T.DoubleSide,roughness:1});
+  geom.sail=sail;
   function vessel(x,z,a){
+    part('ball',x,-.708,z,.95,.034,1.88,0x20717a,a);
     part('crown',x,-.61,z,.7,.46,1.78,wood,a);
     B(x,-.42,z,1,.13,2.7,0xbd7a42,a);
     C(x,-.38,z,.05,2.66,wood);
-    for(let j=0;j<14;j++){
-      const dist=(1-j/14)*.62;
-      B(x+dist*Math.sin(a),.05+j*.14,z+dist*Math.cos(a),.066,.145,dist*2,cream,a);
-    }
+    part('sail',x,.02,z,1,1,1,cream,a);
+    part('sail',x,.1,z,1,.68,.68,baghdad||cairo?0xe7a151:0xb94e36,a+pi);
+    for(const s of signs)B(x+s*.47*Math.cos(a),-.32,z-s*.47*Math.sin(a),.09,.18,2.55,wood,a);
     B(x+.16,2.08,z,.43,.21,.07,brick);
   }
   geom.crown=new T.DodecahedronGeometry(1,0);
-  if(baghdad)for(const z of [-12.5,-7,5,11.6])vessel(z>7||z<-10?10.7:8.48,z,.22);
+  if(!miniature){
+    for(const [x,z,a] of [[-28,-8,.4],[27,12,-.3],[30,-13,1],[-16,21,1.7],[12,-21,.4],[4,24,1.3],[-23,-22,.8],[-9,-28,1.6],[20,31,.5],[-12,38,-.52],[7,-38,-.77]])vessel(x,z,a);
+  }
+  if(cairo)for(const z of [-12,-5,1,5,14])vessel(-16+Math.cos(z),z,.15);
+  else if(baghdad)for(const z of [-12.5,-7,5,11.6])vessel(z>7||z<-10?10.7:8.48,z,.22);
   else for(const x of [-20,-7,1,20])vessel(x,x===1?10.73:8.45,pi*.47);
   // A low arcade under each bridge keeps the walkable deck unobstructed.
   function bridge(){
-    const cross=(u,v,y,w,h,d,c)=>baghdad?B(9.5+u,y,-1+v,w,h,d,c):B(12+v,y,9.2+u,d,h,w,c);
+    const cross=(u,v,y,w,h,d,c)=>vertical?B(bx+u,y,bz+v,w,h,d,c):B(bx+v,y,bz+u,d,h,w,c);
     for(let j=0;j<32;j++){
-      const u=-3.875+j*.25,top=terrain(baghdad?9.5+u:12,baghdad?-1:9.2+u);
+      const u=-3.875+j*.25,top=terrain(vertical?bx+u:bx,vertical?bz:bz+u);
       cross(u,0,top-.18,.255,.18,2.68,stone);
       for(const s of signs)cross(u,s*1.29,top,.252,.28,.17,cream);
       if(j%8===3)cross(u,0,-.96,.48,top+.96,2.92,limestone);
@@ -135,12 +155,12 @@ export function buildCapital(scene,id,kit){
     if(!miniature && (h>=3 || baghdad)){
       for(let j=.33;j<h-.33;j+=.245)B(x,y+j,z,w+.012,.018,d+.012,baghdad?0xc68c55:0xeed0aa);
     }
-    for(const [t,color] of [[.12,limestone],[h-.34,cream],[h-.14,baghdad?clay:brick]])
+    for(const [t,color] of [[.12,limestone],[h-.34,cream],[h-.16,vertical?clay:brick]])
       B(x,y+t,z,w+.19,.14,d+.19,color);
     for(const s of signs){
       for(let j=0;j<Math.floor(w);j++){
         const u=x+j-(Math.floor(w)-1)/2;
-        for(let v=.6;v<h-.7;v+=1.36){
+        for(let v=.51;v<h-.99;v+=1.36){
           B(u,y+v,z+s*d/2,.39,.63,.053,ink);
           part('dome',u,y+v+.63,z+s*d/2,.195,.215,.038,ink);
           B(u,y+v-.05,z+s*d/2,.58,.1,.12,cream);
@@ -189,7 +209,10 @@ export function buildCapital(scene,id,kit){
     }
   }
 
-  if(baghdad){
+  const tools={...kit,arcade,facade,cupola,portal,books,garden};
+  if(cairo)buildCairo(tools);
+  else if(isfahan)buildIsfahan(tools);
+  else if(baghdad){
     // Four openings line up with the radial roads, including the bridge.
     for(let j=0;j<96;j++){
       const a=j*pi/48,s=Math.sin(a),c=Math.cos(a);
@@ -344,5 +367,7 @@ export function buildCapital(scene,id,kit){
       C(p.x,y+.016,p.z,.16,.05,0xa15a17);light(p.x,y+.09,p.z,.111,0xffdf44);
     }
   }
-  return {points,labels,route:{path,checkpoints,terrain,clues,startLabel:'Pintu',angles:baghdad?[-.3,.08,.42,.43,-.21]:[.34,-.28,.29,-.31,.14]}};
+  return {points,labels,route:{path,checkpoints,terrain,clues,
+    startLabel:special?.startLabel??'Pintu',overhead:special?.overhead,
+    angles:special?.angles??(baghdad?[-.3,.08,.42,.43,-.21]:[.34,-.28,.29,-.31,.14])}};
 }

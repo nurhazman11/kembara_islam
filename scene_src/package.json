@@ -1,5 +1,6 @@
 {
   "name": "kembara-diorama",
+  "type": "module",
   "private": true,
   "scripts": {
     "build": "esbuild atlas.js --bundle --minify --target=es2020 --outfile=../assets/scene/atlas.js"

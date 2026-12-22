@@ -220,7 +220,7 @@ export function buildMap(scene, id, miniature=false) {
     for(let j=0;j<=6;j++)B(x+s*1.35,.26,z+len*(j/6-.5),.3,.54,.31,sand);
    }
  }
- if(id===1 || id===2){
+ if(id>=1 && id<=4){
    const result=buildCapital(scene,id,{geom,part,B,C,tree,stall,fountain,light,random,pick,miniature});
    finish();return result;
  }
@@ -284,27 +284,6 @@ export function buildMap(scene, id, miniature=false) {
          [9,2.54],[6.92,1.32],[4.1,.5],[3,-2.73]];
    checkpoints=[0,2,4,6,9];
    labels.splice(0,labels.length,'Mula','Puzzle','Nota','Corak','Kuiz');
- }else if(id===3){
-   canal(-12.27,0,3.4,20);boat(-12,3.4);
-   mosque(5,-5.16,13,7.83);
-   for(let i=0;i<4;i++)house(-8.4+i*1.93,-5.31,1.78,5.6,1.64+random()*1.4);
-   for(let i=0;i<2;i++)house(8.3+3.7*i,4.84,3.36,5.7,1.92+i);
-   for(let i=0;i<5;i++)tree(-9.55,-1.6+i*2.45,1,0,'palm');
-   house(-6,1,4.1,3.4,2.75);arch(-6,0,2.72,1.55,2.38,white,dark);
-   gate(.1,8.4);for(let s of [-1,1]) B(7*s,0,8.6,9,1.36,.76,sand);
-   B(-6,.01,3.61,1.71,.64,1,0x784129);B(-6,.65,3.61,1.59,.05,.92,white);
-   fountain(.53,-.96,1.03);
-   path=[[.1,9],[.1,5.64],[-5.93,4.75],[-2.47,2.72],[2.72,1.12],[5.1,-1.67]];stopIndex=2;
- }else if(id===4){
-   mosque(1,-5.31,15.1,8.69);
-   ground(5.4,4.79,12.6,8,.049,0x83a750);
-   canal(5.4,4.8,.86,8);canal(5.4,4.76,12.6,.82);
-   fountain(5.4,4.76,1.28,.1);
-   for(let i=0;i<4;i++)for(let k=0;k<4;k++)tree(1.13+i*2.97,1.94+1.86*k,.87,0,(i+k)%2===0?'pine':'tree');
-   for(let i=0;i<4;i++)house(-11,-7+3.41*i,4.61,3.1,2.64);
-   for(let i=0;i<2;i++)stall(-7.1+i*2.49,2.91,red);
-   gate(-10,8.41);
-   path=[[-10,7.46],[-7,5.83],[-2,4.75],[3.61,4.75],[2.6,3.8],[-1.6,.76],[1,.026],[1,-1.32]];stopIndex=3;
  }else if(id===5){
    canal(-12,0,3.9,20);boat(-12,3);boat(-12,-5);
    for(let j=0;j<3;j++)house(-8.3+j*2.4,-5.74,2.14,4.58,2.97-j*.44);

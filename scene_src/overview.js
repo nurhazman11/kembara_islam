@@ -20,7 +20,7 @@ export function mountOverview(notify) {
   const cities=Array.from({length:8},(_,id)=>{
     const pivot=new T.Group(), town=new T.Group();
     buildMap(town,id,true);
-    const large=[1,2,7].includes(id);
+    const large=[1,2,3,4,7].includes(id);
     town.position.y=large?-1.6:-1.3;
     pivot.add(town);
     scene.add(pivot);

@@ -1,6 +1,6 @@
 # Jejak Khalifah
 
-Lapan miniatur bandar 3D mengelilingi kompas. Halakan tetikus ke sebuah bandar untuk melihatnya dari sudut lain. Tekan model atau nama kerajaan dan kamera akan mendekati bandar pilihan. Seret untuk berpusing selepas tiba. Mulakan perjalanan Rafi di Damsyik untuk membuka Baghdad. Enam bandar lain boleh diteroka pada bila-bila masa.
+Lapan miniatur bandar 3D mengelilingi kompas. Halakan tetikus ke sebuah bandar untuk melihatnya dari sudut lain. Tekan model atau nama kerajaan dan kamera akan mendekati bandar pilihan. Seret untuk berpusing selepas tiba. Semua lapan peta boleh diteroka sejak awal. Pilih mana-mana kerajaan untuk memulakan perjalanan.
 
 Tekan anak panah **Semua peta** atau butang kembali peranti untuk zum keluar dari bandar ke atlas. Kamera kembali ke sudut asal dan bandar mengecil ke kedudukannya di antara lapan miniatur. Animasi ini dilangkau apabila tetapan kurangkan gerakan diaktifkan.
 
@@ -58,11 +58,11 @@ Pilih **Umayyah** dan tekan **Mula**. Kamera mengikuti Rafi di sepanjang laluan 
 | CP 3 · Bengkel mozek | Cari dan sentuh pokok, bangunan dan sungai pada mozek. |
 | CP 4 · Masjid Agung | Jawab lima soalan. Dapatkan sekurang-kurangnya 3/5, tekan **Ambil cop Damsyik**, kemudian **Ke Baghdad**. |
 
-Tekan **?** pada perahu, kebun dan menara untuk mendapatkan petunjuk. Tekan kotak petunjuk untuk kembali ke laluan. **Misi** memaparkan semua hentian. Penanda hijau membolehkan pemain mengulang tugasan tanpa mengubah kemajuan. Jika keluar sebelum selesai, tekan **Buka CP** untuk menyambung dalam sesi yang sama.
+Tekan **?** pada perahu, kebun dan menara untuk mendapatkan petunjuk. Tekan kotak petunjuk untuk kembali ke laluan. **Misi** memaparkan semua hentian. Tekan penanda hijau atau pilih hentian melalui **Misi**. Rafi akan berjalan ke situ sebelum tugasan diulang, termasuk selepas mendapat cop. Jika sudah berada di hentian itu, Rafi berjalan sebentar di sepanjang laluan dan kembali. Kemajuan asal kekal. Jika keluar sebelum selesai, tekan **Buka CP** untuk menyambung dalam sesi yang sama.
 
 ## Baghdad dan Córdoba · Dua pusat ilmu
 
-Pilih **Umayyah Andalusia** untuk terus ke Córdoba. Selesaikan perjalanan Damsyik untuk membuka **Abbasiyah** di Baghdad. Tekan **Mula** dan Rafi akan bergerak ke hentian pertama. Setiap bandar mempunyai simpanan kemajuan sendiri.
+Pilih **Umayyah Andalusia** untuk terus ke Córdoba. Pilih **Abbasiyah** untuk terus ke Baghdad. Tekan **Mula** dan Rafi akan bergerak ke hentian pertama. Setiap bandar mempunyai simpanan kemajuan sendiri.
 
 | Baghdad · Abbasiyah | Córdoba · Umayyah Andalusia |
 | --- | --- |
@@ -73,7 +73,7 @@ Pilih **Umayyah Andalusia** untuk terus ke Córdoba. Selesaikan perjalanan Damsy
 | CP 4 · Padankan empat tokoh dengan sumbangan mereka di Baitul Hikmah. | CP 4 · Padankan ilmuwan dan penaung dengan hasil kerja mereka di taman. |
 | CP 5 · Susun garis masa di Madrasah al-Mustansiriyyah. | CP 5 · Susun peristiwa di Madinat al-Zahra hingga akhir khilafah pada 1031. |
 
-Tekan **Tokoh** pada peta atau semasa misi di Baghdad, Córdoba dan Istanbul untuk membaca bidang kepakaran dan sumbangan empat tokoh setiap bandar. Di Istanbul, cari Piri Reis dalam cabaran Istana Topkapı dan kenali Sedefkâr Mehmed Ağa di Masjid Biru.
+Tekan **Tokoh** pada peta atau semasa misi di Baghdad, Córdoba, Kaherah Fatimiyah, Isfahan dan Istanbul untuk membaca bidang kepakaran dan sumbangan empat tokoh setiap bandar. Di Istanbul, cari Piri Reis dalam cabaran Istana Topkapı dan kenali Sedefkâr Mehmed Ağa di Masjid Biru.
 
 | Algebra di Pasar Buku | Gerbang Masjid Agung | Tokoh Uthmaniyyah |
 | --- | --- | --- |
@@ -87,6 +87,26 @@ Peta menggabungkan bangunan daripada abad yang berlainan. Kota Bulat dan Baitul 
 - Riwayat [al-Khwarizmi oleh University of St Andrews](https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/) dan [Hunayn ibn Ishaq oleh National Library of Medicine](https://www.nlm.nih.gov/hmd/arabic/bioH.html) menerangkan kegiatan ilmiah di Baghdad.
 - Córdoba menggunakan [sejarah Umayyah di Sepanyol oleh The Met](https://www.metmuseum.org/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-five/chapter-one/the-spanish-umayyads), [Jambatan Rom](https://www.turismodecordoba.org/puente-romano-roman-bridge/), [Masjid Agung Córdoba](https://smarthistory.org/the-great-mosque-of-cordoba/) dan [Madinat al-Zahra oleh UNESCO](https://whc.unesco.org/en/list/1560/).
 - Rujukan tokoh termasuk [al-Zahrawi](https://pmc.ncbi.nlm.nih.gov/articles/PMC13236124/), [al-Majriti](https://www.islamsci.mcgill.ca/RASI/BEA/Majriti_BEA.htm) dan [Piri Reis](https://www.ktb.gov.tr/EN-113854/map-of-piri-reis.html).
+
+## Kaherah Fatimiyah dan Isfahan Seljuk Agung
+
+| Kaherah · Fatimiyah | Isfahan · Seljuk Agung |
+| --- | --- |
+| ![Jeti Nil dan kota Kaherah](docs/cairo.jpg) | ![Menara, balai cerap dan Masjid Jamek](docs/isfahan.jpg) |
+| CP 1 · Lengkapkan catatan pengasas kota di Jeti Nil. | CP 1 · Kenal pasti pusat pemerintahan melalui berita dari bazar. |
+| CP 2 · Agihkan bekalan di al-Azhar. | CP 2 · Kenal pasti ciri Menara Chihil Dukhtaran. |
+| CP 3 · Jejaki cahaya melalui lubang kecil di Dar al-Ilm. | CP 3 · Bandingkan bayang tiang di balai cerap untuk mencari tengah hari suria. |
+| ![Cahaya pelita](docs/pinhole.jpg) | ![Cerapan bayang](docs/sundial.jpg) |
+| CP 4 · Padankan empat tokoh di Masjid al-Hakim. | CP 4 · Padankan ahli astronomi dan penaung ilmu di Taman Air. |
+| CP 5 · Susun garis masa hingga 1171 di Bab al-Futuh. | CP 5 · Jejaki sejarah Seljuk hingga 1157 di Masjid Jamek. |
+
+Air di luar tebing bandar ialah latar hiasan diorama. Jarak antara bangunan dipendekkan. Balai cerap, Dar al-Ilm dan kedua-dua eksperimen ialah tafsiran untuk pembelajaran. Simbol sfera di balai cerap menandakan kajian astronomi.
+
+### Rujukan untuk misi dan tokoh
+
+- Kementerian Pelancongan dan Antikuiti Mesir menerangkan [pengasasan Kaherah dan al-Azhar](https://egymonuments.gov.eg/collections/historical-cairo/), [Masjid al-Hakim](https://egymonuments.gov.eg/en/monuments/mosque-of-al-hakim-bi-amr-allah) serta [Bab al-Futuh](https://egymonuments.gov.eg/en/monuments/bab-al-futuh).
+- Rujuk [Dar al-Ilm dalam sejarah Fatimiyah](https://www.iis.ac.uk/media/b0smocwz/revised_copy_of_intellectual_life_in_fatimid_times.pdf), [biografi Ibn al-Haytham](https://mathshistory.st-andrews.ac.uk/Biographies/Al-Haytham/) dan [seni Fatimiyah oleh The Met](https://www.metmuseum.org/essays/the-art-of-the-fatimid-period-909-1171).
+- Rujuk [seni Seljuk oleh The Met](https://www.metmuseum.org/essays/the-art-of-the-seljuqs-of-iran-ca-1040-1196), [Masjid Jamek Isfahan](https://www.iranicaonline.org/articles/isfahan-x3-mosques/), [Menara Chihil Dukhtaran](https://www.archnet.org/sites/1614), [Nizam al-Mulk](https://www.iranicaonline.org/articles/nezam-al-molk/) dan [Umar Khayyam](https://mathshistory.st-andrews.ac.uk/Biographies/Khayyam/).
 
 ## Istanbul · Uthmaniyyah
 
@@ -136,13 +156,13 @@ Ilustrasi ialah rekaan untuk pembelajaran. Permainan menyimpan bilangan hentian 
 | Umayyah | Damsyik | Jambatan, Gerai Buku, Bengkel Mozek | Masjid Agung |
 | Abbasiyah | Baghdad | Kota Bulat, Istana Kubah Hijau, Pasar Buku, Baitul Hikmah | Al-Mustansiriyyah |
 | Umayyah Andalusia | Córdoba | Jambatan Rom, Masjid Agung, Perpustakaan, Taman | Madinat al-Zahra |
-| Fatimiyah | Kaherah | Rumah Peta | Al-Azhar |
-| Seljuk Agung | Isfahan | Taman Air | Masjid Jamek |
+| Fatimiyah | Kaherah | Jeti Nil, Al-Azhar, Dar al-Ilm, Masjid al-Hakim | Bab al-Futuh |
+| Seljuk Agung | Isfahan | Bazar, Menara Chihil Dukhtaran, Balai Cerap, Taman Air | Masjid Jamek |
 | Ayyubiyah | Kaherah | Teras Tinjau | Kubu Salahuddin |
 | Mamluk | Kaherah | Pasar Tanglung | Bengkel Kaca |
 | Uthmaniyyah | Istanbul | Bazar, Hagia Sophia, Istana Topkapı, Masjid Biru | Pelabuhan |
 
-Susun atur bandar dan tempat persinggahan ialah tafsiran kreatif untuk permainan. Tarikh pada tajuk merujuk kepada tempoh pemerintahan yang dipilih untuk setiap bab. Misi pembelajaran tersedia di Damsyik, Baghdad, Córdoba dan Istanbul. Buku Rafi tersedia di Damsyik. Baghdad dibuka selepas mendapat cop Damsyik.
+Susun atur bandar dan tempat persinggahan ialah tafsiran kreatif untuk permainan. Tarikh pada tajuk merujuk kepada tempoh pemerintahan yang dipilih untuk setiap bab. Misi pembelajaran tersedia di Damsyik, Baghdad, Córdoba, Kaherah Fatimiyah, Isfahan dan Istanbul. Buku Rafi tersedia di Damsyik. Semua kerajaan boleh dipilih tanpa cop.
 
 ## Kod dan aset
 
@@ -151,7 +171,7 @@ Susun atur bandar dan tempat persinggahan ialah tafsiran kreatif untuk permainan
 - `lib/atlas.dart` menyimpan nama bandar, kerajaan dan tahun. Ilustrasi asal dalam `assets/maps/` mengikut turutan jadual.
 - `lib/book/` mengandungi paparan buku, kandungan, soalan, sumber dan pengawal bacaan suara. `lib/umayyah_mission.dart` mengurus tiga cabaran mozek.
 - `lib/explore.dart` menyelaras perjalanan dengan paparan Flutter. `lib/journey.dart` menyemak syarat setiap hentian dan menyimpan kemajuan.
-- `scene_src/istanbul.js` membina Istanbul dan `scene_src/capitals.js` membina Baghdad dan Córdoba. `lib/city_challenges.dart`, `lib/istanbul.dart` dan `lib/city_mission.dart` mengurus bahan sejarah, tokoh dan permainan.
+- `scene_src/istanbul.js` membina Istanbul dan `scene_src/capitals.js` membina Baghdad dan Córdoba serta memanggil `scene_src/eastern.js` untuk Kaherah dan Isfahan. `scene_src/water.js` menyediakan latar air. `lib/city_challenges.dart`, `lib/istanbul.dart` dan `lib/city_mission.dart` mengurus bahan sejarah, tokoh dan permainan.
 - `scene_src/journey.js` menggerakkan Rafi dan kamera mengikut titik laluan yang sama dengan penanda emas.
 - `scene_src/model.js` membina geometri bandar, laluan dan tempat persinggahan. `scene_src/atlas.js` mengurus kamera dan gerak isyarat dengan Three.js.
 - `scene_src/overview.js` memaparkan lapan model dalam satu kanvas WebGL. Flutter menyelaraskan label, zum dan kedudukan miniatur. Semasa animasi masuk, paparan bandar terperinci dimuatkan melalui iframe pada web atau WebView pada Android.
@@ -164,6 +184,7 @@ Selepas mengubah sumber 3D, bina semula fail JavaScript dan mulakan semula aplik
 cd scene_src
 npm ci
 npm run build
+node --test journey.test.mjs
 cd ..
 ```
 

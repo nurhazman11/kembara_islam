@@ -7,7 +7,7 @@ import 'package:kembara_islam/atlas.dart';
 
 void main() {
   test('Semua misi mempunyai jawapan dan kemajuan berasingan', () {
-    expect(JourneyProgress.keys.values.toSet().length, 4);
+    expect(JourneyProgress.keys.values.toSet().length, 6);
     for (final city in cityStops.keys) {
       expect(profiles[city]!.length, 4);
       expect(cityStops[city]!.length, 5);
@@ -21,13 +21,13 @@ void main() {
       }
     }
   });
-  for (final id in [1, 2, 7]) {
+  for (final id in [1, 2, 3, 4, 7]) {
     testWidgets('Tokoh dan perjalanan ${places[id].city}', (t) async {
       t.view.devicePixelRatio = 1;
       t.view.physicalSize = const Size(320, 568);
       addTearDown(t.view.reset);
       final path = JourneyProgress(city: id);
-      final damascus = JourneyProgress(done: 4);
+      final damascus = JourneyProgress();
       Future<void> tap(Finder f) async {
         await t.ensureVisible(f);
         await t.pumpAndSettle();
@@ -78,7 +78,7 @@ void main() {
         await press(i < 5 ? 'Selesai CP $i' : 'Ambil cop ${places[id].city}');
         expect(path.done, i);
       }
-      expect(damascus.done, 4);
+      expect(damascus.done, 0);
       expect(find.text('Cop ${places[id].city} · 5/5'), findsOneWidget);
       await press('Ulang misi');
       await key('stop-1');

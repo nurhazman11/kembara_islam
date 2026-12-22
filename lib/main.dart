@@ -211,30 +211,6 @@ class _VoyageState extends State<_Voyage> with SingleTickerProviderStateMixin {
 
   Future<void> visit(int index) async {
     if (entering) return;
-    if (index == 1 && !widget.routes[0]!.unlocked) {
-      final start = await showDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-          scrollable: true,
-          title: const Text('Baghdad masih terkunci'),
-          content: Text(
-            'Selesaikan empat hentian di Damsyik dan dapatkan sekurang-kurangnya $passingScore/5 dalam kuiz akhir.\n\n${widget.routes[0]!.done} daripada 4 hentian selesai.',
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Kembali'),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(context, true),
-              child: const Text('Teroka Damsyik'),
-            ),
-          ],
-        ),
-      );
-      if (mounted && start == true) await visit(0);
-      return;
-    }
     setState(() => entering = true);
     flight.stop();
     try {
@@ -301,7 +277,7 @@ class _VoyageState extends State<_Voyage> with SingleTickerProviderStateMixin {
       title: const Text('Cara meneroka', style: heading),
       scrollable: true,
       content: const Text(
-        'Pilih Umayyah dan tekan Mula. Bantu Rafi selesaikan empat hentian untuk membuka Baghdad. Enam bandar lain boleh diteroka pada bila-bila masa.\n\n'
+        'Semua lapan peta terbuka. Pilih kerajaan dan tekan Mula untuk berjalan bersama Rafi. Tekan CP yang sudah selesai atau pilih Misi untuk berjalan ke sana dan main semula.\n\n'
         'Cubit atau gunakan roda tetikus untuk zum. Seret atlas selepas zum masuk. Tekan ikon sasaran untuk melihat semua peta semula.\n\n'
         'Di bandar yang ada misi, tekan tanda ? untuk petunjuk. Dalam bandar 3D, seret untuk memutar dan tekan nama tempat untuk mendekat. Pilih “Peta asal” untuk melihat ilustrasi penuh.',
       ),
@@ -408,7 +384,7 @@ class _VoyageState extends State<_Voyage> with SingleTickerProviderStateMixin {
                       duration: const Duration(milliseconds: 160),
                       child: _Port(
                         index: i,
-                        locked: i == 1 && !widget.routes[0]!.unlocked,
+
                         diameter: d,
                         models: showModels,
                         onHighlight: (b) => highlight(i, b),
@@ -520,14 +496,14 @@ class _VoyageState extends State<_Voyage> with SingleTickerProviderStateMixin {
 class _Port extends StatefulWidget {
   const _Port({
     required this.index,
-    required this.locked,
+
     required this.diameter,
     required this.onTap,
     required this.models,
     required this.onHighlight,
   });
   final int index;
-  final bool locked, models;
+  final bool models;
   final ValueChanged<bool> onHighlight;
   final double diameter;
   final VoidCallback onTap;
@@ -551,8 +527,7 @@ class _PortState extends State<_Port> {
     final font = math.min(19.0, d * .151);
     return Semantics(
       button: true,
-      label:
-          '${i + 1}. ${p.era}, ${p.city}${widget.locked ? ', terkunci' : ''}',
+      label: '${i + 1}. ${p.era}, ${p.city}',
       child: FocusableActionDetector(
         mouseCursor: SystemMouseCursors.click,
         onShowHoverHighlight: highlight,
@@ -604,21 +579,14 @@ class _PortState extends State<_Port> {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            if (widget.locked)
-                              Icon(
-                                Icons.lock_rounded,
+                            Text(
+                              '${i + 1}',
+                              style: TextStyle(
+                                fontSize: font * .88,
                                 color: active ? ink : gold,
-                                size: font * .95,
-                              )
-                            else
-                              Text(
-                                '${i + 1}',
-                                style: TextStyle(
-                                  fontSize: font * .88,
-                                  color: active ? ink : gold,
-                                  fontWeight: FontWeight.bold,
-                                ),
+                                fontWeight: FontWeight.bold,
                               ),
+                            ),
                             SizedBox(width: d * .044),
                             Text(
                               long && d < 130 ? 'Umayyah\nAndalusia' : p.era,
@@ -687,16 +655,14 @@ class _PortState extends State<_Port> {
                         ),
                       ),
                       child: FittedBox(
-                        child: widget.locked
-                            ? Icon(Icons.lock, color: ink, size: d * .15)
-                            : Text(
-                                '${i + 1}',
-                                style: heading.copyWith(
-                                  height: 1.1,
-                                  fontSize: d * .16,
-                                  color: ink,
-                                ),
-                              ),
+                        child: Text(
+                          '${i + 1}',
+                          style: heading.copyWith(
+                            height: 1.1,
+                            fontSize: d * .16,
+                            color: ink,
+                          ),
+                        ),
                       ),
                     ),
                   ),

@@ -28,5 +28,12 @@ if(new URLSearchParams(location.search).get('city')==='-1'){
 }
 </script>
 <div id="tags"></div><button id="clue" hidden></button>
-<script src="atlas.js"></script>
+<script>
+// Query strings on the outer Flutter page do not propagate to iframe assets.
+// Android loads the packaged script locally without a query string.
+const version = new URLSearchParams(location.search).get('v');
+const bundle = document.createElement('script');
+bundle.src = version ? 'atlas.js?v=' + encodeURIComponent(version) : 'atlas.js';
+document.body.append(bundle);
+</script>
 </body></html>

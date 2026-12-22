@@ -467,7 +467,7 @@ class _RafiBookState extends State<RafiBook> with WidgetsBindingObserver {
               )
             else
               const Text(
-                'Perlu $passingScore jawapan betul untuk membuka Baghdad. Cuba lagi!',
+                'Perlu $passingScore jawapan betul untuk mendapat cop Damsyik. Cuba lagi!',
                 textAlign: TextAlign.center,
               ),
           const SizedBox(height: 14),
@@ -513,7 +513,7 @@ class _RafiBookState extends State<RafiBook> with WidgetsBindingObserver {
         const SizedBox(height: 12),
         if (cp == 4 && !widget.replay)
           const Text(
-            'Jawab sekurang-kurangnya $passingScore soalan dengan betul untuk membuka Baghdad.',
+            'Jawab sekurang-kurangnya $passingScore soalan dengan betul untuk mendapat cop Damsyik.',
           ),
         Text(q.text, style: titleStyle),
         const SizedBox(height: 18),

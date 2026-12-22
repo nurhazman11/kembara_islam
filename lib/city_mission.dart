@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import 'atlas.dart';
+import 'experiment.dart';
 import 'city_challenges.dart';
 
 Future<void> showProfiles(BuildContext context, int city) async {
@@ -401,6 +402,14 @@ class _CityMissionState extends State<CityMission> {
                     ),
                   if (task.arches) ...[const SizedBox(height: 12), arches()],
                   if (task.algebra && !solved) algebra(),
+                  if (task.experiment && !solved)
+                    Experiment(
+                      task: task,
+                      wrong: wrong,
+                      answer: (i) => setState(() {
+                        wrong = task.choose(i) ? null : i;
+                      }),
+                    ),
                   if (task.mosaic) ...[
                     const SizedBox(height: 12),
                     Center(
@@ -450,6 +459,7 @@ class _CityMissionState extends State<CityMission> {
                   if (!task.mosaic &&
                       !task.arches &&
                       !task.algebra &&
+                      !task.experiment &&
                       !solved) ...[
                     const SizedBox(height: 12),
                     Text(
