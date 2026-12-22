@@ -38,6 +38,7 @@ void main() {
     Future<void> key(String s) => tap(find.byKey(ValueKey(s)));
     final path = JourneyProgress(city: 7), damascus = JourneyProgress();
     await t.pumpWidget(KembaraApp(routes: {0: damascus, 7: path}));
+    await t.tap(find.byKey(const ValueKey('start-journey')));
     await t.pumpAndSettle();
     await key('map-7');
     await press('Mula');

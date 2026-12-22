@@ -34,6 +34,7 @@ void main() {
     Future<void> press(String label) => tap(find.text(label).last);
     final path = JourneyProgress();
     await t.pumpWidget(KembaraApp(routes: {0: path}));
+    await t.tap(find.byKey(const ValueKey('start-journey')));
     await t.pumpAndSettle();
     await tap(find.byKey(const ValueKey('map-0')));
     await press('Mula');

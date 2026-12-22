@@ -8,7 +8,7 @@ import 'package:kembara_islam/scene.dart';
 
 void main() {
   testWidgets('Atlas berkongsi satu kanvas dan pulih tanpa WebGL', (t) async {
-    await t.pumpWidget(const KembaraApp());
+    await t.pumpWidget(const MaterialApp(home: AtlasPage()));
     expect(t.widget<SceneView>(find.byType(SceneView)).index, -1);
     // The widget test host has no Android WebView. All stops stay accessible.
     await t.pumpAndSettle();
@@ -33,6 +33,7 @@ void main() {
       tester.view.physicalSize = size;
       addTearDown(tester.view.reset);
       await tester.pumpWidget(const KembaraApp());
+      await tester.tap(find.byKey(const ValueKey('start-journey')));
       await tester.pumpAndSettle();
       for (int i = 0; i < 8; i++) {
         final tile = find.byKey(ValueKey('map-$i'));
@@ -49,6 +50,7 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(const KembaraApp());
+    await tester.tap(find.byKey(const ValueKey('start-journey')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('map-7')));
     await tester.pumpAndSettle();
@@ -66,6 +68,7 @@ void main() {
   });
   testWidgets('Butang kembali sistem memulihkan atlas yang dizum', (t) async {
     await t.pumpWidget(const KembaraApp());
+    await t.tap(find.byKey(const ValueKey('start-journey')));
     await t.pumpAndSettle();
     final atlas = find.byKey(const ValueKey('atlas-view'));
     final camera = t.widget<InteractiveViewer>(atlas).transformationController!;
@@ -99,6 +102,7 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(const KembaraApp());
+    await tester.tap(find.byKey(const ValueKey('start-journey')));
     await tester.pumpAndSettle();
     final atlas = find.byKey(const ValueKey('atlas-view'));
     final camera = tester
@@ -124,6 +128,7 @@ void main() {
       tester.view.physicalSize = const Size(390, 844);
       addTearDown(tester.view.reset);
       await tester.pumpWidget(const KembaraApp());
+      await tester.tap(find.byKey(const ValueKey('start-journey')));
       await tester.pumpAndSettle();
       final camera = tester
           .widget<InteractiveViewer>(find.byKey(const ValueKey('atlas-view')))
@@ -157,6 +162,7 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(const KembaraApp());
+    await tester.tap(find.byKey(const ValueKey('start-journey')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('map-0')));
     await tester.pumpAndSettle();

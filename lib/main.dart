@@ -10,6 +10,7 @@ import 'book/umayyah.dart';
 import 'explore.dart';
 import 'journey.dart';
 import 'scene.dart';
+import 'welcome/welcome.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -35,7 +36,7 @@ class KembaraApp extends StatelessWidget {
       scaffoldBackgroundColor: ink,
       iconTheme: const IconThemeData(color: gold),
     ),
-    home: AtlasPage(routes: routes),
+    home: WelcomePage(atlas: (_) => AtlasPage(routes: routes)),
   );
 }
 
@@ -449,6 +450,21 @@ class _VoyageState extends State<_Voyage> with SingleTickerProviderStateMixin {
               ),
             ),
           ),
+          if (Navigator.canPop(context))
+            Positioned(
+              left: compact ? 8 : 14,
+              top: compact ? 6 : 18,
+              child: IconButton.filled(
+                tooltip: 'Kembali ke Rafi',
+                onPressed: () => Navigator.pop(context),
+                style: IconButton.styleFrom(
+                  backgroundColor: const Color(0xdb082c30),
+                  foregroundColor: gold,
+                  side: const BorderSide(color: Color(0xffc19a57)),
+                ),
+                icon: const Icon(Icons.arrow_back_rounded, size: 21),
+              ),
+            ),
           Positioned(
             right: compact ? 8 : 14,
             top: compact ? 6 : 18,

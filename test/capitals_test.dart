@@ -43,6 +43,7 @@ void main() {
       Future<void> press(String label) => tap(find.text(label).last);
       Future<void> key(String name) => tap(find.byKey(ValueKey(name)));
       await t.pumpWidget(KembaraApp(routes: {0: damascus, id: path}));
+      await t.tap(find.byKey(const ValueKey('start-journey')));
       await t.pumpAndSettle();
       await key('map-$id');
       await press('Tokoh');

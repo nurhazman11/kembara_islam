@@ -1,5 +1,7 @@
 # Jejak Khalifah
 
+Rafi menyambut pemain dengan ucapan Bahasa Melayu di halaman pembuka. Pada Android, suara dimainkan secara automatik. Pada web, tekan Rafi atau belon ucapannya untuk mendengar suara. Tekan lagi untuk berhenti atau ulang selepas ucapan tamat. Tekan **Mula mengembara** pada bila-bila masa untuk membuka atlas. Anak panah **Kembali ke Rafi** membawa pemain ke halaman pembuka.
+
 Lapan miniatur bandar 3D mengelilingi kompas. Halakan tetikus ke sebuah bandar untuk melihatnya dari sudut lain. Tekan model atau nama kerajaan dan kamera akan mendekati bandar pilihan. Seret untuk berpusing selepas tiba. Semua lapan peta boleh diteroka sejak awal. Pilih mana-mana kerajaan untuk memulakan perjalanan.
 
 Tekan anak panah **Semua peta** atau butang kembali peranti untuk zum keluar dari bandar ke atlas. Kamera kembali ke sudut asal dan bandar mengecil ke kedudukannya di antara lapan miniatur. Animasi ini dilangkau apabila tetapan kurangkan gerakan diaktifkan.
@@ -184,6 +186,7 @@ Susun atur bandar dan tempat persinggahan ialah tafsiran kreatif untuk permainan
 
 ## Kod dan aset
 
+- `lib/welcome/rafi.dart` melukis dan menganimasikan Rafi dalam Flutter. `lib/welcome/welcome.dart` memainkan rakaman suara sintetik Bahasa Melayu (ms-MY-OsmanNeural) yang disertakan dalam `assets/audio/rafi.mp3`. Rakaman ini boleh dimainkan tanpa perkhidmatan sintesis suara. Jika rakaman diganti, padankan masa bentuk bibir dan sari kata dalam `lib/welcome/lips.dart` dengan audio baharu.
 - `lib/main.dart` mengawal kamera atlas, sentuhan dan peralihan zum.
 - `lib/chart.dart` menentukan kedudukan lapan peta dan melukis kompas serta laluan. Latar laut dalam `assets/atlas/` berubah mengikut orientasi skrin.
 - `lib/atlas.dart` menyimpan nama bandar, kerajaan dan tahun.
