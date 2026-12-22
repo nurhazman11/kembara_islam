@@ -19,17 +19,3 @@ const places = [
   (city: 'Kaherah', era: 'Mamluk', years: '1250–1517 M'),
   (city: 'Istanbul', era: 'Uthmaniyyah', years: 'Sekitar 1299–1922 M'),
 ];
-
-class MapArt extends StatelessWidget {
-  const MapArt(this.index, {super.key, this.thumbnail = false});
-  final bool thumbnail;
-  final int index;
-  @override
-  Widget build(BuildContext context) => Image.asset(
-    'assets/maps/${index + 1}.webp',
-    fit: thumbnail ? BoxFit.cover : BoxFit.contain,
-    cacheWidth: thumbnail ? 540 : null,
-    excludeFromSemantics: true,
-    filterQuality: FilterQuality.medium,
-  );
-}

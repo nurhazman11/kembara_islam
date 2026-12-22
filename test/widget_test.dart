@@ -13,7 +13,7 @@ void main() {
     // The widget test host has no Android WebView. All stops stay accessible.
     await t.pumpAndSettle();
     expect(find.byType(SceneView), findsNothing);
-    expect(find.byType(MapArt), findsNWidgets(8));
+    expect(find.byKey(const ValueKey('map-7')).hitTestable(), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('map-1')));
     await t.pumpAndSettle();
     expect(find.text('Baghdad · Abbasiyah'), findsOneWidget);
@@ -45,7 +45,7 @@ void main() {
       }
     });
   }
-  testWidgets('Pilih Istanbul, zum peta tanpa WebGL dan kembali', (
+  testWidgets('Cuba semula paparan 3D tanpa kehilangan akses kepada misi', (
     tester,
   ) async {
     await tester.pumpWidget(const KembaraApp());
@@ -54,22 +54,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Istanbul · Uthmaniyyah'), findsOneWidget);
     expect(find.text('CP 1/5 · Bazar'), findsOneWidget);
-    expect(find.byType(MapArt), findsOneWidget);
-    final viewer = tester.widget<InteractiveViewer>(
-      find.byType(InteractiveViewer),
-    );
-    await tester.tap(find.byTooltip('Zum masuk'));
+    expect(find.byType(InteractiveViewer), findsNothing);
+    await tester.tap(find.text('Cuba semula'));
+    await tester.pump();
+    expect(tester.widget<SceneView>(find.byType(SceneView)).index, 7);
     await tester.pumpAndSettle();
-    expect(
-      viewer.transformationController!.value.getMaxScaleOnAxis(),
-      greaterThan(1),
-    );
-    await tester.tap(find.byTooltip('Pandangan asal'));
-    await tester.pumpAndSettle();
-    expect(viewer.transformationController!.value.isIdentity(), isTrue);
+    expect(find.text('CP 1/5 · Bazar'), findsOneWidget);
     await tester.tap(find.byTooltip('Semua peta'));
     await tester.pumpAndSettle();
-    expect(find.byType(MapArt), findsNWidgets(8));
+    expect(find.byKey(const ValueKey('map-7')).hitTestable(), findsOneWidget);
   });
   testWidgets('Butang kembali sistem memulihkan atlas yang dizum', (t) async {
     await t.pumpWidget(const KembaraApp());
@@ -87,11 +80,17 @@ void main() {
     expect(camera.value.isIdentity(), isTrue);
     expect(find.byKey(const ValueKey('map-7')).hitTestable(), findsOneWidget);
   });
-  testWidgets('Fail peta dan enjin 3D tersedia', (tester) async {
+  testWidgets('Enjin 3D tersedia tanpa fail peta 2D', (tester) async {
+    final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+    expect(
+      manifest.listAssets().where((a) => a.startsWith('assets/maps/')),
+      isEmpty,
+    );
     for (final asset in [
       'assets/scene/index.html',
       'assets/scene/atlas.js',
-      for (int i = 1; i <= 8; i++) 'assets/maps/$i.webp',
+      'assets/atlas/sea.webp',
+      'assets/atlas/sea_tall.webp',
     ]) {
       expect((await rootBundle.load(asset)).lengthInBytes, greaterThan(0));
     }
@@ -135,21 +134,21 @@ void main() {
         final scene = tester.widget<SceneView>(find.byType(SceneView));
         expect(scene.index, i);
         expect(camera.value.isIdentity(), isTrue);
-        expect(
-          find.byWidgetPredicate(
-            (w) => w is MapArt && !w.thumbnail,
-            skipOffstage: false,
-          ),
-          findsNothing,
-        );
+        expect(find.text('Peta asal'), findsNothing);
+        expect(find.byTooltip('Peta asal'), findsNothing);
         await tester.pumpAndSettle();
+        expect(find.text('Cuba semula'), findsOneWidget);
+        expect(find.byType(InteractiveViewer), findsNothing);
         expect(
           find.text('Misi'),
           JourneyProgress.keys.containsKey(i) ? findsOneWidget : findsNothing,
         );
         await tester.tap(find.byTooltip('Semua peta'));
         await tester.pumpAndSettle();
-        expect(find.byType(MapArt), findsNWidgets(8));
+        expect(
+          find.byKey(const ValueKey('map-7')).hitTestable(),
+          findsOneWidget,
+        );
       }
     },
   );

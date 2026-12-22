@@ -40,7 +40,6 @@ Untuk menjalankan aplikasi dari terminal, gunakan `flutter run -d chrome` atau p
 | Lihat sesuatu tempat dari dekat | Tekan nama tempat pada peta 3D |
 | Kembali ke tengah | Tekan ikon sasaran |
 | Tunjukkan atau sembunyikan nama tempat | Tekan ikon pin |
-| Bandingkan dengan ilustrasi | Tekan **Peta asal** dan **Lihat 3D**. Pada skrin kecil di Damsyik, gunakan ikon peta atau kiub. |
 | Pilih peta lain | Tekan anak panah kembali untuk melihat kesemua lapan peta |
 
 ## Bab 1 · Laluan Damsyik
@@ -187,14 +186,14 @@ Susun atur bandar dan tempat persinggahan ialah tafsiran kreatif untuk permainan
 
 - `lib/main.dart` mengawal kamera atlas, sentuhan dan peralihan zum.
 - `lib/chart.dart` menentukan kedudukan lapan peta dan melukis kompas serta laluan. Latar laut dalam `assets/atlas/` berubah mengikut orientasi skrin.
-- `lib/atlas.dart` menyimpan nama bandar, kerajaan dan tahun. Ilustrasi asal dalam `assets/maps/` mengikut turutan jadual.
+- `lib/atlas.dart` menyimpan nama bandar, kerajaan dan tahun.
 - `lib/book/` mengandungi paparan buku, kandungan, soalan, sumber dan pengawal bacaan suara. `lib/umayyah_mission.dart` mengurus tiga cabaran mozek.
 - `lib/explore.dart` menyelaras perjalanan dengan paparan Flutter. `lib/journey.dart` menyemak syarat setiap hentian dan menyimpan kemajuan.
 - `scene_src/istanbul.js` membina Istanbul dan `scene_src/capitals.js` membina Baghdad dan Córdoba serta memanggil `scene_src/eastern.js` untuk Kaherah Fatimiyah dan Isfahan. `scene_src/nile.js` membina Kaherah Ayyubiyah dan Mamluk. `lib/nile_diagram.dart` melukis telaga dan lampu kaca. `scene_src/water.js` menyediakan latar air. `lib/city_challenges.dart`, `lib/istanbul.dart` dan `lib/city_mission.dart` mengurus bahan sejarah, tokoh dan permainan.
 - `scene_src/journey.js` menggerakkan Rafi dan kamera mengikut titik laluan yang sama dengan penanda emas.
 - `scene_src/model.js` membina geometri bandar, laluan dan tempat persinggahan. `scene_src/atlas.js` mengurus kamera dan gerak isyarat dengan Three.js.
 - `scene_src/overview.js` memaparkan lapan model dalam satu kanvas WebGL. Flutter menyelaraskan label, zum dan kedudukan miniatur. Semasa animasi masuk, paparan bandar terperinci dimuatkan melalui iframe pada web atau WebView pada Android.
-- Paparan 3D memerlukan WebGL 2. Jika enjin 3D gagal dimuatkan, atlas memaparkan ilustrasi. Semua misi masih boleh dimainkan tanpa animasi berjalan. Di bandar lain, pilih **Peta asal** secara manual.
+- Semua bandar menggunakan peta 3D yang memerlukan WebGL 2. Jika miniatur gagal dimuatkan, pilih nama kerajaan pada atlas. Tekan **Cuba semula** untuk memuatkan semula bandar. Misi masih boleh dimainkan tanpa animasi berjalan.
 - Fail JavaScript siap bina disertakan dalam `assets/scene/`. Node.js hanya diperlukan jika mengubah sumber 3D. Lesen Three.js dan fon Noto disertakan dalam folder aset masing-masing.
 
 Selepas mengubah sumber 3D, bina semula fail JavaScript dan mulakan semula aplikasi.

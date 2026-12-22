@@ -48,39 +48,36 @@ function mount(id){
   controls.minZoom=.56;controls.maxZoom=largeCity?10:6;
   controls.enableDamping=false;controls.screenSpacePanning=false;
   controls.zoomToCursor=true;controls.rotateSpeed=.57;
-  const pins=labels.map((label,i)=>{
+  const pins=labels.map(label=>{
     const el=document.createElement('button');el.className='pin';
-    el.textContent=(!route&&i===2?'★ ':'')+label;
-    el.onclick=()=>command('place'+i);
+    el.textContent=label;
     document.getElementById('tags').append(el);return el;
   });
   const pos=new T.Vector3();
   let frame=0,flight=null,showPins=true,departing=false;
-  const journey=route?createJourney(scene,route,pins,camera,controls,notify,request):null;
+  const journey=createJourney(scene,route,pins,camera,controls,notify,request);
   // Clues share the same camera and collision handling as the route pins.
   const clue=document.getElementById('clue');
   const viewpoints=new Map();
-  if(journey){
-    for(const [x,y,z,name,hint,angle] of route.clues??[
-      [-7,2,-1.2,'Perahu','Jambatan • Cari jalur air biru di bawah gambar. Sambungkan sungai dari kiri ke kanan.'],
-      [11.5,2.1,-5.7,'Kebun','Bengkel • Cari pokok berbuah, gerbang bangunan dan air sungai yang berwarna biru.'],
-      [-3.1,4,-7.2,'Menara','Masjid • Al-Walid I mengarahkan pembinaan masjid. Deretan gerbang menyokong bumbung ruang solat.']
-    ]){
-      const el=document.createElement('button');
-      el.className='pin clue';el.textContent='?';
-      el.setAttribute('aria-label','Petunjuk '+name);
-      document.getElementById('tags').append(el);
-      points.push(new T.Vector3(x,y,z));pins.push(el);
-      const target=points.length-1;
-      if(angle!==undefined)viewpoints.set(target,angle);
-      el.onclick=()=>{command('place'+target);clue.textContent=hint+'   ×';clue.hidden=false;};
-    }
-    clue.onclick=()=>{clue.hidden=true;command('home');};
+  for(const [x,y,z,name,hint,angle] of route.clues??[
+    [-7,2,-1.2,'Perahu','Jambatan • Cari jalur air biru di bawah gambar. Sambungkan sungai dari kiri ke kanan.'],
+    [11.5,2.1,-5.7,'Kebun','Bengkel • Cari pokok berbuah, gerbang bangunan dan air sungai yang berwarna biru.'],
+    [-3.1,4,-7.2,'Menara','Masjid • Al-Walid I mengarahkan pembinaan masjid. Deretan gerbang menyokong bumbung ruang solat.']
+  ]){
+    const el=document.createElement('button');
+    el.className='pin clue';el.textContent='?';
+    el.setAttribute('aria-label','Petunjuk '+name);
+    document.getElementById('tags').append(el);
+    points.push(new T.Vector3(x,y,z));pins.push(el);
+    const target=points.length-1;
+    if(angle!==undefined)viewpoints.set(target,angle);
+    el.onclick=()=>{command('place'+target);clue.textContent=hint+'   ×';clue.hidden=false;};
   }
+  clue.onclick=()=>{clue.hidden=true;command('home');};
   function request(){if(!frame)frame=requestAnimationFrame(draw);}
   function draw(now){
     frame=0;
-    if(!departing)journey?.step(now);
+    if(!departing)journey.step(now);
     if(flight){
       const f=flight, t=T.MathUtils.clamp((now-f.start)/f.ms,0,1), k=t*t*(3-2*t);
       controls.target.lerpVectors(f.origin,f.target,k);
@@ -95,7 +92,7 @@ function mount(id){
     for(let i=0;i<pins.length;i++){
       const el=pins[i];
       pos.copy(points[i]);
-      if(journey && i<route.checkpoints.length)pos.y+=journey.offset(i);
+      if(i<route.checkpoints.length)pos.y+=journey.offset(i);
       pos.project(camera);
       const x=(pos.x+1)*innerWidth/2,y=(1-pos.y)*innerHeight/2;
       const w=el.offsetWidth,h=el.offsetHeight;
@@ -106,7 +103,7 @@ function mount(id){
         if(!r)break;
         top=r.top-h-5;
       }
-      el.style.visibility=(journey?.moving||!showPins||top<0||Math.abs(pos.x)>1||Math.abs(pos.y)>1)?'hidden':'visible';
+      el.style.visibility=(journey.moving||!showPins||top<0||Math.abs(pos.x)>1||Math.abs(pos.y)>1)?'hidden':'visible';
       if(el.style.visibility==='visible')rects.push({left:l,right:l+w,top,bottom:top+h});
       el.style.transform='translate('+Math.round(l)+'px,'+Math.round(top)+'px)';
     }
@@ -129,7 +126,7 @@ function mount(id){
       document.getElementById('tags').style.cssText='transition:opacity 160ms;opacity:0;pointer-events:none';
       surface.style.pointerEvents='none';
       msg='home';
-    }else if(journey){
+    }else{
       clue.hidden=true;
       if(journey.command(msg)){flight=null;return;}
       if(journey.moving)return;

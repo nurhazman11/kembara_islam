@@ -279,7 +279,7 @@ class _VoyageState extends State<_Voyage> with SingleTickerProviderStateMixin {
       content: const Text(
         'Semua lapan peta terbuka. Pilih kerajaan dan tekan Mula untuk berjalan bersama Rafi. Tekan CP yang sudah selesai atau pilih Misi untuk berjalan ke sana dan main semula.\n\n'
         'Cubit atau gunakan roda tetikus untuk zum. Seret atlas selepas zum masuk. Tekan ikon sasaran untuk melihat semua peta semula.\n\n'
-        'Di bandar yang ada misi, tekan tanda ? untuk petunjuk. Dalam bandar 3D, seret untuk memutar dan tekan nama tempat untuk mendekat. Pilih “Peta asal” untuk melihat ilustrasi penuh.',
+        'Di bandar 3D, seret untuk memutar dan cubit untuk zum. Tekan tanda ? untuk mendekat dan membaca petunjuk.',
       ),
       actions: [
         FilledButton(
@@ -384,7 +384,6 @@ class _VoyageState extends State<_Voyage> with SingleTickerProviderStateMixin {
                       duration: const Duration(milliseconds: 160),
                       child: _Port(
                         index: i,
-
                         diameter: d,
                         models: showModels,
                         onHighlight: (b) => highlight(i, b),
@@ -496,7 +495,6 @@ class _VoyageState extends State<_Voyage> with SingleTickerProviderStateMixin {
 class _Port extends StatefulWidget {
   const _Port({
     required this.index,
-
     required this.diameter,
     required this.onTap,
     required this.models,
@@ -550,159 +548,57 @@ class _PortState extends State<_Port> {
             child: Stack(
               alignment: Alignment.center,
               children: [
-                if (widget.models)
-                  Positioned(
-                    top: d * .972,
-                    child: Container(
-                      constraints: BoxConstraints(
-                        maxWidth: d * 1.21,
-                        maxHeight: d * .38,
-                      ),
-                      padding: EdgeInsets.symmetric(
-                        horizontal: d * .057,
-                        vertical: d * .036,
-                      ),
-                      decoration: BoxDecoration(
-                        color: active ? gold : const Color(0xff092f34),
-                        borderRadius: BorderRadius.circular(d * .085),
-                        border: Border.all(color: gold, width: 1.2),
-                        boxShadow: const [
-                          BoxShadow(
-                            color: Colors.black54,
-                            blurRadius: 5,
-                            offset: Offset(0, 3),
-                          ),
-                        ],
-                      ),
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              '${i + 1}',
-                              style: TextStyle(
-                                fontSize: font * .88,
-                                color: active ? ink : gold,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            SizedBox(width: d * .044),
-                            Text(
-                              long && d < 130 ? 'Umayyah\nAndalusia' : p.era,
-                              textAlign: TextAlign.center,
-                              style: heading.copyWith(
-                                fontSize: font,
-                                color: active ? ink : cream,
-                                height: 1.18,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+                Positioned(
+                  top: d * (widget.models ? .972 : .5),
+                  child: Container(
+                    constraints: BoxConstraints(
+                      maxWidth: d * 1.21,
+                      maxHeight: d * .38,
                     ),
-                  )
-                else ...[
-                  Container(
-                    width: d,
-                    height: d,
-                    padding: EdgeInsets.all(d * .038),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: d * .057,
+                      vertical: d * .036,
+                    ),
                     decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: const LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [
-                          Color(0xffffefae),
-                          Color(0xffa8601d),
-                          Color(0xffffe8a4),
-                          Color(0xffcf8a32),
-                        ],
-                      ),
-                      boxShadow: [
-                        const BoxShadow(
-                          color: Colors.black87,
-                          blurRadius: 8,
-                          offset: Offset(0, 5),
+                      color: active ? gold : const Color(0xff092f34),
+                      borderRadius: BorderRadius.circular(d * .085),
+                      border: Border.all(color: gold, width: 1.2),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Colors.black54,
+                          blurRadius: 5,
+                          offset: Offset(0, 3),
                         ),
-                        if (active)
-                          const BoxShadow(color: gold, blurRadius: 15),
                       ],
                     ),
-                    child: DecoratedBox(
-                      decoration: const BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: ink,
-                      ),
-                      child: Padding(
-                        padding: EdgeInsets.all(d * .018),
-                        child: ClipOval(child: MapArt(i, thumbnail: true)),
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    top: d * .068,
-                    child: Container(
-                      width: d * .25,
-                      height: d * .25,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: const Color(0xffffde8f),
-                        border: Border.all(
-                          color: const Color(0xff814918),
-                          width: 1.4,
-                        ),
-                      ),
-                      child: FittedBox(
-                        child: Text(
-                          '${i + 1}',
-                          style: heading.copyWith(
-                            height: 1.1,
-                            fontSize: d * .16,
-                            color: ink,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            '${i + 1}',
+                            style: TextStyle(
+                              fontSize: font * .88,
+                              color: active ? ink : gold,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    top: d * (long ? .92 : 1.027),
-                    child: Container(
-                      constraints: BoxConstraints(
-                        maxWidth: d * 1.22,
-                        maxHeight: d * (long ? .43 : .32),
-                      ),
-                      padding: EdgeInsets.symmetric(
-                        vertical: d * .032,
-                        horizontal: d * .072,
-                      ),
-                      decoration: BoxDecoration(
-                        color: const Color(0xff082e32),
-                        borderRadius: BorderRadius.circular(d * .085),
-                        border: Border.all(color: gold, width: 1.1),
-                        boxShadow: const [
-                          BoxShadow(
-                            color: Colors.black54,
-                            blurRadius: 5,
-                            offset: Offset(0, 2),
+                          SizedBox(width: d * .044),
+                          Text(
+                            long && d < 130 ? 'Umayyah\nAndalusia' : p.era,
+                            textAlign: TextAlign.center,
+                            style: heading.copyWith(
+                              fontSize: font,
+                              color: active ? ink : cream,
+                              height: 1.18,
+                            ),
                           ),
                         ],
                       ),
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          long ? 'Umayyah\nAndalusia' : p.era,
-                          textAlign: TextAlign.center,
-                          style: heading.copyWith(
-                            fontSize: long ? font * .9 : font,
-                            height: 1.14,
-                          ),
-                        ),
-                      ),
                     ),
                   ),
-                ],
+                ),
               ],
             ),
           ),
