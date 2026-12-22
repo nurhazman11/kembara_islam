@@ -135,9 +135,7 @@ class _VoyageState extends State<_Voyage> with SingleTickerProviderStateMixin {
         footer -
         (widget.routes.containsKey(index) ? 60 : 0);
     final aspect = view.width / math.max(height, 1);
-    final worldWidth = index != 0 && widget.routes.containsKey(index)
-        ? math.max(56.0, aspect * 35)
-        : math.max(34.0, math.min(2.6, aspect) * 25);
+    final worldWidth = math.max(56.0, aspect * 35);
     final approach = jsonEncode({
       'id': index,
       'center': header + height / 2,

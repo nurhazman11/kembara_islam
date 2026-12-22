@@ -167,7 +167,7 @@ class _CityMissionState extends State<CityMission> {
       children: [
         const SizedBox(height: 12),
         Text(
-          cityChapters[task.city]![task.cp - 1].hints[step],
+          task.entry.hints[step],
           style: heading.copyWith(fontSize: 19, color: gold),
         ),
         const SizedBox(height: 12),
@@ -227,11 +227,7 @@ class _CityMissionState extends State<CityMission> {
           onPressed: diff != 0
               ? null
               : () => setState(() {
-                  task.choose(
-                    cityChapters[task.city]![task.cp - 1].options.indexOf(
-                      '$books',
-                    ),
-                  );
+                  task.choose(task.entry.options.indexOf('$books'));
                   books = 1;
                 }),
           child: const Text('Sahkan kiraan'),
@@ -289,8 +285,8 @@ class _CityMissionState extends State<CityMission> {
   @override
   Widget build(BuildContext context) {
     final city = places[task.city];
-    final entry = cityChapters[task.city]![task.cp - 1];
-    final last = task.cp == cityStops[task.city]!.length;
+    final entry = task.entry;
+    final last = task.cp == task.sites.length;
     final solved = task.solved;
     final compact = MediaQuery.sizeOf(context).width < 400;
     final feedback = wrong != null
@@ -332,7 +328,7 @@ class _CityMissionState extends State<CityMission> {
         ],
         titleSpacing: 0,
         title: Text(
-          'CP ${task.cp} · ${cityStops[task.city]![task.cp - 1].site}',
+          'CP ${task.cp} · ${task.sites[task.cp - 1].site}',
           style: heading.copyWith(fontSize: compact ? 17 : 21),
         ),
       ),

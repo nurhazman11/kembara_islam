@@ -1,5 +1,13 @@
 import 'istanbul.dart';
 
+const damascusStops = [
+  (site: 'Jambatan Barada', activity: 'Sambungkan sungai dalam mozek'),
+  (site: 'Gerai buku', activity: 'Baca dan teka ibu kota'),
+  (site: 'Bengkel mozek', activity: 'Cari tiga corak'),
+  (site: 'Istana al-Khadra', activity: 'Padankan tokoh dengan sumbangan'),
+  (site: 'Masjid Agung', activity: 'Kuiz akhir Umayyah'),
+];
+
 const cityStops = {
   1: [
     (site: 'Kota Bulat', activity: 'Kenal pasti pelan Baghdad'),
@@ -47,6 +55,32 @@ const cityStops = {
 };
 
 const profiles = {
+  0: [
+    (
+      name: 'Muawiyah bin Abu Sufyan',
+      field: 'Pentadbiran wilayah dan pemerintahan',
+      work: 'Pernah mentadbir Syria sebagai gabenor. Pada 661 M beliau mengasaskan pemerintahan Umayyah dan menjadikan Damsyik ibu kota.',
+      object: 'Damsyik menjadi pusat pemerintahan pada 661 M',
+    ),
+    (
+      name: 'Abdul Malik bin Marwan',
+      field: 'Kewangan dan pembaharuan mata wang',
+      work: 'Memperkenalkan syiling dengan tulisan Arab. Beliau juga menaungi pembinaan Kubah Batu di Baitulmaqdis.',
+      object: 'Dinar emas bertulisan Arab',
+    ),
+    (
+      name: 'Al-Walid bin Abdul Malik',
+      field: 'Pembangunan kota dan naungan seni bina',
+      work: 'Pada 705 M beliau mengarahkan pembinaan Masjid Agung Damsyik. Para tukang menghiasinya dengan marmar dan mozek kaca.',
+      object: 'Arahan membina Masjid Agung Damsyik',
+    ),
+    (
+      name: 'Umar bin Abdul Aziz',
+      field: 'Dasar percukaian dan keadilan sosial',
+      work: 'Ketika memerintah dari 717 hingga 720 M, beliau berusaha menyamakan layanan cukai terhadap Muslim Arab dan bukan Arab.',
+      object: 'Pembaharuan cukai untuk Muslim bukan Arab',
+    ),
+  ],
   1: [
     (
       name: 'Al-Mansur',
@@ -747,9 +781,20 @@ peopleChapter(int city, String era, String title, String story) {
   );
 }
 
+// The other four stops in Damascus use the interactive book.
+final damascusPeople = peopleChapter(
+  0,
+  '661–750 M',
+  'Empat catatan istana',
+  'Rafi menemui empat catatan tentang khalifah Umayyah. Siapakah yang memilih ibu kota, memperbaharui mata wang, menaungi pembinaan masjid dan mengubah dasar cukai?',
+);
+
 class CityChallenge {
   CityChallenge(this.city, this.cp)
-    : assert(cp >= 1 && cp <= cityStops[city]!.length);
+    : assert(city == 0 ? cp == 4 : cp >= 1 && cp <= cityStops[city]!.length);
+  late final entry = city == 0 ? damascusPeople : cityChapters[city]![cp - 1];
+  List<({String site, String activity})> get sites =>
+      city == 0 ? damascusStops : cityStops[city]!;
   final int city, cp;
   final _turns = [3, 2, 1, 3];
   final _stones = [false, false, true, true, false, true, false];
@@ -765,7 +810,7 @@ class CityChallenge {
       ? _stones.length
       : mosaic
       ? 4
-      : cityChapters[city]![cp - 1].order.length;
+      : entry.order.length;
   int get correct => arches
       ? _stones.indexed.where((e) => e.$1.isEven == e.$2).length
       : mosaic
@@ -781,10 +826,7 @@ class CityChallenge {
   }
 
   bool choose(int index) {
-    if (mosaic ||
-        arches ||
-        solved ||
-        cityChapters[city]![cp - 1].order[step] != index) {
+    if (mosaic || arches || solved || entry.order[step] != index) {
       return false;
     }
     _step++;

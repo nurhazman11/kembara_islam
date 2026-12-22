@@ -20,18 +20,17 @@ export function mountOverview(notify) {
   const cities=Array.from({length:8},(_,id)=>{
     const pivot=new T.Group(), town=new T.Group();
     buildMap(town,id,true);
-    const large=id!==0;
-    town.position.y=large?-1.6:-1.3;
+    town.position.y=-1.6;
     pivot.add(town);
     scene.add(pivot);
     const shadow=new T.Mesh(
-      new T.PlaneGeometry(id===7?63:large?49:29,id===7?49:large?33:21),
+      new T.PlaneGeometry(id===7?63:49,id===7?49:33),
       new T.MeshBasicMaterial({color:0x00181f,transparent:true,opacity:.56,depthWrite:false})
     );
     shadow.rotation.x=-Math.PI/2;
     shadow.position.set(.28,id===7?-3.4:-2.2,.5);
     town.add(shadow);
-    return {pivot,shadow,large,hover:0};
+    return {pivot,shadow,hover:0};
   });
 
   let frame=0,layout=null,flight=null,focus=-1,lastTime=0;
@@ -61,7 +60,7 @@ export function mountOverview(notify) {
       const [x,y]=points[i];
       const side=x>w/2?-1:1;
       const yaw=side*(.39-city.hover*.36);
-      const scale=d/(i===7?60:city.large?44:26)*(1+.075*city.hover);
+      const scale=d/(i===7?60:44)*(1+.075*city.hover);
       const fly=selected?t:0;
       const away=flight&&!selected?T.MathUtils.smoothstep(t,0,.57):0;
       pivot.visible=away<1 && (selected || (x>-d&&x<w+d&&y>-d&&y<h+d));
@@ -73,7 +72,7 @@ export function mountOverview(notify) {
         selected?5000:0
       );
       pivot.rotation.set(
-        Math.PI/2-T.MathUtils.lerp(.92,city.large ? .92 : .78,fly),
+        Math.PI/2-.92,
         -T.MathUtils.lerp(yaw,-.185,fly),0,'XYZ'
       );
       pivot.scale.setScalar(T.MathUtils.lerp(scale,flight?.scale??scale,fly)*(1-away));

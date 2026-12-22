@@ -418,7 +418,9 @@ class _RafiBookState extends State<RafiBook> with WidgetsBindingObserver {
               ),
               FilledButton(
                 onPressed: last
-                    ? () => change(cp == 4 ? Section.quiz : Section.mission)
+                    ? () => change(
+                        cp == stops.length ? Section.quiz : Section.mission,
+                      )
                     : () => turn(1),
                 style: FilledButton.styleFrom(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -426,7 +428,7 @@ class _RafiBookState extends State<RafiBook> with WidgetsBindingObserver {
                 child: Text(
                   !last
                       ? 'Selak'
-                      : cp == 4
+                      : cp == stops.length
                       ? 'Kuiz'
                       : cp == 2
                       ? 'Jawab'
@@ -447,7 +449,7 @@ class _RafiBookState extends State<RafiBook> with WidgetsBindingObserver {
     if (i == questions.length) {
       return Column(
         children: [
-          if (cp == 4 && data.score >= passingScore)
+          if (cp == stops.length && data.score >= passingScore)
             const DamascusStamp()
           else
             const Icon(
@@ -456,7 +458,7 @@ class _RafiBookState extends State<RafiBook> with WidgetsBindingObserver {
               color: bronze,
             ),
           Text('Skor ${data.score} / ${questions.length}', style: titleStyle),
-          if (cp == 4)
+          if (cp == stops.length)
             if (data.score >= passingScore)
               FilledButton.icon(
                 onPressed: () => Navigator.pop(context, BookResult.completed),
@@ -490,7 +492,7 @@ class _RafiBookState extends State<RafiBook> with WidgetsBindingObserver {
                 style: const TextStyle(color: ink, fontSize: 14),
               ),
             ),
-          if (cp != 4 || data.score < passingScore)
+          if (cp != stops.length || data.score < passingScore)
             FilledButton(
               onPressed: () {
                 scroll.jumpTo(0);
@@ -511,7 +513,7 @@ class _RafiBookState extends State<RafiBook> with WidgetsBindingObserver {
           style: const TextStyle(color: bronze, letterSpacing: 1.5),
         ),
         const SizedBox(height: 12),
-        if (cp == 4 && !widget.replay)
+        if (cp == stops.length && !widget.replay)
           const Text(
             'Jawab sekurang-kurangnya $passingScore soalan dengan betul untuk mendapat cop Damsyik.',
           ),
@@ -717,8 +719,8 @@ class _RafiBookState extends State<RafiBook> with WidgetsBindingObserver {
                       if (cp == null ||
                           i == 0 ||
                           i == 3 ||
-                          (i == 1 && cp != 4) ||
-                          (i == 2 && cp == 4))
+                          (i == 1 && cp != stops.length) ||
+                          (i == 2 && cp == stops.length))
                         Expanded(
                           child: Semantics(
                             selected: section.index == i,

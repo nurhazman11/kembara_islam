@@ -34,6 +34,14 @@ void main() {
       await t.pumpWidget(const KembaraApp());
       await t.pump(const Duration(milliseconds: 400));
       expect(find.byType(SceneView), findsNothing);
+      final title = find.bySemanticsLabel('Jejak Khalifah');
+      expect(title, findsOneWidget);
+      expect(
+        t.getBottomLeft(title).dy,
+        lessThanOrEqualTo(
+          t.getTopLeft(find.byKey(const ValueKey('rafi-voice'))).dy,
+        ),
+      );
       expect(
         find.byWidgetPredicate(
           (w) => w is CustomPaint && w.foregroundPainter is RafiPainter,

@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../atlas.dart';
+import 'backdrop.dart';
 import 'lips.dart';
 import 'rafi.dart';
 
@@ -150,25 +151,28 @@ class _WelcomePageState extends State<WelcomePage>
     final reduced = MediaQuery.disableAnimationsOf(context);
     final voiceLabel = speaking ? 'Hentikan suara Rafi' : 'Dengar suara Rafi';
     return Scaffold(
-      body: DecoratedBox(
-        decoration: const BoxDecoration(
-          gradient: RadialGradient(
-            center: Alignment(0, -.16),
-            radius: .88,
-            colors: [Color(0xff17665e), Color(0xff0a4043), Color(0xff052731)],
-          ),
-        ),
+      body: PalaceTerrace(
         child: SafeArea(
           child: LayoutBuilder(
             builder: (context, c) {
               final compact = c.maxHeight < 520;
-              final gap = compact ? 4.0 : 16.0;
+              final gap = compact ? 3.0 : 13.0;
+              final titleHeight = math.min(
+                116.0,
+                math.min(c.maxWidth * .18, c.maxHeight * .151),
+              );
+              final titleGap = compact ? 5.0 : 14.0;
               final buttonHeight = compact ? 50.0 : 62.0;
               final remaining =
-                  c.maxHeight - buttonHeight - gap - (compact ? 14 : 48);
+                  c.maxHeight -
+                  titleHeight -
+                  titleGap -
+                  buttonHeight -
+                  gap -
+                  (compact ? 20 : 55);
               final avatarHeight = math.max(
                 1.0,
-                math.min(494.0, math.min(c.maxWidth * 1.15, remaining * .88)),
+                math.min(548.0, math.min(c.maxWidth * .98, remaining * .88)),
               );
               final avatarWidth = avatarHeight * 400 / 480;
               final bubbleHeight = math.min(
@@ -181,6 +185,12 @@ class _WelcomePageState extends State<WelcomePage>
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
+                      SizedBox(
+                        height: titleHeight,
+                        width: c.maxWidth * .88,
+                        child: const AdventureTitle(),
+                      ),
+                      SizedBox(height: titleGap),
                       Semantics(
                         button: true,
                         label: voiceLabel,

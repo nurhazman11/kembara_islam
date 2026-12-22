@@ -3,12 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'book/umayyah.dart';
 import 'city_challenges.dart';
 
-const stops = [
-  (site: 'Jambatan', activity: 'Susun mozek'),
-  (site: 'Gerai buku', activity: 'Baca dan teka ibu kota'),
-  (site: 'Bengkel mozek', activity: 'Cari tiga corak'),
-  (site: 'Masjid Agung', activity: 'Kuiz akhir'),
-];
+const stops = damascusStops;
 const passingScore = 3;
 
 /// A stamp records completed tasks, independently of the current stop.
@@ -18,7 +13,7 @@ class JourneyProgress {
   }
   final int city;
   static const keys = {
-    0: 'umayyah.route.v1',
+    0: 'umayyah.route.v2',
     1: 'baghdad.route.v1',
     2: 'cordoba.route.v1',
     3: 'fatimid.route.v1',
@@ -40,14 +35,22 @@ class JourneyProgress {
   int get next => done + 1;
   int get position => arrived ? next : done;
 
+  // A v1 stamp was awarded at CP 4. Preserve it when the quiz moves to
+  // CP 5, without treating a new player's CP 4 as a completed quiz.
+  static int migrateDamascus(int? previous) => switch (previous) {
+    4 => damascusStops.length,
+    1 || 2 || 3 => previous!,
+    _ => 0,
+  };
+
   static Future<JourneyProgress> load(int city) async {
     try {
       final store = SharedPreferencesAsync();
-      return JourneyProgress(
-        done: await store.getInt(keys[city]!) ?? 0,
-        store: store,
-        city: city,
-      );
+      final saved = await store.getInt(keys[city]!);
+      final previous = city == 0 && saved == null
+          ? migrateDamascus(await store.getInt('umayyah.route.v1'))
+          : 0;
+      return JourneyProgress(done: saved ?? previous, store: store, city: city);
     } catch (_) {
       // Storage may be unavailable in private browsing.
       return JourneyProgress(city: city);
@@ -57,7 +60,7 @@ class JourneyProgress {
   bool arrive(int cp) {
     if (unlocked || cp != next || arrived) return false;
     _arrived = true;
-    if (city != 0) {
+    if (city != 0 || cp == 4) {
       challenge = CityChallenge(city, cp);
     } else if (cp == 2) {
       tasks.page = 0;
@@ -67,13 +70,13 @@ class JourneyProgress {
 
   bool complete(int cp) {
     if (!arrived || cp != next) return false;
-    final solved = city != 0
+    final solved = city != 0 || cp == 4
         ? challenge?.cp == cp && challenge!.solved
         : switch (cp) {
             1 => tasks.tiles[1] == 1,
             2 => tasks.capitalCorrect,
             3 => tasks.found.length == 3,
-            4 =>
+            5 =>
               tasks.question == questions.length && tasks.score >= passingScore,
             _ => false,
           };

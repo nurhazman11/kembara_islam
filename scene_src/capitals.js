@@ -1,3 +1,4 @@
+import { buildDamascus, damascusRoute } from './damascus.js';
 import { buildAyyubid, buildMamluk, nileRoutes, citadelHeight } from './nile.js';
 import * as T from 'three';
 import { waterHorizon } from './water.js';
@@ -8,10 +9,10 @@ import { buildCairo, buildIsfahan, easternRoutes } from './eastern.js';
 export function buildCapital(scene,id,kit){
   const {part,geom,B,C,tree,stall,fountain,light,random,pick,miniature}=kit;
   const baghdad=id===1, cairo=id===3, isfahan=id===4;
-  const special=easternRoutes[id]??nileRoutes[id];
+  const special=id===0?damascusRoute:easternRoutes[id]??nileRoutes[id];
   const westNile=cairo||id===5;
   const vertical=baghdad||westNile;
-  const bx=westNile?-16:baghdad?9.5:isfahan?-16:12, bz=westNile?9:baghdad?-1:9.2;
+  const bx=westNile||isfahan||id===0?-16:baghdad?9.5:12, bz=westNile?9:baghdad?-1:9.2;
   if(!miniature)waterHorizon(scene,id);
   const pi=Math.PI, signs=[-1,1], cream=0xffebc9, plaster=0xfff3da, clay=0xc87843,
     brick=0xa74629, teal=0x086660, amber=0xffc155, wood=0x73402d,
@@ -213,7 +214,8 @@ export function buildCapital(scene,id,kit){
   }
 
   const tools={...kit,arcade,facade,cupola,portal,books,garden};
-  if(id===5)buildAyyubid(tools);
+  if(id===0)buildDamascus(tools);
+  else if(id===5)buildAyyubid(tools);
   else if(id===6)buildMamluk(tools);
   else if(cairo)buildCairo(tools);
   else if(isfahan)buildIsfahan(tools);

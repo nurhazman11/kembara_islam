@@ -1,6 +1,8 @@
 # Jejak Khalifah
 
-Rafi menyambut pemain dengan ucapan Bahasa Melayu di halaman pembuka. Pada Android, suara dimainkan secara automatik. Pada web, tekan Rafi atau belon ucapannya untuk mendengar suara. Tekan lagi untuk berhenti atau ulang selepas ucapan tamat. Tekan **Mula mengembara** pada bila-bila masa untuk membuka atlas. Anak panah **Kembali ke Rafi** membawa pemain ke halaman pembuka.
+![Jejak Khalifah dengan Rafi di teres kota](docs/jejak-khalifah.jpg)
+
+[Latar kota waktu senja](docs/latar.md) berubah mengikut orientasi skrin. [Rafi](docs/rafi-utama.jpg) menyambut pemain dengan ucapan Bahasa Melayu di halaman pembuka. Pada Android, suara dimainkan secara automatik. Pada web, tekan Rafi atau belon ucapannya untuk mendengar suara. Tekan lagi untuk berhenti atau ulang selepas ucapan tamat. Tekan **Mula mengembara** pada bila-bila masa untuk membuka atlas. Anak panah **Kembali ke Rafi** membawa pemain ke halaman pembuka.
 
 Lapan miniatur bandar 3D mengelilingi kompas. Halakan tetikus ke sebuah bandar untuk melihatnya dari sudut lain. Tekan model atau nama kerajaan dan kamera akan mendekati bandar pilihan. Seret untuk berpusing selepas tiba. Semua lapan peta boleh diteroka sejak awal. Pilih mana-mana kerajaan untuk memulakan perjalanan.
 
@@ -8,9 +10,9 @@ Tekan anak panah **Semua peta** atau butang kembali peranti untuk zum keluar dar
 
 ![Pandangan keseluruhan atlas dalam orientasi melintang](docs/atlas-lebar.jpg)
 
-| Semua peta | Putaran di Istanbul | Zum di Damsyik |
+| Semua peta | Putaran di Istanbul | Laluan Damsyik |
 | --- | --- | --- |
-| ![Pilihan lapan kerajaan](docs/atlas.jpg) | ![Pandangan sisi Istanbul](docs/istanbul-biru.jpg) | ![Halaman Masjid Agung](docs/damsyik.jpg) |
+| ![Pilihan lapan kerajaan](docs/atlas.jpg) | ![Pandangan sisi Istanbul](docs/istanbul-biru.jpg) | ![Lima CP di Damsyik](docs/damsyik.jpg) |
 
 ## Jalankan dalam VS Code
 
@@ -44,22 +46,27 @@ Untuk menjalankan aplikasi dari terminal, gunakan `flutter run -d chrome` atau p
 | Tunjukkan atau sembunyikan nama tempat | Tekan ikon pin |
 | Pilih peta lain | Tekan anak panah kembali untuk melihat kesemua lapan peta |
 
-## Bab 1 · Laluan Damsyik
+## Bab 1 · Laluan Damsyik (661–750 M)
+
+[Susunan bandar](docs/istana-damsyik.jpg), rupa istana dan hamparan air di luar tebing ialah tafsiran untuk permainan. Reka bentuk mengambil ilham daripada [Masjid Agung Damsyik](https://archeologie.culture.gouv.fr/mosquee-omeyyades/en/mosque-al-walid-i), [mozek emas](https://archeologie.culture.gouv.fr/mosquee-omeyyades/en/precious-marbles-and-gold-ground-mosaics), [Istana al-Khadra](https://en.wikipedia.org/wiki/Khadra_Palace) dan [Bab Sharqi](https://www.lovedamascus.com/en/what-to-see/tourist-attractions/bab-touma/001ta002/bab-sharqi). Rujuk juga [pembaharuan Abdul Malik](https://www.metmuseum.org/exhibitions/listings/2012/byzantium-and-islam/blog/characters/posts/abd-al-malik) dan [dasar Umar bin Abdul Aziz](https://www.encyclopedia.com/history/news-wires-white-papers-and-books/umar-ibn-abd-al-aziz).
+
+Cop Damsyik 4/4 versi lama dipaparkan sebagai 5/5. Pilih **Misi → Istana al-Khadra** untuk mencuba padanan tokoh. Jika baru selesai satu hingga tiga hentian, sambung di hentian berikutnya.
 
 Pilih **Umayyah** dan tekan **Mula**. Kamera mengikuti Rafi di sepanjang laluan emas. Apabila Rafi tiba, tugasan terbuka secara automatik. Selepas menyiapkannya, tekan butang **Ke CP** atau penanda emas seterusnya pada peta.
 
-| Laluan emas | Rafi berjalan | Petunjuk perahu |
+| Laluan emas | Rafi berjalan | Misi tokoh |
 | --- | --- | --- |
-| ![Empat hentian di Damsyik](docs/laluan.jpg) | ![Rafi menuju ke Masjid Agung](docs/rafi.jpg) | ![Petunjuk di jambatan](docs/petunjuk.jpg) |
+| ![Lima hentian di Damsyik](docs/laluan.jpg) | ![Rafi menuju ke Istana al-Khadra](docs/rafi.jpg) | ![Empat catatan istana](docs/tokoh-umayyah.jpg) |
 
 | Hentian | Tugasan |
 | --- | --- |
-| CP 1 · Jambatan | Tekan atau seret dua cebisan mozek supaya sungai bersambung. |
+| CP 1 · Jambatan Barada | Tekan atau seret dua cebisan mozek supaya sungai bersambung. |
 | CP 2 · Gerai buku | Baca atau dengar nota pengenalan. Tekan **Jawab** dan pilih ibu kota Umayyah. |
 | CP 3 · Bengkel mozek | Cari dan sentuh pokok, bangunan dan sungai pada mozek. |
-| CP 4 · Masjid Agung | Jawab lima soalan. Dapatkan sekurang-kurangnya 3/5, tekan **Ambil cop Damsyik**, kemudian **Ke Baghdad**. |
+| CP 4 · Istana al-Khadra | Padankan Muawiyah, Abdul Malik, al-Walid dan Umar bin Abdul Aziz dengan sumbangan masing-masing. Tekan **Tokoh** untuk menyemak kepakaran mereka. |
+| CP 5 · Masjid Agung | Jawab lima soalan. Dapatkan sekurang-kurangnya 3/5, tekan **Ambil cop Damsyik**, kemudian **Ke Baghdad**. |
 
-Tekan **?** pada perahu, kebun dan menara untuk mendapatkan petunjuk. Tekan kotak petunjuk untuk kembali ke laluan. **Misi** memaparkan semua hentian. Tekan penanda hijau atau pilih hentian melalui **Misi**. Rafi akan berjalan ke situ sebelum tugasan diulang, termasuk selepas mendapat cop. Jika sudah berada di hentian itu, Rafi berjalan sebentar di sepanjang laluan dan kembali. Kemajuan asal kekal. Jika keluar sebelum selesai, tekan **Buka CP** untuk menyambung dalam sesi yang sama.
+Tekan **?** di [Jambatan Barada](docs/petunjuk.jpg), bengkel, istana, masjid atau Bab Sharqi untuk mendapatkan petunjuk. Tekan kotak petunjuk untuk kembali ke laluan. **Misi** memaparkan semua hentian. Tekan penanda hijau atau pilih hentian melalui **Misi**. Rafi akan berjalan ke situ sebelum tugasan diulang, termasuk selepas mendapat cop. Jika sudah berada di hentian itu, Rafi berjalan sebentar di sepanjang laluan dan kembali. Kemajuan asal kekal. Jika keluar sebelum selesai, tekan **Buka CP** untuk menyambung dalam sesi yang sama.
 
 ## Baghdad dan Córdoba · Dua pusat ilmu
 
@@ -74,7 +81,7 @@ Pilih **Umayyah Andalusia** untuk terus ke Córdoba. Pilih **Abbasiyah** untuk t
 | CP 4 · Padankan empat tokoh dengan sumbangan mereka di Baitul Hikmah. | CP 4 · Padankan ilmuwan dan penaung dengan hasil kerja mereka di taman. |
 | CP 5 · Susun garis masa di Madrasah al-Mustansiriyyah. | CP 5 · Susun peristiwa di Madinat al-Zahra hingga akhir khilafah pada 1031. |
 
-Semua peta kecuali Damsyik memperkenalkan empat tokoh bagi setiap kerajaan. Tekan **Tokoh** pada peta atau semasa misi untuk membaca bidang kepakaran dan sumbangan mereka. Di Istanbul, cari Piri Reis dalam cabaran Istana Topkapı dan kenali Sedefkâr Mehmed Ağa di Masjid Biru.
+Semua peta memperkenalkan empat tokoh bagi setiap kerajaan. Tekan **Tokoh** pada peta atau semasa misi untuk membaca bidang kepakaran dan sumbangan mereka. Di Istanbul, cari Piri Reis dalam cabaran Istana Topkapı dan kenali Sedefkâr Mehmed Ağa di Masjid Biru.
 
 | Algebra di Pasar Buku | Gerbang Masjid Agung | Tokoh Uthmaniyyah |
 | --- | --- | --- |
@@ -164,7 +171,7 @@ Pilih **Umayyah** pada atlas. Di Damsyik, tekan **Nota** untuk membuka buku. Tek
 
 - **Nota** memuatkan lima halaman bergambar tentang sejarah Umayyah di Damsyik, garis masa, tokoh, seni bina dan seni mozek. Leret ke kiri atau kanan, atau gunakan butang selak. Pilih **Mudah** untuk bacaan ringkas atau **Terperinci** untuk penjelasan lanjut.
 - **Dengar** membaca halaman semasa menggunakan suara Bahasa Melayu pada peranti. Pasang atau aktifkan suara Melayu jika perlu. Sesetengah enjin suara memerlukan internet. Bacaan berhenti apabila halaman atau mod ditukar.
-- **Latihan** membolehkan pemain mengulang kaji tanpa mengubah keputusan CP 4. Kuiz memberikan penjelasan dan pautan kembali ke nota.
+- **Latihan** membolehkan pemain mengulang kaji tanpa mengubah keputusan CP 5. Kuiz memberikan penjelasan dan pautan kembali ke nota.
 - **Rujukan** menyenaraikan sumber The Metropolitan Museum of Art dan Kementerian Kebudayaan Perancis. Setiap halaman juga mempunyai pautan sumber sendiri. Internet diperlukan untuk melayari sumber luar.
 
 Ilustrasi ialah rekaan untuk pembelajaran. Permainan menyimpan bilangan hentian yang selesai pada peranti atau pelayar jika storan tersedia. Halaman buku, jawapan dan tugasan separuh siap kekal sepanjang sesi sahaja.
@@ -173,7 +180,7 @@ Ilustrasi ialah rekaan untuk pembelajaran. Permainan menyimpan bilangan hentian 
 
 | Kerajaan | Bandar | Persinggahan | Destinasi |
 | --- | --- | --- | --- |
-| Umayyah | Damsyik | Jambatan, Gerai Buku, Bengkel Mozek | Masjid Agung |
+| Umayyah | Damsyik | Jambatan Barada, Gerai Buku, Bengkel Mozek, Istana al-Khadra | Masjid Agung |
 | Abbasiyah | Baghdad | Kota Bulat, Istana Kubah Hijau, Pasar Buku, Baitul Hikmah | Al-Mustansiriyyah |
 | Umayyah Andalusia | Córdoba | Jambatan Rom, Masjid Agung, Perpustakaan, Taman | Madinat al-Zahra |
 | Fatimiyah | Kaherah | Jeti Nil, Al-Azhar, Dar al-Ilm, Masjid al-Hakim | Bab al-Futuh |
@@ -192,6 +199,7 @@ Susun atur bandar dan tempat persinggahan ialah tafsiran kreatif untuk permainan
 - `lib/atlas.dart` menyimpan nama bandar, kerajaan dan tahun.
 - `lib/book/` mengandungi paparan buku, kandungan, soalan, sumber dan pengawal bacaan suara. `lib/umayyah_mission.dart` mengurus tiga cabaran mozek.
 - `lib/explore.dart` menyelaras perjalanan dengan paparan Flutter. `lib/journey.dart` menyemak syarat setiap hentian dan menyimpan kemajuan.
+- `scene_src/damascus.js` membina Damsyik, panel mozek dan laluan lima hentian.
 - `scene_src/istanbul.js` membina Istanbul dan `scene_src/capitals.js` membina Baghdad dan Córdoba serta memanggil `scene_src/eastern.js` untuk Kaherah Fatimiyah dan Isfahan. `scene_src/nile.js` membina Kaherah Ayyubiyah dan Mamluk. `lib/nile_diagram.dart` melukis telaga dan lampu kaca. `scene_src/water.js` menyediakan latar air. `lib/city_challenges.dart`, `lib/istanbul.dart` dan `lib/city_mission.dart` mengurus bahan sejarah, tokoh dan permainan.
 - `scene_src/journey.js` menggerakkan Rafi dan kamera mengikut titik laluan yang sama dengan penanda emas.
 - `scene_src/model.js` membina geometri bandar, laluan dan tempat persinggahan. `scene_src/atlas.js` mengurus kamera dan gerak isyarat dengan Three.js.

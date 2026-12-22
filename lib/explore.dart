@@ -35,7 +35,7 @@ class _ExplorePageState extends State<ExplorePage> {
   bool get walking => destination != null;
   String? message;
   bool get hasRoute => widget.routes.containsKey(widget.index);
-  bool get hasProfiles => profiles.containsKey(widget.index);
+  bool get damascus => widget.index == 0;
   JourneyProgress get route => widget.routes[widget.index]!;
   String get cityName => places[widget.index].city;
   ValueChanged<String>? send;
@@ -171,7 +171,7 @@ class _ExplorePageState extends State<ExplorePage> {
   void advance() {
     if (reading || walking || (!ready && !failed)) return;
     if (route.unlocked) {
-      if (hasProfiles) {
+      if (!damascus) {
         missions();
         return;
       }
@@ -240,14 +240,14 @@ class _ExplorePageState extends State<ExplorePage> {
   }
 
   void openTask(int cp) {
-    if (hasProfiles) {
+    if (!damascus || cp == 4) {
       openCityTask(cp);
       return;
     }
     final tasks = cp <= route.done ? BookProgress() : route.tasks;
     final section = switch (cp) {
       2 => Section.notes,
-      4 => Section.quiz,
+      5 => Section.quiz,
       _ => Section.mission,
     };
     if (cp < 4) tasks.stage = const [1, 2, 0][cp - 1];
@@ -289,7 +289,7 @@ class _ExplorePageState extends State<ExplorePage> {
     final action = walking
         ? 'Berjalan…'
         : complete
-        ? (hasProfiles ? 'Ulang misi' : 'Ke Baghdad')
+        ? (damascus ? 'Ke Baghdad' : 'Ulang misi')
         : route.arrived
         ? 'Buka CP $next'
         : next == 1
@@ -312,9 +312,7 @@ class _ExplorePageState extends State<ExplorePage> {
                 children: [
                   Text(
                     complete && !walking
-                        ? (hasProfiles
-                              ? 'Cop $cityName · 5/5'
-                              : 'Cop Damsyik · 4/4')
+                        ? 'Cop $cityName · ${route.done}/${route.sites.length}'
                         : 'CP $next/${route.sites.length} · ${site!.site}',
                     style: heading.copyWith(fontSize: 18, color: gold),
                   ),
@@ -364,6 +362,11 @@ class _ExplorePageState extends State<ExplorePage> {
         child: LayoutBuilder(
           builder: (context, c) {
             final small = c.maxHeight < 500;
+            final menuWidth = c.maxWidth < 370
+                ? 49.0
+                : c.maxWidth < 480
+                ? 55.0
+                : 74.0;
             final header = small ? 50.0 : 76.0;
             final footer = small ? 54.0 : 94.0;
             final showRoute = hasRoute && (ready || failed);
@@ -425,25 +428,24 @@ class _ExplorePageState extends State<ExplorePage> {
                       ),
                       if (hasRoute) ...[
                         const SizedBox(width: 10),
-                        if (hasProfiles)
-                          TextButton(
-                            onPressed: walking
-                                ? null
-                                : () async {
-                                    setState(() => reading = true);
-                                    await showProfiles(context, widget.index);
-                                    if (mounted) {
-                                      setState(() => reading = false);
-                                    }
-                                  },
-                            style: TextButton.styleFrom(
-                              minimumSize: const Size(48, 48),
-                              padding: EdgeInsets.zero,
-                              foregroundColor: gold,
-                            ),
-                            child: const Text('Tokoh'),
-                          )
-                        else
+                        TextButton(
+                          onPressed: walking
+                              ? null
+                              : () async {
+                                  setState(() => reading = true);
+                                  await showProfiles(context, widget.index);
+                                  if (mounted) {
+                                    setState(() => reading = false);
+                                  }
+                                },
+                          style: TextButton.styleFrom(
+                            minimumSize: Size(menuWidth, 48),
+                            padding: EdgeInsets.zero,
+                            foregroundColor: gold,
+                          ),
+                          child: const Text('Tokoh'),
+                        ),
+                        if (damascus)
                           TextButton(
                             onPressed: walking
                                 ? null
@@ -452,7 +454,7 @@ class _ExplorePageState extends State<ExplorePage> {
                               backgroundColor: const Color(0xff195154),
                               foregroundColor: gold,
                               padding: EdgeInsets.zero,
-                              minimumSize: const Size(48, 48),
+                              minimumSize: Size(menuWidth, 48),
                             ),
                             child: const Text('Nota'),
                           ),
@@ -462,7 +464,7 @@ class _ExplorePageState extends State<ExplorePage> {
                               : missions,
                           style: TextButton.styleFrom(
                             padding: EdgeInsets.zero,
-                            minimumSize: const Size(48, 48),
+                            minimumSize: Size(menuWidth, 48),
                           ),
                           child: const Text('Misi'),
                         ),

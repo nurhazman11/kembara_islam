@@ -17,7 +17,8 @@ void main() {
     expect(path.complete(1), isTrue);
     expect(path.complete(1), isFalse);
     expect(JourneyProgress(done: 5, city: 7).unlocked, isTrue);
-    expect(JourneyProgress(done: 5).done, 0);
+    expect(JourneyProgress(done: 5).unlocked, isTrue);
+    expect(JourneyProgress(done: 6).done, 0);
     expect(JourneyProgress(done: 6, city: 7).done, 0);
   });
 

@@ -34,6 +34,16 @@ const sources = [
     title: 'Trees and architecture',
     url: '${mosque}trees-and-architecture',
   ),
+  (
+    publisher: met,
+    title: 'Abd al Malik ibn Marwan',
+    url: 'https://www.metmuseum.org/exhibitions/listings/2012/byzantium-and-islam/blog/characters/posts/abd-al-malik',
+  ),
+  (
+    publisher: 'Encyclopedia.com',
+    title: 'Umar ibn Abd al-Aziz',
+    url: 'https://www.encyclopedia.com/history/news-wires-white-papers-and-books/umar-ibn-abd-al-aziz',
+  ),
 ];
 
 typedef Fact = (String, String);
@@ -111,16 +121,20 @@ const lessons = [
       ),
       (
         'Abdul Malik bin Marwan',
-        'Khalifah, 685–705 M. Beliau menaungi pembinaan Kubah Batu di Baitulmaqdis.',
+        'Khalifah, 685–705 M. Beliau memperbaharui mata wang dan menaungi pembinaan Kubah Batu di Baitulmaqdis.',
       ),
       (
         'Al-Walid bin Abdul Malik',
         'Khalifah, 705–715 M. Beliau mengarahkan pembinaan Masjid Agung Damsyik.',
       ),
+      (
+        'Umar bin Abdul Aziz',
+        'Khalifah, 717–720 M. Beliau mengusahakan layanan cukai yang lebih adil terhadap Muslim bukan Arab.',
+      ),
     ],
     'Muawiyah memperkenalkan pewarisan kuasa dalam keluarga. Dalam projek binaan pula, khalifah bertindak sebagai penaung. Arkitek merancang ruang dan tukang mahir menghasilkan hiasan.',
     'Siapa yang mengarahkan pembinaan masjid, dan siapa yang menyusun kepingan mozek?',
-    [0, 2, 3, 4],
+    [0, 2, 3, 4, 6, 7],
   ),
   Lesson(
     'Keistimewaan',

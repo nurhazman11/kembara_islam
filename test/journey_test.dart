@@ -1,10 +1,23 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kembara_islam/book/umayyah.dart';
 import 'package:kembara_islam/journey.dart';
+import 'package:kembara_islam/city_challenges.dart';
 import 'package:kembara_islam/main.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  test('Cop Damsyik lama kekal dan CP 4 baharu masih memerlukan kuiz', () {
+    expect(
+      [for (int i = 0; i <= 4; i++) JourneyProgress.migrateDamascus(i)],
+      [0, 1, 2, 3, 5],
+    );
+    expect(JourneyProgress(done: 4).unlocked, isFalse);
+    expect(
+      JourneyProgress(done: JourneyProgress.migrateDamascus(4)).unlocked,
+      isTrue,
+    );
+    expect(JourneyProgress.keys[0], 'umayyah.route.v2');
+  });
   test('Tiada pintasan atau tuntutan berganda', () {
     final path = JourneyProgress(done: 99);
     expect(path.done, 0);
@@ -69,6 +82,21 @@ void main() {
     await press('Selesai CP 3');
     expect(path.done, 3);
     await press('Ke CP 4');
+    await press('Tokoh');
+    for (final p in profiles[0]!) {
+      expect(find.text(p.name), findsWidgets);
+      expect(find.text(p.field), findsOneWidget);
+    }
+    await press('Tutup');
+    await tap(find.byKey(const ValueKey('answer-0')));
+    expect(path.challenge!.step, 0);
+    for (final choice in damascusPeople.order) {
+      await tap(find.byKey(ValueKey('answer-$choice')));
+    }
+    await press('Selesai CP 4');
+    expect(path.done, 4);
+    expect(path.unlocked, isFalse);
+    await press('Ke CP 5');
     for (final score in [2, 3]) {
       for (final (i, q) in questions.indexed) {
         await press(

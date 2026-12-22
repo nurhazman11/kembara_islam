@@ -5,8 +5,10 @@ import { createJourney } from './journey.js';
 import { nileRoutes, citadelHeight } from './nile.js';
 import { easternRoutes } from './eastern.js';
 
+import { damascusRoute } from './damascus.js';
+
 globalThis.matchMedia = () => ({matches:false});
-for (const [id,route] of Object.entries({...easternRoutes,...nileRoutes})){
+for (const [id,route] of Object.entries({0:damascusRoute,...easternRoutes,...nileRoutes})){
   test('Walk and replay in city '+id,()=>{
     const calls=[];
     const scene=new T.Scene();
