@@ -2,17 +2,18 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from 'three';
 import { createJourney } from './journey.js';
+import { nileRoutes, citadelHeight } from './nile.js';
 import { easternRoutes } from './eastern.js';
 
 globalThis.matchMedia = () => ({matches:false});
-for (const [id,route] of Object.entries(easternRoutes)){
+for (const [id,route] of Object.entries({...easternRoutes,...nileRoutes})){
   test('Walk and replay in city '+id,()=>{
     const calls=[];
     const scene=new T.Scene();
     const pins=route.labels.map(textContent=>({textContent,dataset:{},setAttribute(){}}));
     const camera=new T.OrthographicCamera(-28,28,18,-18,.1,180);
     const controls={target:new T.Vector3(),update(){},getPolarAngle:()=>.92,getAzimuthalAngle:()=>-.185};
-    const rig=createJourney(scene,{...route,terrain:()=>0},pins,camera,controls,event=>calls.push(event),()=>{});
+    const rig=createJourney(scene,{...route,terrain:id==="5"?citadelHeight:()=>0},pins,camera,controls,event=>calls.push(event),()=>{});
     function walk(done,from,to){
       rig.command('sync:'+done+':'+from);
       const start=performance.now();

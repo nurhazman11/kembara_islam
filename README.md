@@ -73,7 +73,7 @@ Pilih **Umayyah Andalusia** untuk terus ke Córdoba. Pilih **Abbasiyah** untuk t
 | CP 4 · Padankan empat tokoh dengan sumbangan mereka di Baitul Hikmah. | CP 4 · Padankan ilmuwan dan penaung dengan hasil kerja mereka di taman. |
 | CP 5 · Susun garis masa di Madrasah al-Mustansiriyyah. | CP 5 · Susun peristiwa di Madinat al-Zahra hingga akhir khilafah pada 1031. |
 
-Tekan **Tokoh** pada peta atau semasa misi di Baghdad, Córdoba, Kaherah Fatimiyah, Isfahan dan Istanbul untuk membaca bidang kepakaran dan sumbangan empat tokoh setiap bandar. Di Istanbul, cari Piri Reis dalam cabaran Istana Topkapı dan kenali Sedefkâr Mehmed Ağa di Masjid Biru.
+Semua peta kecuali Damsyik memperkenalkan empat tokoh bagi setiap kerajaan. Tekan **Tokoh** pada peta atau semasa misi untuk membaca bidang kepakaran dan sumbangan mereka. Di Istanbul, cari Piri Reis dalam cabaran Istana Topkapı dan kenali Sedefkâr Mehmed Ağa di Masjid Biru.
 
 | Algebra di Pasar Buku | Gerbang Masjid Agung | Tokoh Uthmaniyyah |
 | --- | --- | --- |
@@ -107,6 +107,25 @@ Air di luar tebing bandar ialah latar hiasan diorama. Jarak antara bangunan dipe
 - Kementerian Pelancongan dan Antikuiti Mesir menerangkan [pengasasan Kaherah dan al-Azhar](https://egymonuments.gov.eg/collections/historical-cairo/), [Masjid al-Hakim](https://egymonuments.gov.eg/en/monuments/mosque-of-al-hakim-bi-amr-allah) serta [Bab al-Futuh](https://egymonuments.gov.eg/en/monuments/bab-al-futuh).
 - Rujuk [Dar al-Ilm dalam sejarah Fatimiyah](https://www.iis.ac.uk/media/b0smocwz/revised_copy_of_intellectual_life_in_fatimid_times.pdf), [biografi Ibn al-Haytham](https://mathshistory.st-andrews.ac.uk/Biographies/Al-Haytham/) dan [seni Fatimiyah oleh The Met](https://www.metmuseum.org/essays/the-art-of-the-fatimid-period-909-1171).
 - Rujuk [seni Seljuk oleh The Met](https://www.metmuseum.org/essays/the-art-of-the-seljuqs-of-iran-ca-1040-1196), [Masjid Jamek Isfahan](https://www.iranicaonline.org/articles/isfahan-x3-mosques/), [Menara Chihil Dukhtaran](https://www.archnet.org/sites/1614), [Nizam al-Mulk](https://www.iranicaonline.org/articles/nezam-al-molk/) dan [Umar Khayyam](https://mathshistory.st-andrews.ac.uk/Biographies/Khayyam/).
+
+## Kaherah · Ayyubiyah dan Mamluk
+
+| Ayyubiyah · 1171–1250 M di Mesir | Mamluk · 1250–1517 M |
+| --- | --- |
+| ![Kubu di atas bukit](docs/ayyubid.jpg) | ![Halaman masjid dan pasar tepi Nil](docs/mamluk.jpg) |
+| CP 1 · Jejaki tempat dalam pesanan di Jeti Nil. | CP 1 · Kenal pasti peranan Qutuz dan Baybars. |
+| CP 2 · Tunjukkan jalan dari Madrasah al-Salih. | CP 2 · Bantu pengunjung Kompleks Qalawun mencari hospital, madrasah dan makam. |
+| CP 3 · Pilih roda penimba untuk membawa air ke permukaan. | CP 3 · Lengkapkan tiga jalur motif pada lampu kaca. |
+| ![Roda di dua aras](docs/well.jpg) | ![Cabaran motif enamel](docs/lamp.jpg) |
+| CP 4 · Padankan Salahuddin, Qaraqush, al-Kamil dan Shajar al-Durr dengan sumbangan mereka. | CP 4 · Padankan Qutuz, Baybars, Qalawun dan Ibn Khaldun dengan sumbangan mereka. |
+| CP 5 · Susun peristiwa hingga peralihan kuasa pada 1250. | CP 5 · Susun peristiwa hingga penguasaan Uthmaniyyah pada 1517. |
+
+Setiap peta menggabungkan bangunan daripada beberapa pemerintahan. Jarak dan rupa binaan disesuaikan untuk permainan. Roda Telaga Yusuf ditunjukkan di luar supaya pemain dapat melihat cara air diangkat. Corak dalam permainan lampu ialah rekaan asal. Kemajuan setiap zaman di Kaherah disimpan berasingan.
+
+### Bacaan lanjut
+
+- [Zaman Ayyubiyah](https://www.metmuseum.org/essays/the-art-of-the-ayyubid-period-ca-1171-1260), [Kubu Salahuddin](https://egymonuments.gov.eg/archaeological-sites/cairo-citadel), [Telaga Yusuf](https://egymonuments.gov.eg/en/monuments/josephs-well), [Madrasah al-Salih](https://egymonuments.gov.eg/en/monuments/madrasa-and-mausoleum-of-al-salih-nagm-al-din-ayyub/), [Makam Imam al-Syafii](https://www.archnet.org/sites/2268) dan [Shajar al-Durr](https://arce.org/resource/sultana-pearls-preserving-dome-honors-historic-female-ruler/).
+- [Zaman Mamluk](https://www.metmuseum.org/essays/the-art-of-the-mamluk-period-1250-1517), [Masjid Baybars](https://egymonuments.gov.eg/monuments/mosque-of-al-zahir-baybars/), [Kompleks Qalawun](https://egymonuments.gov.eg/en/monuments/madrasa-mausaleum-and-bimaristan-of-al-mansur-qalawun), [Masjid Sultan Hasan](https://egymonuments.gov.eg/monuments/mosque-and-madrasa-of-sultan-hasan/), [Kompleks Qaytbay](https://www.archnet.org/sites/2234), [lampu kaca berenamel](https://www.metmuseum.org/art/collection/search/444718) dan [Ibn Khaldun di Kaherah](https://english.ahram.org.eg/UI/Front/Inner.aspx?NewsContentID=572500).
 
 ## Istanbul · Uthmaniyyah
 
@@ -158,11 +177,11 @@ Ilustrasi ialah rekaan untuk pembelajaran. Permainan menyimpan bilangan hentian 
 | Umayyah Andalusia | Córdoba | Jambatan Rom, Masjid Agung, Perpustakaan, Taman | Madinat al-Zahra |
 | Fatimiyah | Kaherah | Jeti Nil, Al-Azhar, Dar al-Ilm, Masjid al-Hakim | Bab al-Futuh |
 | Seljuk Agung | Isfahan | Bazar, Menara Chihil Dukhtaran, Balai Cerap, Taman Air | Masjid Jamek |
-| Ayyubiyah | Kaherah | Teras Tinjau | Kubu Salahuddin |
-| Mamluk | Kaherah | Pasar Tanglung | Bengkel Kaca |
+| Ayyubiyah | Kaherah | Jeti Nil, Madrasah al-Salih, Telaga Yusuf, Kubu Salahuddin | Menara Tinjau |
+| Mamluk | Kaherah | Masjid Baybars, Kompleks Qalawun, Bengkel Kaca, Masjid Sultan Hasan | Kompleks Qaytbay |
 | Uthmaniyyah | Istanbul | Bazar, Hagia Sophia, Istana Topkapı, Masjid Biru | Pelabuhan |
 
-Susun atur bandar dan tempat persinggahan ialah tafsiran kreatif untuk permainan. Tarikh pada tajuk merujuk kepada tempoh pemerintahan yang dipilih untuk setiap bab. Misi pembelajaran tersedia di Damsyik, Baghdad, Córdoba, Kaherah Fatimiyah, Isfahan dan Istanbul. Buku Rafi tersedia di Damsyik. Semua kerajaan boleh dipilih tanpa cop.
+Susun atur bandar dan tempat persinggahan ialah tafsiran kreatif untuk permainan. Tarikh pada tajuk merujuk kepada tempoh pemerintahan yang dipilih untuk setiap bab. Misi pembelajaran tersedia di semua lapan peta. Buku Rafi tersedia di Damsyik. Semua kerajaan boleh dipilih tanpa cop.
 
 ## Kod dan aset
 
@@ -171,7 +190,7 @@ Susun atur bandar dan tempat persinggahan ialah tafsiran kreatif untuk permainan
 - `lib/atlas.dart` menyimpan nama bandar, kerajaan dan tahun. Ilustrasi asal dalam `assets/maps/` mengikut turutan jadual.
 - `lib/book/` mengandungi paparan buku, kandungan, soalan, sumber dan pengawal bacaan suara. `lib/umayyah_mission.dart` mengurus tiga cabaran mozek.
 - `lib/explore.dart` menyelaras perjalanan dengan paparan Flutter. `lib/journey.dart` menyemak syarat setiap hentian dan menyimpan kemajuan.
-- `scene_src/istanbul.js` membina Istanbul dan `scene_src/capitals.js` membina Baghdad dan Córdoba serta memanggil `scene_src/eastern.js` untuk Kaherah dan Isfahan. `scene_src/water.js` menyediakan latar air. `lib/city_challenges.dart`, `lib/istanbul.dart` dan `lib/city_mission.dart` mengurus bahan sejarah, tokoh dan permainan.
+- `scene_src/istanbul.js` membina Istanbul dan `scene_src/capitals.js` membina Baghdad dan Córdoba serta memanggil `scene_src/eastern.js` untuk Kaherah Fatimiyah dan Isfahan. `scene_src/nile.js` membina Kaherah Ayyubiyah dan Mamluk. `lib/nile_diagram.dart` melukis telaga dan lampu kaca. `scene_src/water.js` menyediakan latar air. `lib/city_challenges.dart`, `lib/istanbul.dart` dan `lib/city_mission.dart` mengurus bahan sejarah, tokoh dan permainan.
 - `scene_src/journey.js` menggerakkan Rafi dan kamera mengikut titik laluan yang sama dengan penanda emas.
 - `scene_src/model.js` membina geometri bandar, laluan dan tempat persinggahan. `scene_src/atlas.js` mengurus kamera dan gerak isyarat dengan Three.js.
 - `scene_src/overview.js` memaparkan lapan model dalam satu kanvas WebGL. Flutter menyelaraskan label, zum dan kedudukan miniatur. Semasa animasi masuk, paparan bandar terperinci dimuatkan melalui iframe pada web atau WebView pada Android.

@@ -23,6 +23,8 @@ class JourneyProgress {
     2: 'cordoba.route.v1',
     3: 'fatimid.route.v1',
     4: 'seljuk.route.v1',
+    5: 'ayyubid.route.v1',
+    6: 'mamluk.route.v1',
     7: 'istanbul.route.v1',
   };
   List<({String site, String activity})> get sites =>

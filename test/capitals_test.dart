@@ -5,9 +5,14 @@ import 'package:kembara_islam/journey.dart';
 import 'package:kembara_islam/city_challenges.dart';
 import 'package:kembara_islam/atlas.dart';
 
+import 'package:kembara_islam/nile_diagram.dart';
+
 void main() {
+  test('Jawapan corak enamel sepadan dengan motif tersembunyi', () {
+    expect(lampBands.map((row) => row.last), cityChapters[6]![2].order);
+  });
   test('Semua misi mempunyai jawapan dan kemajuan berasingan', () {
-    expect(JourneyProgress.keys.values.toSet().length, 6);
+    expect(JourneyProgress.keys.values.toSet().length, 8);
     for (final city in cityStops.keys) {
       expect(profiles[city]!.length, 4);
       expect(cityStops[city]!.length, 5);
@@ -21,7 +26,7 @@ void main() {
       }
     }
   });
-  for (final id in [1, 2, 3, 4, 7]) {
+  for (final id in cityStops.keys) {
     testWidgets('Tokoh dan perjalanan ${places[id].city}', (t) async {
       t.view.devicePixelRatio = 1;
       t.view.physicalSize = const Size(320, 568);

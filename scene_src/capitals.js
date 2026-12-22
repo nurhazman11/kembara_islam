@@ -1,3 +1,4 @@
+import { buildAyyubid, buildMamluk, nileRoutes, citadelHeight } from './nile.js';
 import * as T from 'three';
 import { waterHorizon } from './water.js';
 import { buildCairo, buildIsfahan, easternRoutes } from './eastern.js';
@@ -7,9 +8,10 @@ import { buildCairo, buildIsfahan, easternRoutes } from './eastern.js';
 export function buildCapital(scene,id,kit){
   const {part,geom,B,C,tree,stall,fountain,light,random,pick,miniature}=kit;
   const baghdad=id===1, cairo=id===3, isfahan=id===4;
-  const special=easternRoutes[id];
-  const vertical=baghdad||cairo;
-  const bx=cairo?-16:baghdad?9.5:isfahan?-16:12, bz=cairo?9:baghdad?-1:9.2;
+  const special=easternRoutes[id]??nileRoutes[id];
+  const westNile=cairo||id===5;
+  const vertical=baghdad||westNile;
+  const bx=westNile?-16:baghdad?9.5:isfahan?-16:12, bz=westNile?9:baghdad?-1:9.2;
   if(!miniature)waterHorizon(scene,id);
   const pi=Math.PI, signs=[-1,1], cream=0xffebc9, plaster=0xfff3da, clay=0xc87843,
     brick=0xa74629, teal=0x086660, amber=0xffc155, wood=0x73402d,
@@ -35,6 +37,7 @@ export function buildCapital(scene,id,kit){
     [-12,6,-11,'Madinat al-Zahra','Abd al-Rahman III membangunkan kota istana ini di luar Córdoba. Jarak dipendekkan untuk permainan.',-.47]
   ]);
   const terrain=(x,z)=>{
+    if(id===5 && x>=3)return citadelHeight(x,z);
     if(vertical)return Math.abs(z-bz)<1.8?.25*T.MathUtils.smoothstep(4.1-Math.abs(x-bx),0,1.2):0;
     if(Math.abs(x-bx)<1.8 && z>5.25)return .32*T.MathUtils.smoothstep(4.3-Math.abs(z-9.2),0,1.1);
     if(id===2 && x<-7 && x>-17 && z<.6)return Math.min(1.7,Math.max(0,(.6-z)*.28));
@@ -53,7 +56,7 @@ export function buildCapital(scene,id,kit){
     ctx.fillStyle=water?'#167d8c':baghdad?'#bb885a':'#b39378';ctx.fillRect(0,0,w,d);
     if(water){
       const g=ctx.createLinearGradient(0,0,vertical?w:0,vertical?0:d);
-      g.addColorStop(0,'#62cab5');g.addColorStop(.43,'#248999');g.addColorStop(1,'#51bfb7');
+      g.addColorStop(0,id===6?'#3785a5':'#62cab5');g.addColorStop(.43,id===6?'#184471':'#248999');g.addColorStop(1,id===6?'#347f98':'#51bfb7');
       ctx.fillStyle=g;ctx.fillRect(0,0,w,d);
       for(let i=0;i<1700;i++){
         ctx.fillStyle=pick(['#dcfffe70','#0459694a','#efffff33']);
@@ -108,7 +111,7 @@ export function buildCapital(scene,id,kit){
   if(!miniature){
     for(const [x,z,a] of [[-28,-8,.4],[27,12,-.3],[30,-13,1],[-16,21,1.7],[12,-21,.4],[4,24,1.3],[-23,-22,.8],[-9,-28,1.6],[20,31,.5],[-12,38,-.52],[7,-38,-.77]])vessel(x,z,a);
   }
-  if(cairo)for(const z of [-12,-5,1,5,14])vessel(-16+Math.cos(z),z,.15);
+  if(westNile)for(const z of [-12,-5,1,5,14])vessel(-16+Math.cos(z),z,.15);
   else if(baghdad)for(const z of [-12.5,-7,5,11.6])vessel(z>7||z<-10?10.7:8.48,z,.22);
   else for(const x of [-20,-7,1,20])vessel(x,x===1?10.73:8.45,pi*.47);
   // A low arcade under each bridge keeps the walkable deck unobstructed.
@@ -210,7 +213,9 @@ export function buildCapital(scene,id,kit){
   }
 
   const tools={...kit,arcade,facade,cupola,portal,books,garden};
-  if(cairo)buildCairo(tools);
+  if(id===5)buildAyyubid(tools);
+  else if(id===6)buildMamluk(tools);
+  else if(cairo)buildCairo(tools);
   else if(isfahan)buildIsfahan(tools);
   else if(baghdad){
     // Four openings line up with the radial roads, including the bridge.

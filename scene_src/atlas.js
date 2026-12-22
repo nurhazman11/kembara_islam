@@ -25,7 +25,7 @@ function mount(id){
   const surface=renderer.domElement;
   surface.addEventListener('webglcontextlost',()=>notify('error'));
   document.body.append(surface);
-  const scene=new T.Scene(), night=id===6, largeCity=[1,2,3,4,7].includes(id);
+  const scene=new T.Scene(), night=id===6, largeCity=id!==0;
   const hemi=new T.HemisphereLight(night?0xbfdcff:0xfff6ef,0xe4b094,night?1.36:1.68);
   scene.add(hemi);
   const sun=new T.DirectionalLight(night?0xffc794:0xffefd6,night?1.66:2.04);
@@ -33,7 +33,7 @@ function mount(id){
   Object.assign(sun.shadow.camera,{top:20,bottom:-20,left:-20,right:20,near:1,far:70});
   sun.shadow.mapSize.set(1536,1536);sun.shadow.bias=-.00035;sun.shadow.normalBias=.032;
   if(largeCity){
-    hemi.color.set(0xe1efff); hemi.groundColor.set(0xdebca1);
+    hemi.color.set(night?0x99bdff:0xe1efff); hemi.groundColor.set(night?0x94739d:0xdebca1);
     sun.position.set(-27,38,18);
     Object.assign(sun.shadow.camera,{top:33,bottom:-33,left:-33,right:33,far:96});
     sun.shadow.mapSize.set(2048,2048);

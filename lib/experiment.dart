@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'atlas.dart';
 import 'city_challenges.dart';
+import 'nile_diagram.dart';
 
 class Experiment extends StatelessWidget {
   const Experiment({
@@ -18,6 +19,7 @@ class Experiment extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lamp = task.city == 6;
     final optics = task.city == 3;
     final entry = cityChapters[task.city]![task.cp - 1];
     final step = task.step;
@@ -45,8 +47,20 @@ class Experiment extends StatelessWidget {
                   return Stack(
                     children: [
                       Positioned.fill(
-                        child: CustomPaint(
-                          painter: _ExperimentDiagram(optics, step),
+                        child: Semantics(
+                          label: lamp
+                              ? [
+                                  ...lampBands[step]
+                                      .take(lampBands[step].length - 1)
+                                      .map((i) => entry.options[i]),
+                                  'tanda soal',
+                                ].join(', ')
+                              : null,
+                          child: CustomPaint(
+                            painter: task.city >= 5
+                                ? NileDiagram(task.city == 5, step)
+                                : _ExperimentDiagram(optics, step),
+                          ),
                         ),
                       ),
                       for (int i = 0; i < 3; i++)
@@ -68,12 +82,25 @@ class Experiment extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(12),
                               ),
                             ),
-                            child: Text(
-                              entry.options[i],
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
+                            child: lamp
+                                ? FittedBox(
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        CustomPaint(
+                                          size: const Size.square(24),
+                                          painter: LampMotif(i),
+                                        ),
+                                        Text(entry.options[i]),
+                                      ],
+                                    ),
+                                  )
+                                : Text(
+                                    entry.options[i],
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
                           ),
                         ),
                     ],

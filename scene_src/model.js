@@ -4,13 +4,6 @@ import * as T from 'three';
 import { buildCapital } from './capitals.js';
 import { buildIstanbul } from './istanbul.js';
 
-export const stops = [
- ['Bengkel Mozek','Masjid Agung'], ['Pasar Buku','Baitul Hikmah'],
- ['Taman Oren','Masjid Agung'], ['Rumah Peta','Al-Azhar'],
- ['Taman Air','Masjid Jamek'], ['Teras Tinjau','Kubu Salahuddin'],
- ['Pasar Tanglung','Bengkel Kaca']
-];
-
 export function buildMap(scene, id, miniature=false) {
  let seed=1147+id*17;
  const random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
@@ -189,21 +182,6 @@ export function buildMap(scene, id, miniature=false) {
    }
    fountain(x,z+.76,1.05,y+.18);
  }
- function fortress(x,z,y){
-   B(x,y,z,11,2.4,6.6,0xc78346);
-   B(x,y+2.38,z,10.65,.09,6.2,sand);
-   for(let s of [-1,1]){
-    for(let t of [-1,1]){
-     const a=x+s*5.25,b=z+t*3.15;
-     C(a,y,b,.91,3.37,0xe2a358);C(a,y+3.2,b,1.01,.25,sand);
-     for(let j=0;j<10;j++)B(a+.82*Math.sin(j*pi/5),y+3.42,b+.82*Math.cos(j*pi/5),.28,.31,.29,wall,j*pi/5)
-    }
-    for(let i=-7;i<=7;i++)B(x+i*.66,y+2.37,z+s*3.14,.37,.4,.35,sand);
-    for(let j=-4;j<=4;j++)B(x+s*5.27,y+2.37,z+j*.6,.3,.4,.32,sand);
-   }
-   house(x,y?z-1:z,4.52,2.42,1.79,y+2.43);
-   gate(x,z+3.4,y);arch(x,y,z+3.37,2.26,2.31,white,dark);
- }
  function boat(x,z){
    part('leaf',x,.32,z,.65,.41,1.72,0x905135);
    C(x,.4,z,.046,2.1,dark);
@@ -220,7 +198,7 @@ export function buildMap(scene, id, miniature=false) {
     for(let j=0;j<=6;j++)B(x+s*1.35,.26,z+len*(j/6-.5),.3,.54,.31,sand);
    }
  }
- if(id>=1 && id<=4){
+ if(id>=1 && id<=6){
    const result=buildCapital(scene,id,{geom,part,B,C,tree,stall,fountain,light,random,pick,miniature});
    finish();return result;
  }
@@ -229,9 +207,9 @@ export function buildMap(scene, id, miniature=false) {
    finish();
    return result;
  }
- const points=[], labels=['Mula',...stops[id]];
+ const points=[], labels=['Mula','Puzzle','Nota','Corak','Kuiz'];
  // Ordered ground anchors for the lit path. Heights are used on the hill.
- let path,stopIndex,checkpoints;
+ let path,checkpoints;
  const ground=(x,z,w,d,h,col)=>B(x,h-.14,z,w,.14,d,col);
  B(0,-1.08,0,28,.92,20,0x103c46);B(0,-.92,0,28.06,.08,20.06,gold);
  B(0,-.21,0,28.05,.1,20.05,gold);
@@ -283,38 +261,8 @@ export function buildMap(scene, id, miniature=false) {
    path=[[-11,5.95],[-11,5],[-7,5],[-4.2,5],[.55,5.55],[4.1,3.38],
          [9,2.54],[6.92,1.32],[4.1,.5],[3,-2.73]];
    checkpoints=[0,2,4,6,9];
-   labels.splice(0,labels.length,'Mula','Puzzle','Nota','Corak','Kuiz');
- }else if(id===5){
-   canal(-12,0,3.9,20);boat(-12,3);boat(-12,-5);
-   for(let j=0;j<3;j++)house(-8.3+j*2.4,-5.74,2.14,4.58,2.97-j*.44);
-   for(let j=0;j<4;j++)ground(5.42,-5.67,16.6-j*.83,8.54-j*.59,.75*(j+1),[0xad7142,0xc68146,0xc9915d,sand][j]);
-   fortress(5.4,-5.83,3);
-   for(let j=0;j<2;j++)stall(-6.8+j*2.81,1.6,j?teal:red);
-   gate(-7.95,8.35);tree(-9.42,4,1.1,0,'palm');tree(11.73,4,1.2,0,'pine');
-   for(let j=0;j<=23;j++)B(5.4,0,5.2-j*.32,4.1,.125*(j+1),.35,wall);
-   path=[[-8,7],[-5,5.5],[-3.9,3.45],[.2,4.78],[5.4,5.2],[5.4,-1.96]];stopIndex=2;
- }else if(id===6){
-   for(const x of [-12,-8,-4,0,4,8,12]){
-    house(x,-7,3.56,4.85,3.6,0,0xd39965);dome(x,3.66,-7,1.48)
-   }
-   for(let x of [-11,1,10])tower(x,0,-4.68,7.42,.79);
-   for(let j=0;j<4;j++){
-    stall(2.15+j*2.64,1.52,[red,blue,red,teal][j]);stall(-10+j*2.54,1.22,j%2?gold:teal);
-   }
-   for(let j=0;j<3;j++)house(3+j*3.5,7.73,3.27,2.85,1.75+random());
-   gate(-9,7.89);fountain(-2.42,5.45,.94);
-   arch(-6,.0,-4.51,3.39,3.29,sand,0x61352e);
-   part('flare',-6,2.1,-3.89,.85,1.35,.85,blue);
-   C(-6,2.78,-3.89,.63,.61,blue);C(-6,1.36,-3.89,.82,.15,gold);
-   for(let j=0;j<10;j++)light(-6+.77*Math.sin(j*pi/5),1.81,-3.89+.77*Math.cos(j*pi/5),.109);
-   for(const x of [-8,-4,0,4,8]){
-    for(const z of [-3,3])C(x,0,z,.046,2.7,dark);
-    for(let j=0;j<7;j++)light(x,2.8-.34*Math.sin(j*pi/6),-3+j,.114);
-   }
-   path=[[-9,6.95],[-8,4.21],[2.4,3.41],[6,3.44],[7.58,.03],[4,-1.65],[-3,-1.97],[-6,-2.72]];stopIndex=3;
  }
  function terrain(x,z){
-   if(id===5&&x>3.3&&x<7.6&&z<=5.26)return Math.min(3,.125+Math.max(0,(5.2-z)/.32)*.125);
    if(id===0){
      if(z<-1.4)return .19;
      if(Math.abs(z-5)<1.2)return .065+.19*T.MathUtils.smoothstep(2.95-Math.abs(x+7),0,.55);
@@ -330,28 +278,17 @@ export function buildMap(scene, id, miniature=false) {
     light(a,h+.105,b,.104,0xffe44d);
    }
  }
- for(let j of checkpoints??[0,stopIndex,path.length-1]){
+ for(let j of checkpoints){
    const [x,z]=path[j],y=terrain(x,z);
    C(x,y+.11,z,.45,.06,gold);C(x,y+.17,z,.33,.05,0x16716d);
    points.push(new T.Vector3(x,y+.66,z));
  }
- if(checkpoints){
-   // Two lanterns mark each active task area, clear of the walking line.
-   for(const [x,z] of [[-9.5,3.9],[-4.5,3.9],[-.88,3.6],[2.1,3.6],[7.1,.39],[10.9,.39],[1.55,-1.55],[4.45,-1.55]]){
-     C(x,0,z,.14,.26,slate); C(x,.24,z,.055,.9,dark);
-     C(x,1.14,z,.17,.42,gold);light(x,1.35,z,.2,0xffda89);
-     part('cone',x,1.68,z,.25,.27,.25,teal);
-   }
-   finish();
-   return {points,labels,route:{path,checkpoints,terrain}};
+ // Two lanterns mark each active task area, clear of the walking line.
+ for(const [x,z] of [[-9.5,3.9],[-4.5,3.9],[-.88,3.6],[2.1,3.6],[7.1,.39],[10.9,.39],[1.55,-1.55],[4.45,-1.55]]){
+   C(x,0,z,.14,.26,slate); C(x,.24,z,.055,.9,dark);
+   C(x,1.14,z,.17,.42,gold);light(x,1.35,z,.2,0xffda89);
+   part('cone',x,1.68,z,.25,.27,.25,teal);
  }
- // Miniature Rafi marks the start.
- const {x,z}=points[0],y=terrain(x,z);
- B(x-.72,y+.29,z,.49,.71,.39,teal);
- for(let s of [-1,1])B(x-.72+s*.145,y,z,.19,.38,.25,dark);
- C(x-.72,y+.86,z,.32,.14,0xeb5f2b);
- C(x-.72,y+1,z,.29,.42,0xae6336);
- C(x-.72,y+1.33,z,.52,.1,0x8c4e24);C(x-.72,y+1.43,z,.32,.26,0xf5b255);
- B(x-.72,y+.41,z+.24,.4,.44,.21,0x8c472d);
- finish();return {points,labels};
+ finish();
+ return {points,labels,route:{path,checkpoints,terrain}};
 }

@@ -7,10 +7,10 @@ export function waterHorizon(scene,id){
   canvas.width=canvas.height=1536;
   const c=canvas.getContext('2d');
   c.scale(10,10);c.translate(76.8,76.8);
-  const deep=id===4?'#102f54':'#07364d';
+  const deep=id===6?'#091838':id===4?'#102f54':'#07364d';
   const sea=c.createRadialGradient(0,0,14,0,0,64);
-  sea.addColorStop(0,id===3?'#289e99':'#2194a0');
-  sea.addColorStop(.38,id===4?'#166282':'#116b7b');
+  sea.addColorStop(0,id===6?'#266e94':id===3?'#289e99':'#2194a0');
+  sea.addColorStop(.38,id===6?'#193864':id===4?'#166282':'#116b7b');
   sea.addColorStop(1,deep);
   c.fillStyle=sea;c.fillRect(-77,-77,154,154);
   let state=473+id;

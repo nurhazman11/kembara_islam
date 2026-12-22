@@ -29,6 +29,20 @@ const cityStops = {
     (site: "Taman Air", activity: "Kenali penaung dan ilmuwan"),
     (site: "Masjid Jamek", activity: "Susun sejarah Seljuk Agung"),
   ],
+  5: [
+    (site: "Jeti Nil", activity: "Baca tiga pesanan dari Mesir"),
+    (site: "Madrasah al-Salih", activity: "Cari bangunan yang betul"),
+    (site: "Telaga Yusuf", activity: "Naikkan air ke dalam kubu"),
+    (site: "Kubu Salahuddin", activity: "Kenali pembina dan pemerintah"),
+    (site: "Menara Tinjau", activity: "Susun sejarah Ayyubiyah"),
+  ],
+  6: [
+    (site: "Masjid Baybars", activity: "Jejaki kemenangan dan pembinaan"),
+    (site: "Kompleks Qalawun", activity: "Bantu pengunjung mencari ruang"),
+    (site: "Bengkel Kaca", activity: "Pulihkan corak lampu masjid"),
+    (site: "Masjid Sultan Hasan", activity: "Padankan tokoh dengan jasa"),
+    (site: "Kompleks Qaytbay", activity: "Lengkapkan garis masa Mamluk"),
+  ],
   7: istanbulStops,
 };
 
@@ -135,6 +149,58 @@ const profiles = {
       field: "Pentadbiran dan penaungan seni bina",
       work: "Pembesar Seljuk yang menaungi pembinaan kubah utara Masjid Jamek Isfahan pada 1088. Susunan bata membentuk corak geometri di dalam kubah.",
       object: "Kubah utara Masjid Jamek",
+    ),
+  ],
+  5: [
+    (
+      name: "Salahuddin al-Ayyubi",
+      field: "Strategi ketenteraan dan pemerintahan",
+      work: "Mengasaskan pemerintahan Ayyubiyah di Mesir pada 1171 dan menawan semula Baitulmaqdis pada 1187.",
+      object: "Penawanan semula Baitulmaqdis",
+    ),
+    (
+      name: "Baha al-Din Qaraqush",
+      field: "Penyeliaan kerja pembinaan",
+      work: "Dipertanggungjawabkan oleh Salahuddin untuk menggali Telaga Yusuf pada batuan bukit bagi membekalkan air ke kubu.",
+      object: "Projek menggali Telaga Yusuf",
+    ),
+    (
+      name: "Al-Kamil",
+      field: "Pentadbiran dan pembangunan kota",
+      work: "Melengkapkan pembinaan kubu dan menjadikannya kediaman sultan serta pusat pemerintahan.",
+      object: "Kubu menjadi kediaman sultan",
+    ),
+    (
+      name: "Shajar al-Durr",
+      field: "Kepimpinan politik dan naungan seni bina",
+      work: "Memerintah Mesir seketika pada 1250 ketika peralihan kuasa kepada Mamluk. Beliau juga membina makam untuk Sultan al-Salih Ayyub.",
+      object: "Pemerintahan singkat pada tahun peralihan",
+    ),
+  ],
+  6: [
+    (
+      name: "Saif al-Din Qutuz",
+      field: "Kepimpinan tentera",
+      work: "Memimpin tentera Mamluk yang mengalahkan angkatan Mongol di Ain Jalut pada 1260.",
+      object: "Panglima tertinggi di Ain Jalut",
+    ),
+    (
+      name: "Al-Zahir Baybars",
+      field: "Strategi pertahanan dan pentadbiran",
+      work: "Berjuang di Ain Jalut sebelum menjadi sultan. Beliau mengarahkan pembinaan masjid besar di Kaherah pada 1266.",
+      object: "Penaung masjid yang dimulakan pada 1266",
+    ),
+    (
+      name: "Al-Mansur Qalawun",
+      field: "Pentadbiran dan kebajikan awam",
+      work: "Menaungi sebuah kompleks dengan hospital, madrasah dan makam. Hospitalnya memberi rawatan kepada orang ramai.",
+      object: "Hospital dalam kompleks madrasah dan makam",
+    ),
+    (
+      name: "Ibn Khaldun",
+      field: "Sejarah, masyarakat dan kehakiman",
+      work: "Pengarang al-Muqaddimah yang mengkaji bagaimana masyarakat dan kerajaan berubah. Beliau juga menjadi hakim mazhab Maliki di Kaherah.",
+      object: "Kitab al-Muqaddimah",
     ),
   ],
   7: [
@@ -486,6 +552,171 @@ final cityChapters = {
       ],
     ),
   ],
+  5: [
+    (
+      era: "1171–1187 M",
+      title: "Tiga pesanan di jeti",
+      story: "Sebuah perahu membawa berita dari Mesir. Pada 1171, Salahuddin menamatkan pemerintahan Fatimiyah. Lima tahun kemudian beliau memulakan pembinaan kubu di Bukit Muqattam. Pada 1187 beliau menawan semula Baitulmaqdis.",
+      prompt: "Pilih tempat bagi setiap pesanan.",
+      hints: [
+        "Pusat pemerintahan baharu di Mesir",
+        "Tapak tinggi untuk pertahanan",
+        "Kota yang ditawan semula pada 1187",
+      ],
+      options: ["Baitulmaqdis", "Kaherah", "Bukit Muqattam"],
+      order: [1, 2, 0],
+      facts: [
+        "Kaherah kekal sebagai pusat kuasa selepas 1171.",
+        "Dari bukit, pengawal dapat melihat kawasan sekitar kota.",
+        "Kemenangan ini berlaku selepas pertempuran Hattin.",
+      ],
+    ),
+    (
+      era: "Abad ke-13 M",
+      title: "Ke mana mereka hendak pergi?",
+      story: "Di Kaherah, Madrasah al-Salih menyediakan ruang belajar bagi empat mazhab fikah Sunni. Berdekatan pada peta ini, kubah kayu menaungi makam Imam al-Syafii. Di atas bukit pula terletak pusat pertahanan kota.",
+      prompt: "Tunjukkan jalan kepada setiap pengunjung.",
+      hints: [
+        "Pelajar yang mahu mendalami fikah",
+        "Pengawal yang bertugas di bukit",
+        "Peziarah yang mencari kubah kayu",
+      ],
+      options: ["Kubu Salahuddin", "Makam Imam al-Syafii", "Madrasah al-Salih"],
+      order: [2, 0, 1],
+      facts: [
+        "Sultan al-Salih Ayyub menaungi madrasah ini pada 1240-an.",
+        "Tembok dan menara melindungi kawasan kubu.",
+        "Bangunan makam yang berkubah ini berasal dari zaman Ayyubiyah.",
+      ],
+    ),
+    (
+      era: "Abad ke-12 M",
+      title: "Dua roda, satu telaga",
+      story: "Telaga Yusuf digali hampir 90 meter ke dalam batu. Lembu memutar dua roda penimba di aras berbeza. Air perlu singgah di takungan tengah sebelum sampai ke permukaan.",
+      prompt:
+          "Pilih roda yang boleh mencapai air. Kemudian salurkan air ke kolam.",
+      hints: [
+        "Air masih di dasar telaga.",
+        "Air sudah di tengah telaga.",
+        "Air sudah sampai di atas.",
+      ],
+      options: ["Atas", "Kolam", "Bawah"],
+      order: [2, 0, 1],
+      facts: [
+        "Roda bawah membawa air ke takungan tengah.",
+        "Roda atas membawa air ke permukaan.",
+        "Bekalan air di dalam kubu penting ketika kota dikepung.",
+      ],
+    ),
+    peopleChapter(
+      5,
+      "1171–1250 M",
+      "Siapa di sebalik kubu?",
+      "Seorang pengawal menyerahkan empat catatan kepada Rafi. Cari nama pemerintah dan penyelia projek yang sepadan dengan setiap catatan.",
+    ),
+    (
+      era: "1171–1250 M di Mesir",
+      title: "Pertukaran kuasa",
+      story: "Dari menara ini Rafi melihat kubu yang terus digunakan selepas zaman Ayyubiyah. Pada 1250, pembunuhan Sultan Turanshah membuka jalan kepada pemerintahan Mamluk. Cabang Ayyubiyah lain masih berkuasa di luar Mesir.",
+      prompt: "Susun peristiwa mengikut tahun pada batu penanda.",
+      hints: ["1171", "1176", "1187", "1250"],
+      options: [
+        "Kubu mula dibina",
+        "Peralihan kepada Mamluk",
+        "Salahuddin memerintah Mesir sebagai pengasas Ayyubiyah",
+        "Baitulmaqdis ditawan semula",
+      ],
+      order: [2, 0, 3, 1],
+      facts: [
+        "Pemerintahan Fatimiyah berakhir.",
+        "Salahuddin memilih tapak tinggi di Muqattam.",
+        "Salahuddin menguasai semula Baitulmaqdis.",
+        "Bab Ayyubiyah di Mesir tamat di sini. Terokai Kaherah Mamluk seterusnya.",
+      ],
+    ),
+  ],
+  6: [
+    (
+      era: "1250–1266 M",
+      title: "Dari medan ke halaman",
+      story: "Mamluk mengambil alih Mesir pada 1250. Pada 1260 tentera pimpinan Qutuz menewaskan Mongol di Ain Jalut. Baybars turut bertempur di sana. Setelah menjadi sultan, beliau mengarahkan pembinaan masjid dengan halaman terbuka di Kaherah.",
+      prompt: "Pilih jawapan untuk melengkapkan catatan Rafi.",
+      hints: [
+        "Tempat tentera Mongol ditewaskan",
+        "Sultan yang memimpin tentera ketika itu",
+        "Sultan yang mengasaskan masjid ini",
+      ],
+      options: ["Qutuz", "Ain Jalut", "Baybars"],
+      order: [1, 0, 2],
+      facts: [
+        "Ain Jalut terletak di Palestin.",
+        "Qutuz mengetuai tentera Mamluk pada 1260.",
+        "Empat serambi mengelilingi halaman Masjid Baybars.",
+      ],
+    ),
+    (
+      era: "Abad ke-13 M",
+      title: "Tiga pintu Qalawun",
+      story: "Sebuah kompleks boleh berkhidmat untuk ramai orang. Sultan Qalawun menghimpunkan bimaristan, iaitu hospital, sebuah madrasah dan makam dalam satu kompleks.",
+      prompt: "Pilih destinasi yang sesuai untuk setiap orang.",
+      hints: [
+        "Tabib yang hendak merawat pesakit",
+        "Pelajar yang mencari guru",
+        "Peziarah yang ingin menziarahi kubur sultan",
+      ],
+      options: ["Madrasah", "Makam", "Bimaristan"],
+      order: [2, 0, 1],
+      facts: [
+        "Bimaristan menyediakan rawatan.",
+        "Madrasah menjadi tempat pengajian.",
+        "Makam berada dalam kompleks yang sama.",
+      ],
+    ),
+    (
+      era: "Abad ke-14 M",
+      title: "Lampu kaca berenamel",
+      story: "Tukang kaca zaman Mamluk menghias lampu masjid dengan enamel berwarna dan emas. Di bengkel Rafi, satu motif hilang daripada setiap jalur hiasan.",
+      prompt: "Baca corak dari kiri ke kanan. Pilih motif yang mengisi ruang bertanda soal.",
+      hints: [
+        "Lengkapkan jalur pertama.",
+        "Cari kumpulan tiga motif yang berulang.",
+        "Perhatikan pasangan motif yang sama.",
+      ],
+      options: ["Bintang", "Bunga", "Berlian"],
+      order: [1, 2, 0],
+      facts: [
+        "Bintang dan bunga berselang-seli.",
+        "Urutan bunga, bintang dan berlian berulang.",
+        "Dua berlian diikuti dua bintang. Corak ini direka untuk permainan.",
+      ],
+    ),
+    peopleChapter(
+      6,
+      "Abad ke-13 dan ke-14 M",
+      "Catatan di empat iwan",
+      "Empat iwan, iaitu ruang besar yang terbuka ke halaman, mengelilingi halaman Masjid Sultan Hasan. Di setiap iwan Rafi menemui satu petunjuk tentang tokoh zaman Mamluk.",
+    ),
+    (
+      era: "1250–1517 M",
+      title: "Kubah di penghujung zaman",
+      story: "Kubah batu Kompleks Qaytbay memadukan corak geometri dan tumbuhan. Kompleks ini dibina pada 1470-an. Beberapa dekad kemudian, tentera Uthmaniyyah menewaskan Mamluk dan menguasai Mesir pada 1517.",
+      prompt: "Pilih peristiwa yang berlaku pada setiap tarikh.",
+      hints: ["1250", "1260", "1472–1474", "1517"],
+      options: [
+        "Kemenangan di Ain Jalut",
+        "Kompleks Qaytbay dibina",
+        "Mesir dikuasai Uthmaniyyah",
+        "Permulaan pemerintahan Mamluk di Mesir",
+      ],
+      order: [3, 0, 1, 2],
+      facts: [
+        "Mamluk mengambil alih kuasa daripada Ayyubiyah di Mesir.",
+        "Kemenangan ini menyekat kemaraan Mongol.",
+        "Kompleks ini juga menyediakan tempat orang ramai mendapatkan air.",
+        "Kesultanan Mamluk berakhir. Warisan binaannya kekal di Kaherah.",
+      ],
+    ),
+  ],
   7: chronicles,
 };
 
@@ -526,7 +757,7 @@ class CityChallenge {
   int get step => _step;
   int turns(int tile) => _turns[tile];
   bool red(int tile) => _stones[tile];
-  bool get experiment => (city == 3 || city == 4) && cp == 3;
+  bool get experiment => (city >= 3 && city <= 6) && cp == 3;
   bool get mosaic => city == 7 && cp == 4;
   bool get arches => city == 2 && cp == 2;
   bool get algebra => city == 1 && cp == 3;
